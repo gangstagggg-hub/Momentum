@@ -42,7 +42,7 @@
     --accent: #7c9eff;
     --accent-dim: #3a4b7a;
     --danger: #ff6b6b;
-    --radius: 16px;
+    --radius: 8px;
   }
 
   :root[data-theme="light"] {
@@ -197,7 +197,7 @@
     font-size: 12px;
     color: var(--text-dim);
     background: var(--bg-elevated);
-    border-radius: 10px;
+    border-radius: 5px;
     padding: 3px 10px;
   }
   .group-header-row {
@@ -217,7 +217,7 @@
   .card-thumb {
     width: 52px;
     height: 52px;
-    border-radius: 12px;
+    border-radius: 6px;
     background: var(--bg-elevated);
     flex-shrink: 0;
     object-fit: cover;
@@ -268,7 +268,7 @@
 
   #installBanner {
     position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 448px; margin: 0 auto;
-    background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 16px;
+    background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px;
     padding: 14px 14px 14px 16px; display: none; align-items: center; gap: 12px; z-index: 40;
     box-shadow: 0 12px 30px rgba(0,0,0,0.45);
   }
@@ -277,7 +277,7 @@
   #installText strong { font-size: 14px; font-weight: 700; }
   #installText span { font-size: 12px; color: var(--text-dim); }
   #installBtn {
-    background: var(--accent); color: #0e0f12; border: none; border-radius: 10px;
+    background: var(--accent); color: #0e0f12; border: none; border-radius: 5px;
     padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
   }
   #installDismiss { background: transparent; border: none; color: var(--text-dim); font-size: 14px; cursor: pointer; padding: 4px; }
@@ -327,7 +327,7 @@
     max-width: 480px;
     margin: 0 auto;
     background: var(--bg-elevated);
-    border-radius: 24px 24px 0 0;
+    border-radius: 12px 12px 0 0;
     z-index: 31;
     transform: translateY(100%);
     transition: transform 0.28s cubic-bezier(.32,.72,0,1);
@@ -403,7 +403,7 @@
     width: 100%;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 6px;
     padding: 13px 14px;
     color: var(--text);
     font-size: 15px;
@@ -418,7 +418,7 @@
     width: 100%;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 6px;
     padding: 13px 14px;
     color: var(--text);
     font-size: 15px;
@@ -455,7 +455,7 @@
     flex: 1;
     background: var(--bg-card);
     border: 1px dashed var(--border);
-    border-radius: 12px;
+    border-radius: 6px;
     padding: 14px 8px;
     color: var(--text-dim);
     font-size: 13px;
@@ -472,7 +472,7 @@
   .img-preview {
     position: relative;
     margin-top: 12px;
-    border-radius: 12px;
+    border-radius: 6px;
     overflow: hidden;
     border: 1px solid var(--border);
   }
@@ -496,7 +496,7 @@
     background: var(--accent);
     color: #0e0f12;
     border: none;
-    border-radius: 14px;
+    border-radius: 7px;
     padding: 16px;
     font-size: 16px;
     font-weight: 700;
@@ -516,7 +516,7 @@
     background: none;
     border: 1px solid var(--danger);
     color: var(--danger);
-    border-radius: 14px;
+    border-radius: 7px;
     padding: 14px;
     font-size: 13px;
     font-weight: 700;
@@ -542,7 +542,7 @@
   .history-del {
     background: none; border: 1px solid var(--danger); color: var(--danger);
     font-size: 11px; font-weight: 700; text-transform: uppercase;
-    letter-spacing: 0.05em; border-radius: 10px; padding: 7px 12px; cursor: pointer;
+    letter-spacing: 0.05em; border-radius: 5px; padding: 7px 12px; cursor: pointer;
   }
   .history-del:active { opacity: 0.6; }
   #confirmOverlay {
@@ -552,7 +552,7 @@
   #confirmOverlay.show { opacity: 1; pointer-events: auto; }
   #confirmModal {
     position: fixed; left: 24px; right: 24px; top: 50%; max-width: 380px; margin: 0 auto;
-    background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 20px;
+    background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px;
     z-index: 81; padding: 22px 20px 18px;
     transform: translate(0,-50%) scale(0.94); opacity: 0; pointer-events: none;
     transition: transform 0.2s ease, opacity 0.2s ease;
@@ -562,7 +562,7 @@
   #confirmModal p { margin: 0 0 18px; font-size: 13.5px; color: var(--text-dim); line-height: 1.45; }
   .confirm-row { display: flex; gap: 10px; }
   .confirm-row button {
-    flex: 1; border-radius: 12px; padding: 12px 0; font-size: 12.5px; font-weight: 700;
+    flex: 1; border-radius: 6px; padding: 12px 0; font-size: 12.5px; font-weight: 700;
     text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer;
     background: none; border: 1px solid var(--border); color: var(--text);
   }
@@ -572,7 +572,7 @@
     font-size: 12px;
     color: var(--text-dim);
     background: var(--bg-card);
-    border-radius: 10px;
+    border-radius: 5px;
     padding: 10px 12px;
     margin-bottom: 18px;
     line-height: 1.5;
@@ -598,7 +598,7 @@
     flex-shrink: 0;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 6px;
     color: var(--text-dim);
     font-size: 17px;
     cursor: pointer;
@@ -627,7 +627,7 @@
     margin-top: 10px;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 6px;
     padding: 11px;
     font-size: 13.5px;
     font-weight: 600;
@@ -667,7 +667,7 @@
     max-width: 480px;
     margin: 0 auto;
     background: var(--bg-elevated);
-    border-radius: 24px 24px 0 0;
+    border-radius: 12px 12px 0 0;
     z-index: 42;
     transform: translateY(100%);
     transition: transform 0.28s cubic-bezier(.32,.72,0,1);
@@ -703,7 +703,7 @@
     font-size: 12px;
     color: var(--text-dim);
     background: var(--bg-card);
-    border-radius: 10px;
+    border-radius: 5px;
     padding: 2px 9px;
   }
   .picker-header-left {
@@ -754,7 +754,7 @@
     margin: 0 auto;
     background: var(--bg-elevated);
     border: 1px solid var(--border);
-    border-radius: 20px;
+    border-radius: 10px;
     z-index: 62;
     max-height: 74vh;
     display: flex;
@@ -783,6 +783,8 @@
   #progressEmptyState {
     margin: 0 20px 20px;
   }
+  .pc-info { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; color: var(--text-dim); display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 20px; }
+  .pc-info strong { color: var(--text); font-size: 15px; }
   .chart-legend {
     display: flex;
     align-items: center;
@@ -813,7 +815,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.03em;
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 7px 12px;
     cursor: pointer;
   }
@@ -831,7 +833,7 @@
     justify-content: space-between;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 5px;
     padding: 8px 12px;
     font-size: 13px;
   }
@@ -853,7 +855,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.03em;
-    border-radius: 10px;
+    border-radius: 5px;
     padding: 9px 0;
     cursor: pointer;
   }
@@ -870,7 +872,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.03em;
-    border-radius: 10px;
+    border-radius: 5px;
     padding: 9px 14px;
     cursor: pointer;
     white-space: nowrap;
@@ -886,7 +888,7 @@
     margin: 0 auto;
     background: var(--bg-elevated);
     border: 1px solid var(--border);
-    border-radius: 20px;
+    border-radius: 10px;
     z-index: 52;
     max-height: 70vh;
     display: flex;
@@ -1033,7 +1035,7 @@
     min-width: 190px;
     background: var(--bg-elevated);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 7px;
     padding: 6px;
     z-index: 70;
     display: none;
@@ -1058,7 +1060,7 @@
     font-size: 14.5px;
     font-family: inherit;
     padding: 11px 12px;
-    border-radius: 9px;
+    border-radius: 5px;
     cursor: pointer;
     text-align: left;
   }
@@ -1132,7 +1134,7 @@
     background: var(--bg-card);
     border: 1px solid var(--border);
     color: var(--text-dim);
-    border-radius: 10px;
+    border-radius: 5px;
     padding: 8px 16px;
     font-size: 13px;
     font-weight: 600;
@@ -1153,7 +1155,7 @@
     width: 100%;
     max-width: 240px;
     height: auto;
-    border-radius: 12px;
+    border-radius: 6px;
   }
 
   .muscle-goal-suffix {
@@ -1219,7 +1221,7 @@
   .muscle-card {
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 7px;
     padding: 14px 16px;
     display: flex;
     align-items: center;
@@ -1256,6 +1258,8 @@
     line-height: 1;
   }
   .muscle-minus:active { border-color: var(--accent); color: var(--accent); }
+  .muscle-plus { color: var(--accent); border-color: var(--accent); }
+  .muscle-plus:active { background: var(--accent); color: #0e0f12; }
   .muscle-count {
     min-width: 32px;
     text-align: center;
@@ -1296,7 +1300,7 @@
   .body-stat-field input {
     background: var(--bg-elevated);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
     color: var(--text);
     font-size: 14px;
     padding: 8px 10px;
@@ -1306,7 +1310,7 @@
     background: var(--accent);
     color: #0e0f12;
     border: none;
-    border-radius: 8px;
+    border-radius: 4px;
     font-size: 13px;
     font-weight: 700;
     padding: 9px 14px;
@@ -1326,7 +1330,7 @@
   .menu-seg button {
     flex: 1; background: var(--bg-card); border: 1px solid var(--border);
     color: var(--text-dim); font-size: 12px; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 0.05em; border-radius: 9px;
+    text-transform: uppercase; letter-spacing: 0.05em; border-radius: 5px;
     padding: 8px 0; cursor: pointer; font-family: inherit;
   }
   .menu-seg button.active { color: #0e0f12; background: var(--accent); border-color: var(--accent); }
@@ -1343,7 +1347,7 @@
   #calOverlay.show { opacity: 1; pointer-events: auto; }
   #calModal {
     position: fixed; left: 20px; right: 20px; top: 50%; max-width: 400px; margin: 0 auto;
-    background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 20px;
+    background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px;
     z-index: 62; padding: 16px 16px 18px;
     transform: translate(0,-50%) scale(0.94); opacity: 0; pointer-events: none;
     transition: transform 0.2s ease, opacity 0.2s ease;
@@ -1353,7 +1357,7 @@
   .cal-title { flex: 1; text-align: center; font-size: 15px; font-weight: 700; }
   .cal-nav {
     background: none; border: none; color: var(--text); font-size: 22px; line-height: 1;
-    width: 36px; height: 36px; cursor: pointer; border-radius: 10px;
+    width: 36px; height: 36px; cursor: pointer; border-radius: 5px;
   }
   .cal-nav:disabled { opacity: 0.25; cursor: default; }
   .cal-nav:active:not(:disabled) { background: var(--bg-card); }
@@ -1369,7 +1373,7 @@
   .cal-day.trained { background: var(--accent); color: #0e0f12; font-weight: 700; }
   :root[data-theme="light"] .cal-day.trained { color: #ffffff; }
   .cal-stats { display: flex; gap: 8px; margin-top: 14px; }
-  .cal-stat { flex: 1; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; text-align: center; }
+  .cal-stat { flex: 1; background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 10px 6px; text-align: center; }
   .cal-stat b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
   .cal-stat span { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); }
   .runs-head-btns { display: flex; gap: 8px; }
@@ -1378,7 +1382,7 @@
   #moreMenu {
     position: fixed; top: 48px; left: 0; min-width: 160px;
     background: var(--bg-elevated); border: 1px solid var(--border);
-    border-radius: 14px; padding: 6px; z-index: 70; display: none;
+    border-radius: 7px; padding: 6px; z-index: 70; display: none;
     box-shadow: 0 14px 34px rgba(0,0,0,0.45);
   }
   #moreMenu.show { display: block; }
@@ -1393,7 +1397,7 @@
   #stretchPage.show { display: flex; }
   .st-card {
     background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 14px 16px; margin-bottom: 10px;
+    border-radius: 8px; padding: 14px 16px; margin-bottom: 10px;
     display: flex; align-items: center; gap: 12px;
   }
   .st-card.feature { border-color: var(--accent); }
@@ -1403,7 +1407,7 @@
   .st-btn {
     background: none; border: 1px solid var(--border); color: var(--text);
     font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
-    border-radius: 10px; padding: 9px 14px; cursor: pointer; white-space: nowrap; font-family: inherit;
+    border-radius: 5px; padding: 9px 14px; cursor: pointer; white-space: nowrap; font-family: inherit;
   }
   .st-btn.primary { background: var(--accent); border-color: var(--accent); color: #0e0f12; }
   :root[data-theme="light"] .st-btn.primary { color: #ffffff; }
@@ -1447,10 +1451,15 @@
   .program-select-btn {
     background: none; border: 1px solid var(--border); color: var(--text-dim);
     font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
-    border-radius: 9px; padding: 8px 12px; cursor: pointer; white-space: nowrap; font-family: inherit;
+    border-radius: 5px; padding: 8px 12px; cursor: pointer; white-space: nowrap; font-family: inherit;
   }
   .program-card.selected .program-select-btn { border-color: rgba(14,15,18,0.55); color: #0e0f12; }
   :root[data-theme="light"] .program-card.selected .program-select-btn { border-color: rgba(255,255,255,0.8); color: #ffffff; }
+  .dt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px; }
+  .dt-cell { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+  .dt-cell span { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); }
+  .dt-cell b { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .dt-cell i { font-style: normal; font-size: 11.5px; color: var(--text-dim); }
   .plan-note { font-size: 12.5px; color: var(--text-dim); line-height: 1.5; margin: 4px 0 12px; }
   .plan-table { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 12px; margin-bottom: 14px; }
   .plan-row { display: grid; grid-template-columns: 54px repeat(var(--cols), 1fr); gap: 6px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 13px; font-variant-numeric: tabular-nums; align-items: baseline; }
@@ -1458,6 +1467,9 @@
   .plan-row.head { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); }
   .plan-row .wk { color: var(--text-dim); }
   .plan-tag { grid-column: 1 / -1; font-size: 11px; font-weight: 700; color: var(--accent); margin-top: -2px; }
+  .gp-mode { display: flex; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 18px; }
+  .gp-mode button { flex: 1; background: transparent; border: none; color: var(--text-dim); padding: 13px 0; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-family: inherit; cursor: pointer; }
+  .gp-mode button.active { background: var(--accent); color: #0e0f12; }
   .gp-auto { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
   .gp-info { font-size: 12.5px; font-weight: 400; color: var(--text-dim); line-height: 1.5; margin-top: 8px; }
   .gp-hint { font-size: 12px; color: var(--accent); margin: 6px 0 0; font-weight: 600; }
@@ -1487,7 +1499,7 @@
   #stOverlay.show { opacity: 1; pointer-events: auto; }
   .st-modal {
     position: fixed; left: 16px; right: 16px; top: 50%; max-width: 440px; margin: 0 auto;
-    background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 20px;
+    background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px;
     z-index: 67; max-height: 84vh; display: flex; flex-direction: column; overflow: hidden;
     transform: translate(0,-50%) scale(0.94); opacity: 0; pointer-events: none;
     transition: transform 0.2s ease, opacity 0.2s ease;
@@ -1516,7 +1528,7 @@
   #runsPage.show { display: flex; }
   .runs-card {
     background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 16px; margin-bottom: 16px;
+    border-radius: 8px; padding: 16px; margin-bottom: 16px;
   }
   .runs-label {
     font-size: 11px; font-weight: 700; text-transform: uppercase;
@@ -1526,14 +1538,14 @@
   .runs-seg button {
     flex: 1; background: var(--bg-card); border: 1px solid var(--border);
     color: var(--text-dim); font-size: 12.5px; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 0.03em; border-radius: 10px;
+    text-transform: uppercase; letter-spacing: 0.03em; border-radius: 5px;
     padding: 9px 0; cursor: pointer;
   }
   .runs-seg button.active { color: #0e0f12; background: var(--accent); border-color: var(--accent); }
   :root[data-theme="light"] .runs-seg button.active { color: #ffffff; }
   .runs-sel, .runs-input {
     width: 100%; background: var(--bg); border: 1px solid var(--border);
-    border-radius: 12px; padding: 12px 10px; color: var(--text);
+    border-radius: 6px; padding: 12px 10px; color: var(--text);
     font-size: 15px; font-family: inherit; outline: none; margin-bottom: 14px;
   }
   .runs-sel:focus, .runs-input:focus { border-color: var(--accent); }
@@ -1548,7 +1560,7 @@
   .runs-msg.err { color: var(--danger); }
   .runs-log-btn {
     width: 100%; background: var(--accent); color: #0e0f12; border: none;
-    border-radius: 12px; padding: 14px; font-size: 13px; font-weight: 700;
+    border-radius: 6px; padding: 14px; font-size: 13px; font-weight: 700;
     text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer;
   }
   :root[data-theme="light"] .runs-log-btn { color: #ffffff; }
@@ -1558,7 +1570,7 @@
   .pr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
   .pr-tile {
     background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: 14px; padding: 12px 14px;
+    border-radius: 7px; padding: 12px 14px;
   }
   .pr-tile-dist { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-dim); }
   .pr-tile-time { font-size: 22px; font-weight: 700; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
@@ -1629,7 +1641,7 @@
     color: var(--text-dim);
     font-size: 13px;
     font-weight: 700;
-    border-radius: 10px;
+    border-radius: 5px;
     padding: 9px 16px;
     cursor: pointer;
   }
@@ -1650,7 +1662,7 @@
     flex: 1;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 5px;
     color: var(--text);
     font-size: 14px;
     padding: 10px 12px;
@@ -1661,7 +1673,7 @@
     color: var(--text-dim);
     font-size: 13px;
     font-weight: 700;
-    border-radius: 10px;
+    border-radius: 5px;
     padding: 0 16px;
     cursor: pointer;
   }
@@ -1679,7 +1691,7 @@
     color: var(--text);
     font-size: 14px;
     font-weight: 700;
-    border-radius: 12px;
+    border-radius: 6px;
     padding: 14px 0;
     cursor: pointer;
   }
@@ -1694,7 +1706,7 @@
     margin-top: 22px;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 7px;
     padding: 6px 16px 14px;
   }
   .timer-sound-row {
@@ -1740,7 +1752,7 @@
     color: var(--text-dim);
     font-size: 12.5px;
     font-weight: 700;
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 6px 10px;
     cursor: pointer;
   }
@@ -1754,7 +1766,7 @@
     color: var(--text);
     font-size: 13px;
     font-weight: 700;
-    border-radius: 10px;
+    border-radius: 5px;
     padding: 10px 0;
     cursor: pointer;
   }
@@ -1766,6 +1778,27 @@
     color: var(--text-dim);
   }
   .timer-round-label span { color: var(--text); font-weight: 700; }
+
+  /* Timer refinement */
+  .timer-display-wrap { width: 264px; height: 264px; margin: 34px 0 30px; }
+  .timer-ring-track { stroke: var(--border); stroke-width: 3; }
+  .timer-ring-progress { stroke-width: 3; filter: drop-shadow(0 0 5px var(--accent)); }
+  .timer-digits { font-size: 54px; font-weight: 500; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
+  .timer-presets { flex-shrink: 0; width: 100%; max-width: 320px; gap: 0; margin-bottom: 14px; border: 1px solid var(--border); border-radius: 3px; overflow: hidden; }
+  .timer-preset-btn { flex: 1; background: transparent; border: none; border-right: 1px solid var(--border); border-radius: 0; padding: 12px 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .timer-preset-btn:last-child { border-right: none; }
+  .timer-preset-btn.active { background: var(--accent); color: #0e0f12; }
+  .timer-custom-row { max-width: 320px; margin-bottom: 26px; gap: 10px; }
+  .timer-custom-row input { background: transparent; border: none; border-bottom: 1px solid var(--border); border-radius: 0; padding: 10px 2px; }
+  .timer-custom-row input:focus { outline: none; border-bottom-color: var(--accent); }
+  .timer-custom-row button { border-radius: 3px; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .timer-controls { max-width: 320px; gap: 12px; }
+  .timer-ctrl-btn { border-radius: 3px; padding: 16px 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; background: transparent; }
+  .timer-ctrl-btn.primary { flex: 2; }
+  .timer-sound-card { max-width: 320px; margin-top: 30px; background: transparent; border: none; border-top: 1px solid var(--border); border-radius: 0; padding: 4px 0 10px; }
+  .timer-sound-label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); }
+  .timer-tone-btn { border-radius: 3px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .timer-test-btn { border-radius: 3px; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); }
 
   /* --- Programs page --- */
   #programsPage {
@@ -1860,7 +1893,7 @@
     flex: 1;
     background: var(--bg-elevated);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
     color: var(--text);
     font-size: 13px;
     font-weight: 700;
@@ -1883,7 +1916,7 @@
     flex: 1;
     background: var(--bg-elevated);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
     color: var(--text);
     font-size: 13px;
     padding: 7px 9px;
@@ -1902,7 +1935,7 @@
     color: var(--text-dim);
     font-size: 12.5px;
     font-weight: 700;
-    border-radius: 8px;
+    border-radius: 4px;
     padding: 7px 0;
     width: 100%;
     cursor: pointer;
@@ -1938,6 +1971,16 @@
   <button class="theme-choice" data-theme-choice="dark" role="menuitemradio">Dark</button>
   <button class="theme-choice" data-theme-choice="system" role="menuitemradio">Phone default</button>
   <div class="menu-divider"></div>
+  <div class="theme-menu-title">Distance unit</div>
+  <div class="menu-seg">
+    <button type="button" data-dist-choice="km">km</button>
+    <button type="button" data-dist-choice="mi">miles</button>
+  </div>
+  <div class="theme-menu-title">Height unit</div>
+  <div class="menu-seg">
+    <button type="button" data-height-choice="cm">cm</button>
+    <button type="button" data-height-choice="in">ft / in</button>
+  </div>
   <div class="theme-menu-title">Weight unit</div>
   <div class="menu-seg">
     <button type="button" data-unit-choice="kg">kg</button>
@@ -2268,6 +2311,7 @@
     <div id="programEmptyState" class="empty-state" style="display:none;">You haven't created any programs yet.</div>
 
     <button type="button" id="createProgramBtn" class="save-btn">Create Program</button>
+    <button type="button" id="dietBtn" class="st-btn" style="width:100%; margin-top:10px; padding:15px;">Diet</button>
     <button type="button" id="goalProgramBtn" class="st-btn" style="width:100%; margin-top:10px; padding:15px;">Goal Program</button>
   </div>
 
@@ -2284,6 +2328,11 @@
   <div id="programGoalView" style="display:none;">
     <button type="button" id="goalProgBack" class="explain-btn" style="margin-bottom:14px;">← Cancel</button>
     <h2 class="program-detail-title">Goal Program</h2>
+    <div class="gp-mode">
+      <button type="button" id="gpModeLift" class="active">Lift goal</button>
+      <button type="button" id="gpModeLook">Look goal</button>
+    </div>
+    <div id="gpLiftForm">
     <p class="st-note" style="margin-top:0;">Pick one lift, say what you can lift now and what you are aiming for, then choose the training method you follow. The plan is built around that method.</p>
 
     <p class="runs-label">Muscle group</p>
@@ -2333,6 +2382,116 @@
 
     <p class="runs-msg err" id="gpErr"></p>
     <button type="button" class="runs-log-btn" id="gpGenerate">Generate Program</button>
+    </div>
+
+    <div id="gpLookForm" style="display:none;">
+      <p class="st-note" style="margin-top:0;">Choose how you want to look. The plan picks the muscles to prioritise, the exercises, sets and reps, and adds guidance on food, what to expect and how to track progress.</p>
+
+      <p class="runs-label">Goal</p>
+      <select class="runs-sel" id="lkGoal"></select>
+      <div class="gp-auto gp-info" id="lkGoalInfo"></div>
+
+      <p class="runs-label">Experience</p>
+      <select class="runs-sel" id="lkLevel">
+        <option value="advanced">Advanced (3+ years)</option>
+        <option value="beginner">Beginner (under 1 year)</option>
+        <option value="intermediate" selected>Intermediate (1-3 years)</option>
+      </select>
+
+      <p class="runs-label">Starting point</p>
+      <select class="runs-sel" id="lkBuild">
+        <option value="average" selected>Average build</option>
+        <option value="lean">Lean (abs visible)</option>
+        <option value="soft">Soft (higher body fat)</option>
+      </select>
+
+      <p class="runs-label">Days per week</p>
+      <select class="runs-sel" id="lkDays">
+        <option value="1">1 day</option><option value="2">2 days</option><option value="3">3 days</option>
+        <option value="4" selected>4 days</option><option value="5">5 days</option><option value="6">6 days</option>
+      </select>
+
+      <p class="runs-label">Time per session</p>
+      <select class="runs-sel" id="lkMinutes">
+        <option value="45">45 minutes</option><option value="60" selected>60 minutes</option>
+        <option value="75">75 minutes</option><option value="90">90 minutes</option>
+      </select>
+
+      <p class="runs-label">Equipment</p>
+      <select class="runs-sel" id="lkKit">
+        <option value="gym" selected>Full gym</option>
+        <option value="home">Home: dumbbells, bench, pull-up bar</option>
+      </select>
+
+      <p class="runs-label">Plan length</p>
+      <select class="runs-sel" id="lkWeeks">
+        <option value="10">10 weeks</option><option value="15" selected>15 weeks</option><option value="20">20 weeks</option>
+      </select>
+
+      <p class="runs-label">Body weight (optional)</p>
+      <input class="runs-input" id="lkBW" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Used for protein and gain estimates">
+      <p class="st-note" style="margin-top:6px;">In <span class="wu">kg</span>.</p>
+
+      <p class="runs-msg err" id="lkErr"></p>
+      <button type="button" class="runs-log-btn" id="lkGenerate">Generate Program</button>
+    </div>
+
+  </div>
+
+  <div id="programDietView" style="display:none;">
+    <button type="button" id="dietBack" class="explain-btn" style="margin-bottom:14px;">← Back to list</button>
+    <h2 class="program-detail-title">Diet</h2>
+    <p class="st-note" style="margin-top:0;">Enter your details and your goal. You get daily calories and protein, plus carbs and fat, worked out for you. Everything stays on your phone.</p>
+
+    <p class="runs-label">Sex</p>
+    <select class="runs-sel" id="dtSex"><option value="m">Man</option><option value="f">Woman</option></select>
+
+    <p class="runs-label">Age</p>
+    <input class="runs-input" id="dtAge" type="number" inputmode="numeric" min="18" max="80" step="1" placeholder="Years">
+
+    <p class="runs-label">Height</p>
+    <div id="dtCmWrap"><input class="runs-input" id="dtCm" type="number" inputmode="decimal" min="0" step="1" placeholder="cm"></div>
+    <div id="dtInWrap" style="display:none; gap:8px;">
+      <input class="runs-input" id="dtFt" type="number" inputmode="numeric" min="0" step="1" placeholder="ft">
+      <input class="runs-input" id="dtInch" type="number" inputmode="decimal" min="0" step="0.5" placeholder="in">
+    </div>
+
+    <p class="runs-label">Body weight</p>
+    <input class="runs-input" id="dtKg" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Weight">
+    <p class="st-note" style="margin-top:6px;">In <span class="wu">kg</span>.</p>
+
+    <p class="runs-label">Body fat % (about)</p>
+    <input class="runs-input" id="dtBf" type="number" inputmode="decimal" min="0" step="0.5" placeholder="Optional, but gives a better estimate">
+    <p class="st-note" style="margin-top:6px;">Rough guide for men: abs clearly visible 10-12%, lean 13-17%, average 18-24%, soft 25% and up. For women add about 8 points.</p>
+
+    <p class="runs-label">Activity</p>
+    <select class="runs-sel" id="dtAct">
+      <option value="high">High: physical job or 5-6 hard workouts a week</option>
+      <option value="light">Light: desk job, 2-3 workouts a week</option>
+      <option value="moderate" selected>Moderate: on your feet some, 3-5 workouts a week</option>
+      <option value="very">Very high: heavy manual job and training</option>
+    </select>
+
+    <p class="runs-label">Goal</p>
+    <select class="runs-sel" id="dtGoal"></select>
+
+    <div id="dtAmtWrap" style="display:none;">
+      <p class="runs-label" id="dtAmtLabel">Amount</p>
+      <input class="runs-input" id="dtAmt" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Amount">
+      <p class="st-note" style="margin-top:6px;">In <span class="wu">kg</span>.</p>
+    </div>
+    <div id="dtLevelWrap" style="display:none;">
+      <p class="runs-label">Experience</p>
+      <select class="runs-sel" id="dtLevel">
+        <option value="advanced">Advanced (3+ years)</option>
+        <option value="beginner">Beginner (under 1 year)</option>
+        <option value="intermediate" selected>Intermediate (1-3 years)</option>
+      </select>
+    </div>
+
+    <p class="runs-msg err" id="dtErr"></p>
+    <button type="button" class="runs-log-btn" id="dtCalc">Calculate</button>
+    <div id="dietResult"></div>
   </div>
 
   <div id="programEditView" style="display:none;">
@@ -2519,51 +2678,52 @@
     { name: "Leg Press", category: "Quads", muscles: "Quadriceps, glutes and some hamstrings.", howTo: "Sit in the leg press machine with feet shoulder-width apart on the platform. Bend the knees to about 90 degrees, then press through the heels until the legs are almost straight, without locking the knees fully." },
     { name: "Bench Press", category: "Chest", muscles: "Chest, front delts and triceps.", howTo: "Lie on your back on a flat bench with the bar over your chest. Lower the bar with control until it nearly touches the chest, then press it back up until the arms are straight." },
     { name: "Dumbbell Bench Press", category: "Chest", muscles: "Chest, front delts and triceps, with slightly greater range of motion than with a bar.", howTo: "Lie on a flat bench holding a dumbbell in each hand above the chest. Lower the dumbbells with control to the sides of the chest, then press them back up until the arms are straight." },
-    { name: "Dumbbell Bicep Curl", category: "Biceps", muscles: "Biceps and some forearm.", howTo: "Stand holding a dumbbell in each hand, arms at your sides. Bend the elbows and lift the dumbbells toward the shoulders without swinging the torso, lower with control." },
+    { name: "Dumbbell Bicep Curl", category: "Bis", muscles: "Biceps and some forearm.", howTo: "Stand holding a dumbbell in each hand, arms at your sides. Bend the elbows and lift the dumbbells toward the shoulders without swinging the torso, lower with control." },
     { name: "Bulgarian Split Squat", category: "Quads", muscles: "Quadriceps, glutes and hamstrings, plus balance/core.", howTo: "Stand in front of a bench, place one foot behind you on the bench. Bend the front knee and lower the hips straight down, push back up through the heel of the front foot." },
     { name: "Cable Crossover", category: "Chest", muscles: "Chest (especially inner chest) and front delts.", howTo: "Stand between two cable towers with a handle in each hand, arms out to the sides. Bring the hands together in front of the body in an arcing motion, control the weight back to the start." },
-    { name: "Chin-Ups", category: "Back", muscles: "Lats and upper back, plus biceps, with an underhand grip.", howTo: "Hang from a bar with an underhand grip (palms facing you), shoulder-width or narrower. Pull the body up until the chin is above the bar, lower with control." },
-    { name: "Dips", category: "Triceps", muscles: "Triceps, lower chest and front delts.", howTo: "Grip two parallel bars with straight arms. Lower the body by bending the elbows until the upper arms are nearly parallel to the floor, push back up." },
-    { name: "Face Pull", category: "Shoulders", muscles: "Rear delts, upper back and rotator cuff.", howTo: "Use a rope on a cable machine at face or chest height. Pull the rope toward the face with the elbows high, so the hands end up on either side of the head." },
-    { name: "Skull Crusher", category: "Triceps", muscles: "Triceps.", howTo: "Lie or stand holding a bar or dumbbell overhead with straight arms. Bend only at the elbows and lower the weight behind the head, then press back to the starting position." },
+    { name: "Chin-Ups", category: "Lats", muscles: "Lats and upper back, plus biceps, with an underhand grip.", howTo: "Hang from a bar with an underhand grip (palms facing you), shoulder-width or narrower. Pull the body up until the chin is above the bar, lower with control." },
+    { name: "Dips", category: "Tris", muscles: "Triceps, lower chest and front delts.", howTo: "Grip two parallel bars with straight arms. Lower the body by bending the elbows until the upper arms are nearly parallel to the floor, push back up." },
+    { name: "Face Pull", category: "Rear Delts", muscles: "Rear delts, upper back and rotator cuff.", howTo: "Use a rope on a cable machine at face or chest height. Pull the rope toward the face with the elbows high, so the hands end up on either side of the head." },
+    { name: "Skull Crusher", category: "Tris", muscles: "Triceps.", howTo: "Lie or stand holding a bar or dumbbell overhead with straight arms. Bend only at the elbows and lower the weight behind the head, then press back to the starting position." },
     { name: "Front Squat", category: "Quads", muscles: "Mainly quadriceps, plus glutes and core.", howTo: "Hold a bar in front of the shoulders with the elbows high. Bend the knees and hips into a controlled squat, push back up with the weight still in front of the shoulders." },
-    { name: "Good Morning", category: "Hamstrings", muscles: "Hamstrings, glutes and lower back.", howTo: "Stand with a bar on the upper back. With slightly bent knees, hinge the torso forward from the hips until nearly parallel to the floor, stand back up by extending the hips." },
+    { name: "Good Morning", category: "Hams", muscles: "Hamstrings, glutes and lower back.", howTo: "Stand with a bar on the upper back. With slightly bent knees, hinge the torso forward from the hips until nearly parallel to the floor, stand back up by extending the hips." },
     { name: "Dumbbell Row", category: "Back", muscles: "Back (lats, upper back) and biceps.", howTo: "Support one hand and one knee on a bench, hold a dumbbell in the other hand with a straight arm. Pull the dumbbell up toward the hip, lower with control." },
     { name: "Hip Thrust", category: "Glutes", muscles: "Mainly glutes, plus hamstrings.", howTo: "Lean your upper back against a bench with a bar over your hips, feet on the floor. Press the hips up until the body forms a straight line from knees to shoulders, lower with control." },
     { name: "Kettlebell Swing", category: "Glutes", muscles: "Glutes, hamstrings and lower back, with some core and shoulder involvement.", howTo: "Stand with the kettlebell in front of you, hips bent. Swing the kettlebell between your legs and use a powerful hip drive to swing it up to chest height, let it swing back." },
     { name: "Squat", category: "Quads", muscles: "Quadriceps, glutes, hamstrings and core.", howTo: "Stand with the bar on the upper back, feet shoulder-width apart. Bend the knees and hips and lower the hips as if sitting on a chair, push back up." },
-    { name: "Pull-Ups", category: "Back", muscles: "Lats and biceps, with an overhand grip.", howTo: "Hang from a bar with an overhand grip (palms away from you), slightly wider than shoulder-width. Pull the body up until the chin is above the bar, lower with control." },
-    { name: "Lateral Raise", category: "Shoulders", muscles: "Side delts (lateral deltoid).", howTo: "Stand holding a dumbbell in each hand at your sides. Raise the arms out to the sides until roughly at shoulder height, lower with control." },
+    { name: "Pull-Ups", category: "Lats", muscles: "Lats and biceps, with an overhand grip.", howTo: "Hang from a bar with an overhand grip (palms away from you), slightly wider than shoulder-width. Pull the body up until the chin is above the bar, lower with control." },
+    { name: "Lateral Raise", category: "Side Delts", muscles: "Side delts (lateral deltoid).", howTo: "Stand holding a dumbbell in each hand at your sides. Raise the arms out to the sides until roughly at shoulder height, lower with control." },
     { name: "Deadlift", category: "Back", muscles: "The whole posterior chain: glutes, hamstrings, lower back, plus grip and upper back.", howTo: "Stand with the bar over your mid-foot. Hinge down with a straight back and grip the bar, lift it by extending the hips and knees simultaneously until standing upright." },
-    { name: "Stiff-Leg Deadlift", category: "Hamstrings", muscles: "Hamstrings and glutes, plus lower back.", howTo: "Hold a bar in front of the thighs with nearly straight knees. Lower the bar along the legs by hinging at the hips until you feel a stretch in the hamstrings, stand back up." },
-    { name: "Lat Pulldown", category: "Back", muscles: "Lats and biceps.", howTo: "Sit at a pulldown machine and grip the bar wider than shoulder-width. Pull the bar down toward the upper chest, let it return with control." },
-    { name: "Overhead Press", category: "Shoulders", muscles: "Shoulders (especially front), triceps and upper chest.", howTo: "Stand with the bar at shoulder height, grip slightly wider than shoulder-width. Press the bar straight overhead until the arms are straight, lower with control." },
+    { name: "Stiff-Leg Deadlift", category: "Hams", muscles: "Hamstrings and glutes, plus lower back.", howTo: "Hold a bar in front of the thighs with nearly straight knees. Lower the bar along the legs by hinging at the hips until you feel a stretch in the hamstrings, stand back up." },
+    { name: "Lat Pulldown", category: "Lats", muscles: "Lats and biceps.", howTo: "Sit at a pulldown machine and grip the bar wider than shoulder-width. Pull the bar down toward the upper chest, let it return with control." },
+    { name: "Overhead Press", category: "Front Delts", muscles: "Shoulders (especially front), triceps and upper chest.", howTo: "Stand with the bar at shoulder height, grip slightly wider than shoulder-width. Press the bar straight overhead until the arms are straight, lower with control." },
     { name: "Plank", category: "Abs", muscles: "Core (abs and lower back), plus shoulders.", howTo: "Support yourself on forearms and toes with the body in a straight line from head to heels. Hold tension in the abs and glutes without letting the hips sag or rise." },
-    { name: "Seated Cable Row", category: "Back", muscles: "Back (mid-back) and biceps.", howTo: "Sit with feet in the footrests and grip the handle with straight arms. Pull the handle toward the stomach while squeezing the shoulder blades together, let it return with control." },
+    { name: "Seated Cable Row", category: "Upper Back", muscles: "Back (mid-back) and biceps.", howTo: "Sit with feet in the footrests and grip the handle with straight arms. Pull the handle toward the stomach while squeezing the shoulder blades together, let it return with control." },
     { name: "Barbell Row", category: "Back", muscles: "Back (mid and upper back), biceps and rear delts.", howTo: "Hinge the torso forward with a straight back, hold the bar with straight arms. Pull the bar up toward the stomach while squeezing the shoulder blades together, lower with control." },
     { name: "Russian Twist", category: "Abs", muscles: "Obliques and core.", howTo: "Sit with the torso leaned slightly back and feet lifted or on the floor. Twist the torso from side to side, optionally holding a weight." },
-    { name: "Seated Leg Curl", category: "Hamstrings", muscles: "Hamstrings.", howTo: "Sit in the machine with the pad over the ankles. Bend the knees and pull the pad down toward the seat, let it return with control." },
+    { name: "Seated Leg Curl", category: "Hams", muscles: "Hamstrings.", howTo: "Sit in the machine with the pad over the ankles. Bend the knees and pull the pad down toward the seat, let it return with control." },
     { name: "Leg Extension", category: "Quads", muscles: "Quadriceps.", howTo: "Sit in the machine with the pad over the ankles. Extend the knees until the legs are nearly straight, lower with control." },
     { name: "Sit-Ups", category: "Abs", muscles: "Rectus abdominis and hip flexors.", howTo: "Lie on your back with bent knees and feet on the floor. Lift the torso up toward the knees by flexing at the abs, lower with control." },
     { name: "Incline Bench Press", category: "Chest", muscles: "Upper chest, front delts and triceps.", howTo: "Lie on a bench angled 30-45 degrees with the bar over your upper chest. Lower the bar with control to the upper chest, then press it back up." },
-    { name: "Dumbbell Shoulder Press", category: "Shoulders", muscles: "Shoulders and triceps.", howTo: "Sit or stand holding a dumbbell in each hand at shoulder height. Press the dumbbells straight up until the arms are nearly straight, lower with control." },
-    { name: "Barbell Curl", category: "Biceps", muscles: "Biceps and forearm.", howTo: "Stand holding a bar in front of the thighs, shoulder-width grip. Bend the elbows and lift the bar toward the chest without swinging the body, lower with control." },
+    { name: "Dumbbell Shoulder Press", category: "Front Delts", muscles: "Shoulders and triceps.", howTo: "Sit or stand holding a dumbbell in each hand at shoulder height. Press the dumbbells straight up until the arms are nearly straight, lower with control." },
+    { name: "Barbell Curl", category: "Bis", muscles: "Biceps and forearm.", howTo: "Stand holding a bar in front of the thighs, shoulder-width grip. Bend the elbows and lift the bar toward the chest without swinging the body, lower with control." },
     { name: "Step-Ups", category: "Quads", muscles: "Quadriceps, glutes and hamstrings.", howTo: "Stand in front of a box or bench. Place one foot on the box and push up through the heel until standing upright on the box, step down with control." },
     { name: "Standing Calf Raise", category: "Calves", muscles: "Calves.", howTo: "Stand upright, optionally with weight on the shoulders. Raise the heels as high as possible by extending the ankle, lower with control." },
     { name: "Seated Calf Raise", category: "Calves", muscles: "Calves, with more focus on the inner calf muscle (soleus).", howTo: "Sit with weight over the knees and the balls of the feet on an edge. Raise the heels as high as possible, lower with control." },
-    { name: "Straight-Arm Pulldown", category: "Back", muscles: "Lats, with minimal biceps involvement.", howTo: "Stand in front of a cable machine with the bar overhead and straight arms. Pull the bar down toward the thighs with straight arms, let it return with control." },
+    { name: "Straight-Arm Pulldown", category: "Lats", muscles: "Lats, with minimal biceps involvement.", howTo: "Stand in front of a cable machine with the bar overhead and straight arms. Pull the bar down toward the thighs with straight arms, let it return with control." },
     { name: "Superman", category: "Lower Back", muscles: "Lower back, glutes and rear delts.", howTo: "Lie on your stomach with arms extended forward. Lift arms, chest and legs off the floor simultaneously, hold briefly and lower with control." },
-    { name: "Seated Machine Shoulder Press", category: "Shoulders", muscles: "Shoulders and triceps.", howTo: "Sit in the machine with the handles at shoulder height. Press the handles straight up until the arms are nearly straight, lower with control." },
-    { name: "Triceps Kickback", category: "Triceps", muscles: "Triceps.", howTo: "Hinge the torso forward holding a dumbbell, upper arm at your side parallel to the floor. Extend the elbow backward until the arm is straight, bend back with control." },
-    { name: "Cable Triceps Pushdown", category: "Triceps", muscles: "Triceps.", howTo: "Stand in front of a cable machine with a rope or bar in a high grip, elbows at your sides. Press the weight down until the arms are straight, let it return with control." },
+    { name: "Seated Machine Shoulder Press", category: "Front Delts", muscles: "Shoulders and triceps.", howTo: "Sit in the machine with the handles at shoulder height. Press the handles straight up until the arms are nearly straight, lower with control." },
+    { name: "Triceps Kickback", category: "Tris", muscles: "Triceps.", howTo: "Hinge the torso forward holding a dumbbell, upper arm at your side parallel to the floor. Extend the elbow backward until the arm is straight, bend back with control." },
+    { name: "Cable Triceps Pushdown", category: "Tris", muscles: "Triceps.", howTo: "Stand in front of a cable machine with a rope or bar in a high grip, elbows at your sides. Press the weight down until the arms are straight, let it return with control." },
     { name: "Lunges", category: "Quads", muscles: "Quadriceps, glutes and hamstrings, plus balance.", howTo: "Stand upright and take a long step forward. Bend both knees until the back knee nearly touches the floor, push back to the start." },
     { name: "Snatch", category: "Full Body", muscles: "Full body: legs, hips, back and shoulders, with heavy focus on explosiveness.", howTo: "Lift the bar from the floor in one continuous, explosive movement straight overhead while dropping under the bar into a squat position." },
     { name: "Clean and Jerk", category: "Full Body", muscles: "Full body, especially legs, hips and shoulders.", howTo: "Lift the bar from the floor up to the shoulders (clean), stand up, then press or drive the bar explosively overhead (jerk)." },
-    { name: "Landmine Row", category: "Back", muscles: "Mid-back and biceps, focused on one side at a time.", howTo: "Stand over a bar anchored at one end, torso bent forward. Pull the bar up toward the chest with both hands on the handle, lower with control." },
+    { name: "Landmine Row", category: "Upper Back", muscles: "Mid-back and biceps, focused on one side at a time.", howTo: "Stand over a bar anchored at one end, torso bent forward. Pull the bar up toward the chest with both hands on the handle, lower with control." },
     { name: "Back Extension", category: "Lower Back", muscles: "Lower back and glutes.", howTo: "Lie with your hips on the pad of a back extension bench, ankles secured. Lower the torso forward with control, straighten back up until the body is level." },
     { name: "Machine Fly", category: "Chest", muscles: "Chest (especially inner chest) and front delts.", howTo: "Sit in the machine with elbows on the pads at chest height. Bring the arms together in front of the chest in an arcing motion, let them return with control." },
     { name: "Ab Wheel Rollout", category: "Abs", muscles: "Core, especially rectus abdominis, plus shoulders.", howTo: "Kneel and hold an ab wheel in front of you. Roll the wheel forward while keeping the body tight, pull back to start using the abs." },
-    { name: "Dumbbell Skull Crusher", category: "Triceps", muscles: "Triceps.", howTo: "Sit or stand holding a dumbbell with both hands overhead. Lower the dumbbell behind the head by bending the elbows, press back up to straight arms." },
+    { name: "Dumbbell Pullover", category: "Lats", muscles: "Lats, with some chest and triceps.", howTo: "Lie across a bench with your upper back supported and hold one dumbbell with both hands over your chest. Lower it in an arc behind your head with slightly bent arms until you feel a stretch in the lats, then pull it back over your chest." },
+    { name: "Dumbbell Skull Crusher", category: "Tris", muscles: "Triceps.", howTo: "Sit or stand holding a dumbbell with both hands overhead. Lower the dumbbell behind the head by bending the elbows, press back up to straight arms." },
     { name: "Low-to-High Cable Crossover", category: "Chest", muscles: "Upper chest and front delts.", howTo: "Stand between two cable towers with the handles low. Bring the hands upward and together in front of the torso, control the weight back to start." },
     { name: "Decline Bench Press", category: "Chest", muscles: "Lower chest, front delts and triceps.", howTo: "Lie on a bench angled downward with the bar over your lower chest. Lower the bar with control to the lower chest, then press it back up until the arms are straight." },
     { name: "Dumbbell Fly", category: "Chest", muscles: "Chest, primarily the outer and middle portion.", howTo: "Lie on a flat bench holding a dumbbell in each hand above the chest with a slight bend in the elbows. Lower the dumbbells out to the sides in an arcing motion until you feel a stretch, then bring them back together." },
@@ -2571,32 +2731,32 @@
     { name: "Hack Squat", category: "Quads", muscles: "Quadriceps, with some glutes.", howTo: "Stand in the hack squat machine with shoulders and back against the pads. Bend the knees to lower the platform, then push back up through the heels." },
     { name: "Goblet Squat", category: "Quads", muscles: "Quadriceps, glutes and core.", howTo: "Hold a dumbbell or kettlebell close to your chest with both hands. Squat down between your legs keeping the torso upright, then stand back up." },
     { name: "Sissy Squat", category: "Quads", muscles: "Quadriceps, with heavy emphasis on the lower portion.", howTo: "Hold onto something for balance and rise onto your toes. Lean back and bend the knees while keeping hips extended, lowering until you feel a deep stretch, then rise back up." },
-    { name: "Hammer Curl", category: "Biceps", muscles: "Biceps and forearm (brachialis).", howTo: "Stand holding a dumbbell in each hand with palms facing your body. Bend the elbows and curl the dumbbells up while keeping the palms facing in, lower with control." },
-    { name: "Preacher Curl", category: "Biceps", muscles: "Biceps, especially the lower portion.", howTo: "Sit at a preacher bench with your upper arms resting on the pad, holding a bar or dumbbell. Curl the weight up toward the shoulders, lower with control without letting the arms fully lock out." },
-    { name: "Concentration Curl", category: "Biceps", muscles: "Biceps, with strict isolation.", howTo: "Sit and rest your elbow against the inside of your thigh, holding a dumbbell. Curl the dumbbell up toward the shoulder without swinging, lower with control." },
-    { name: "Cable Curl", category: "Biceps", muscles: "Biceps, with constant tension throughout the movement.", howTo: "Stand facing a low cable pulley holding the handle with an underhand grip. Curl the handle up toward the shoulders, lower with control." },
-    { name: "Incline Dumbbell Curl", category: "Biceps", muscles: "Biceps, with an emphasis on the long head from the stretched position.", howTo: "Sit back on an incline bench holding a dumbbell in each hand, arms hanging straight down. Curl the dumbbells up toward the shoulders, lower with control." },
-    { name: "EZ-Bar Curl", category: "Biceps", muscles: "Biceps and forearm, with less wrist strain than a straight bar.", howTo: "Stand holding an EZ-bar with an underhand grip on the angled part of the bar. Curl the bar up toward the chest, lower with control." },
-    { name: "Spider Curl", category: "Biceps", muscles: "Biceps, with strict isolation and peak contraction.", howTo: "Lie face-down on an incline bench with arms hanging straight down, holding a bar or dumbbells. Curl the weight up toward the shoulders, lower with control." },
-    { name: "Zottman Curl", category: "Biceps", muscles: "Biceps on the way up, forearm on the way down.", howTo: "Stand holding a dumbbell in each hand with palms facing up. Curl the dumbbells up, then rotate the palms to face down before lowering with control." },
+    { name: "Hammer Curl", category: "Bis", muscles: "Biceps and forearm (brachialis).", howTo: "Stand holding a dumbbell in each hand with palms facing your body. Bend the elbows and curl the dumbbells up while keeping the palms facing in, lower with control." },
+    { name: "Preacher Curl", category: "Bis", muscles: "Biceps, especially the lower portion.", howTo: "Sit at a preacher bench with your upper arms resting on the pad, holding a bar or dumbbell. Curl the weight up toward the shoulders, lower with control without letting the arms fully lock out." },
+    { name: "Concentration Curl", category: "Bis", muscles: "Biceps, with strict isolation.", howTo: "Sit and rest your elbow against the inside of your thigh, holding a dumbbell. Curl the dumbbell up toward the shoulder without swinging, lower with control." },
+    { name: "Cable Curl", category: "Bis", muscles: "Biceps, with constant tension throughout the movement.", howTo: "Stand facing a low cable pulley holding the handle with an underhand grip. Curl the handle up toward the shoulders, lower with control." },
+    { name: "Incline Dumbbell Curl", category: "Bis", muscles: "Biceps, with an emphasis on the long head from the stretched position.", howTo: "Sit back on an incline bench holding a dumbbell in each hand, arms hanging straight down. Curl the dumbbells up toward the shoulders, lower with control." },
+    { name: "EZ-Bar Curl", category: "Bis", muscles: "Biceps and forearm, with less wrist strain than a straight bar.", howTo: "Stand holding an EZ-bar with an underhand grip on the angled part of the bar. Curl the bar up toward the chest, lower with control." },
+    { name: "Spider Curl", category: "Bis", muscles: "Biceps, with strict isolation and peak contraction.", howTo: "Lie face-down on an incline bench with arms hanging straight down, holding a bar or dumbbells. Curl the weight up toward the shoulders, lower with control." },
+    { name: "Zottman Curl", category: "Bis", muscles: "Biceps on the way up, forearm on the way down.", howTo: "Stand holding a dumbbell in each hand with palms facing up. Curl the dumbbells up, then rotate the palms to face down before lowering with control." },
     { name: "T-Bar Row", category: "Back", muscles: "Mid-back and lats, plus biceps.", howTo: "Straddle a T-bar row machine or landmine bar with a handle attached, torso bent forward. Pull the handle up toward the chest while squeezing the shoulder blades together, lower with control." },
-    { name: "Close-Grip Bench Press", category: "Triceps", muscles: "Triceps, chest and front delts.", howTo: "Lie on a flat bench and grip the bar with hands shoulder-width apart or closer. Lower the bar to the lower chest keeping the elbows close to the body, press back up." },
-    { name: "Overhead Triceps Extension", category: "Triceps", muscles: "Triceps, especially the long head.", howTo: "Stand or sit holding a dumbbell with both hands overhead. Bend the elbows to lower the weight behind the head, extend back up to straight arms." },
-    { name: "Diamond Push-ups", category: "Triceps", muscles: "Triceps, chest and front delts.", howTo: "Get into a push-up position with your hands close together forming a diamond shape with the thumbs and index fingers. Lower the chest toward the hands, push back up." },
-    { name: "Bench Dips", category: "Triceps", muscles: "Triceps, front delts and chest.", howTo: "Place your hands on a bench behind you with legs extended in front. Lower your body by bending the elbows, then push back up." },
-    { name: "JM Press", category: "Triceps", muscles: "Triceps, with some chest involvement.", howTo: "Lie on a flat bench holding a bar with a shoulder-width grip. Lower the bar toward the neck/chin by bending the elbows, press back up to straight arms." },
-    { name: "Arnold Press", category: "Shoulders", muscles: "Front and side delts, plus triceps.", howTo: "Sit holding a dumbbell in each hand at shoulder height with palms facing you. Press the dumbbells overhead while rotating the palms to face forward, reverse on the way down." },
-    { name: "Front Raise", category: "Shoulders", muscles: "Front delts.", howTo: "Stand holding a dumbbell in each hand in front of your thighs. Raise the dumbbells straight out in front of you to shoulder height, lower with control." },
-    { name: "Upright Row", category: "Shoulders", muscles: "Side delts and traps.", howTo: "Stand holding a bar or dumbbells in front of your thighs. Pull the weight straight up toward your chin, leading with the elbows, lower with control." },
-    { name: "Reverse Fly", category: "Shoulders", muscles: "Rear delts and upper back.", howTo: "Bend the torso forward holding a dumbbell in each hand, arms hanging down. Raise the arms out to the sides, squeezing the shoulder blades together, lower with control." },
-    { name: "Cable Lateral Raise", category: "Shoulders", muscles: "Side delts, with constant tension.", howTo: "Stand beside a low cable pulley and grip the handle with the far hand across your body. Raise the arm out to the side until roughly shoulder height, lower with control." },
-    { name: "Romanian Deadlift", category: "Hamstrings", muscles: "Hamstrings and glutes, plus lower back.", howTo: "Hold a bar in front of your thighs with a slight bend in the knees. Hinge at the hips to lower the bar along your legs until you feel a stretch in the hamstrings, stand back up." },
-    { name: "Nordic Hamstring Curl", category: "Hamstrings", muscles: "Hamstrings, with heavy eccentric emphasis.", howTo: "Kneel with your ankles anchored and torso upright. Lower your body forward as slowly as possible using your hamstrings, catch yourself with your hands and push back up." },
-    { name: "Glute-Ham Raise", category: "Hamstrings", muscles: "Hamstrings and glutes.", howTo: "Position yourself in a glute-ham developer with ankles secured. Lower your torso forward with control, then curl back up using the hamstrings." },
-    { name: "Single-Leg Deadlift", category: "Hamstrings", muscles: "Hamstrings and glutes, plus balance.", howTo: "Stand on one leg holding a dumbbell in the opposite hand. Hinge forward at the hip while extending the free leg behind you, then return to standing." },
-    { name: "Cable Pull-Through", category: "Hamstrings", muscles: "Hamstrings and glutes.", howTo: "Stand facing away from a low cable with the rope between your legs. Hinge forward at the hips, then drive them forward to stand up, squeezing the glutes." },
-    { name: "Lying Leg Curl", category: "Hamstrings", muscles: "Hamstrings.", howTo: "Lie face-down in the machine with the pad over your ankles. Curl the pad up toward your glutes, lower with control." },
-    { name: "Kettlebell Deadlift", category: "Hamstrings", muscles: "Hamstrings, glutes and lower back.", howTo: "Stand over a kettlebell with feet hip-width apart. Hinge down to grip the handle with a flat back, stand up by extending the hips." },
+    { name: "Close-Grip Bench Press", category: "Tris", muscles: "Triceps, chest and front delts.", howTo: "Lie on a flat bench and grip the bar with hands shoulder-width apart or closer. Lower the bar to the lower chest keeping the elbows close to the body, press back up." },
+    { name: "Overhead Triceps Extension", category: "Tris", muscles: "Triceps, especially the long head.", howTo: "Stand or sit holding a dumbbell with both hands overhead. Bend the elbows to lower the weight behind the head, extend back up to straight arms." },
+    { name: "Diamond Push-ups", category: "Tris", muscles: "Triceps, chest and front delts.", howTo: "Get into a push-up position with your hands close together forming a diamond shape with the thumbs and index fingers. Lower the chest toward the hands, push back up." },
+    { name: "Bench Dips", category: "Tris", muscles: "Triceps, front delts and chest.", howTo: "Place your hands on a bench behind you with legs extended in front. Lower your body by bending the elbows, then push back up." },
+    { name: "JM Press", category: "Tris", muscles: "Triceps, with some chest involvement.", howTo: "Lie on a flat bench holding a bar with a shoulder-width grip. Lower the bar toward the neck/chin by bending the elbows, press back up to straight arms." },
+    { name: "Arnold Press", category: "Front Delts", muscles: "Front and side delts, plus triceps.", howTo: "Sit holding a dumbbell in each hand at shoulder height with palms facing you. Press the dumbbells overhead while rotating the palms to face forward, reverse on the way down." },
+    { name: "Front Raise", category: "Front Delts", muscles: "Front delts.", howTo: "Stand holding a dumbbell in each hand in front of your thighs. Raise the dumbbells straight out in front of you to shoulder height, lower with control." },
+    { name: "Upright Row", category: "Side Delts", muscles: "Side delts and traps.", howTo: "Stand holding a bar or dumbbells in front of your thighs. Pull the weight straight up toward your chin, leading with the elbows, lower with control." },
+    { name: "Reverse Fly", category: "Rear Delts", muscles: "Rear delts and upper back.", howTo: "Bend the torso forward holding a dumbbell in each hand, arms hanging down. Raise the arms out to the sides, squeezing the shoulder blades together, lower with control." },
+    { name: "Cable Lateral Raise", category: "Side Delts", muscles: "Side delts, with constant tension.", howTo: "Stand beside a low cable pulley and grip the handle with the far hand across your body. Raise the arm out to the side until roughly shoulder height, lower with control." },
+    { name: "Romanian Deadlift", category: "Hams", muscles: "Hamstrings and glutes, plus lower back.", howTo: "Hold a bar in front of your thighs with a slight bend in the knees. Hinge at the hips to lower the bar along your legs until you feel a stretch in the hamstrings, stand back up." },
+    { name: "Nordic Hamstring Curl", category: "Hams", muscles: "Hamstrings, with heavy eccentric emphasis.", howTo: "Kneel with your ankles anchored and torso upright. Lower your body forward as slowly as possible using your hamstrings, catch yourself with your hands and push back up." },
+    { name: "Glute-Ham Raise", category: "Hams", muscles: "Hamstrings and glutes.", howTo: "Position yourself in a glute-ham developer with ankles secured. Lower your torso forward with control, then curl back up using the hamstrings." },
+    { name: "Single-Leg Deadlift", category: "Hams", muscles: "Hamstrings and glutes, plus balance.", howTo: "Stand on one leg holding a dumbbell in the opposite hand. Hinge forward at the hip while extending the free leg behind you, then return to standing." },
+    { name: "Cable Pull-Through", category: "Hams", muscles: "Hamstrings and glutes.", howTo: "Stand facing away from a low cable with the rope between your legs. Hinge forward at the hips, then drive them forward to stand up, squeezing the glutes." },
+    { name: "Lying Leg Curl", category: "Hams", muscles: "Hamstrings.", howTo: "Lie face-down in the machine with the pad over your ankles. Curl the pad up toward your glutes, lower with control." },
+    { name: "Kettlebell Deadlift", category: "Hams", muscles: "Hamstrings, glutes and lower back.", howTo: "Stand over a kettlebell with feet hip-width apart. Hinge down to grip the handle with a flat back, stand up by extending the hips." },
     { name: "Glute Bridge", category: "Glutes", muscles: "Glutes and hamstrings.", howTo: "Lie on your back with knees bent and feet flat on the floor. Press through your heels to lift your hips up, squeeze the glutes at the top, lower with control." },
     { name: "Cable Kickback", category: "Glutes", muscles: "Glutes.", howTo: "Attach an ankle cuff to a low cable and face the machine. Kick the leg straight back and up, squeezing the glute, return with control." },
     { name: "Sumo Deadlift", category: "Glutes", muscles: "Glutes, inner thighs and hamstrings.", howTo: "Stand with a wide stance and toes pointed out, gripping the bar inside your knees. Lift the bar by extending the hips and knees until standing upright." },
@@ -2644,42 +2804,42 @@
     { name: "Floor Press", category: "Chest", muscles: "Chest and triceps, with a shortened range of motion.", howTo: "Lie on the floor holding a bar or dumbbells over your chest. Lower the weight until your upper arms touch the floor, pause briefly, then press back up." },
     { name: "Decline Push-ups", category: "Chest", muscles: "Upper chest, front delts and triceps.", howTo: "Place your feet on a bench and your hands on the floor, shoulder-width apart. Lower your chest toward the floor with a straight body, then push back up." },
     { name: "Landmine Press", category: "Chest", muscles: "Upper chest, front delts and triceps.", howTo: "Hold the end of a landmine bar at chest height with one or both hands. Press the bar up and forward until your arm is straight, then lower with control." },
-    { name: "Wide-Grip Pull-Ups", category: "Back", muscles: "Lats and upper back, with biceps assisting.", howTo: "Hang from a bar with an overhand grip wider than your shoulders. Pull your chest toward the bar, then lower yourself with control." },
-    { name: "Neutral-Grip Pull-Ups", category: "Back", muscles: "Lats and mid-back, plus biceps.", howTo: "Hang from parallel handles with your palms facing each other. Pull yourself up until your chin clears the handles, then lower with control." },
-    { name: "Close-Grip Lat Pulldown", category: "Back", muscles: "Lats and biceps, with a longer range of motion.", howTo: "Sit at the pulldown machine and grip the V-handle. Pull the handle down to your upper chest, then let it rise with control." },
-    { name: "Reverse-Grip Lat Pulldown", category: "Back", muscles: "Lower lats and biceps.", howTo: "Grip the pulldown bar with your palms facing you, about shoulder-width apart. Pull the bar down toward your upper chest, then return with control." },
+    { name: "Wide-Grip Pull-Ups", category: "Lats", muscles: "Lats and upper back, with biceps assisting.", howTo: "Hang from a bar with an overhand grip wider than your shoulders. Pull your chest toward the bar, then lower yourself with control." },
+    { name: "Neutral-Grip Pull-Ups", category: "Lats", muscles: "Lats and mid-back, plus biceps.", howTo: "Hang from parallel handles with your palms facing each other. Pull yourself up until your chin clears the handles, then lower with control." },
+    { name: "Close-Grip Lat Pulldown", category: "Lats", muscles: "Lats and biceps, with a longer range of motion.", howTo: "Sit at the pulldown machine and grip the V-handle. Pull the handle down to your upper chest, then let it rise with control." },
+    { name: "Reverse-Grip Lat Pulldown", category: "Lats", muscles: "Lower lats and biceps.", howTo: "Grip the pulldown bar with your palms facing you, about shoulder-width apart. Pull the bar down toward your upper chest, then return with control." },
     { name: "Single-Arm Cable Row", category: "Back", muscles: "Lats and mid-back, one side at a time.", howTo: "Sit or stand facing a low cable with a single handle. Pull the handle toward your hip while keeping your torso still, then extend your arm with control." },
-    { name: "Chest-Supported Row", category: "Back", muscles: "Mid-back and rear delts, without lower back strain.", howTo: "Lie chest-down on an incline bench holding a dumbbell in each hand. Row the weights up toward your ribs, squeezing your shoulder blades together, then lower." },
+    { name: "Chest-Supported Row", category: "Upper Back", muscles: "Mid-back and rear delts, without lower back strain.", howTo: "Lie chest-down on an incline bench holding a dumbbell in each hand. Row the weights up toward your ribs, squeezing your shoulder blades together, then lower." },
     { name: "Machine Row", category: "Back", muscles: "Lats and mid-back.", howTo: "Sit with your chest against the pad and grip the handles. Pull your elbows back, squeezing your shoulder blades together, then return with control." },
     { name: "Pendlay Row", category: "Back", muscles: "Mid-back, lats and rear delts, from a dead stop.", howTo: "Bend forward with your torso parallel to the floor and the bar on the ground. Explosively row the bar to your lower chest, then lower it back to the floor." },
     { name: "Inverted Row", category: "Back", muscles: "Mid-back, lats and biceps.", howTo: "Lie under a bar set at waist height and grab it with an overhand grip. Keep your body straight and pull your chest to the bar, then lower with control." },
-    { name: "Seated Barbell Shoulder Press", category: "Shoulders", muscles: "Front and side delts, plus triceps.", howTo: "Sit on a bench with back support and hold a bar at shoulder height. Press the bar overhead until your arms are straight, then lower it to chin height." },
-    { name: "Smith Machine Shoulder Press", category: "Shoulders", muscles: "Front and side delts, plus triceps.", howTo: "Sit under the Smith machine bar and unrack it at shoulder height. Press it overhead until your arms are straight, then lower with control." },
-    { name: "Machine Lateral Raise", category: "Shoulders", muscles: "Side delts.", howTo: "Sit in the machine with your arms against the pads. Raise your arms out to the sides to shoulder height, then lower with control." },
-    { name: "Reverse Pec Deck", category: "Shoulders", muscles: "Rear delts and upper back.", howTo: "Sit facing the pad of the pec deck machine and grip the handles. Pull your arms out and back in a wide arc, then return with control." },
-    { name: "Cable Rear Delt Fly", category: "Shoulders", muscles: "Rear delts.", howTo: "Set two cables at shoulder height and grab each handle with the opposite hand. Pull your arms apart and out to the sides, then return with control." },
-    { name: "Cable Front Raise", category: "Shoulders", muscles: "Front delts.", howTo: "Stand facing away from a low cable and hold the handle in front of your thigh. Raise your arm straight ahead to shoulder height, then lower with control." },
-    { name: "Plate Front Raise", category: "Shoulders", muscles: "Front delts.", howTo: "Hold a weight plate with both hands at your thighs. Raise it straight in front of you to shoulder height, then lower with control." },
-    { name: "Lean-Away Lateral Raise", category: "Shoulders", muscles: "Side delts, with more tension at the bottom.", howTo: "Hold a support with one hand and lean away from it, holding a dumbbell in the other hand. Raise the dumbbell out to the side to shoulder height, then lower." },
-    { name: "Pike Push-ups", category: "Shoulders", muscles: "Front and side delts, plus triceps.", howTo: "Start in a downward-dog position with your hips high. Bend your elbows to lower your head toward the floor, then push back up." },
-    { name: "Alternating Dumbbell Curl", category: "Biceps", muscles: "Biceps and forearms.", howTo: "Stand holding a dumbbell in each hand. Curl one dumbbell up while the other arm stays down, then lower it and switch sides." },
-    { name: "Cross-Body Hammer Curl", category: "Biceps", muscles: "Biceps, brachialis and forearms.", howTo: "Hold a dumbbell in each hand with your palms facing in. Curl one dumbbell diagonally across your body toward the opposite shoulder, then lower and alternate." },
-    { name: "Rope Hammer Curl", category: "Biceps", muscles: "Biceps, brachialis and forearms.", howTo: "Attach a rope to a low cable and grip it with your palms facing each other. Curl the rope up toward your shoulders, then lower with control." },
-    { name: "Machine Preacher Curl", category: "Biceps", muscles: "Biceps, especially the lower portion.", howTo: "Sit with your upper arms resting on the pad and grip the handles. Curl the handles up toward your shoulders, then lower with control." },
-    { name: "Reverse Curl", category: "Biceps", muscles: "Forearms and brachialis, plus biceps.", howTo: "Hold a bar with an overhand grip at your thighs. Curl the bar up toward your chest, keeping your wrists straight, then lower with control." },
-    { name: "Drag Curl", category: "Biceps", muscles: "Biceps, especially the long head.", howTo: "Hold a barbell at your thighs and curl it up while dragging it close along your body, letting your elbows move back. Lower with control." },
-    { name: "Bayesian Cable Curl", category: "Biceps", muscles: "Biceps, with a deep stretch.", howTo: "Stand facing away from a low cable with the handle in one hand and your arm extended behind you. Curl the handle forward and up toward your shoulder, then lower." },
-    { name: "High Cable Curl", category: "Biceps", muscles: "Biceps, with a peak contraction.", howTo: "Stand between two high cables and grab the handles with your arms out to the sides. Curl the handles toward your head, then extend with control." },
-    { name: "Wide-Grip Barbell Curl", category: "Biceps", muscles: "Biceps, especially the short head.", howTo: "Hold a barbell with your hands wider than your shoulders. Curl the bar up toward your chest without swinging, then lower with control." },
-    { name: "Rope Triceps Pushdown", category: "Triceps", muscles: "Triceps, especially the lateral head.", howTo: "Attach a rope to a high cable and grip it with your elbows at your sides. Push the rope down and spread the ends apart at the bottom, then return with control." },
-    { name: "Reverse-Grip Triceps Pushdown", category: "Triceps", muscles: "Triceps, especially the medial head.", howTo: "Grip a straight bar on a high cable with an underhand grip. Push the bar down until your arms are straight, then return with control." },
-    { name: "Single-Arm Cable Pushdown", category: "Triceps", muscles: "Triceps, one side at a time.", howTo: "Hold a single handle on a high cable with your elbow at your side. Push the handle down until your arm is straight, then return with control." },
-    { name: "Overhead Cable Triceps Extension", category: "Triceps", muscles: "Triceps, especially the long head.", howTo: "Face away from a high cable with a rope overhead and your elbows bent. Extend your arms forward and up until they are straight, then return with control." },
-    { name: "Single-Arm Overhead Dumbbell Extension", category: "Triceps", muscles: "Triceps, especially the long head.", howTo: "Hold a dumbbell overhead in one hand. Lower it behind your head by bending the elbow, then extend back up." },
-    { name: "Machine Dips", category: "Triceps", muscles: "Triceps, chest and front delts.", howTo: "Sit in the dip machine and grip the handles. Press down until your arms are straight, then return with control." },
-    { name: "Tate Press", category: "Triceps", muscles: "Triceps, especially the medial head.", howTo: "Lie on a bench holding dumbbells over your chest with your elbows flared out. Lower the dumbbells toward your chest by bending the elbows, then press back up." },
-    { name: "Smith Machine Close-Grip Press", category: "Triceps", muscles: "Triceps, chest and front delts.", howTo: "Lie on a bench under the Smith machine bar with a close grip. Lower the bar to your lower chest, then press it back up." },
-    { name: "Weighted Dips", category: "Triceps", muscles: "Triceps, lower chest and front delts, with added load.", howTo: "Attach a weight to a dip belt and grip parallel bars. Lower your body until your upper arms are parallel to the floor, then press back up." },
+    { name: "Seated Barbell Shoulder Press", category: "Front Delts", muscles: "Front and side delts, plus triceps.", howTo: "Sit on a bench with back support and hold a bar at shoulder height. Press the bar overhead until your arms are straight, then lower it to chin height." },
+    { name: "Smith Machine Shoulder Press", category: "Front Delts", muscles: "Front and side delts, plus triceps.", howTo: "Sit under the Smith machine bar and unrack it at shoulder height. Press it overhead until your arms are straight, then lower with control." },
+    { name: "Machine Lateral Raise", category: "Side Delts", muscles: "Side delts.", howTo: "Sit in the machine with your arms against the pads. Raise your arms out to the sides to shoulder height, then lower with control." },
+    { name: "Reverse Pec Deck", category: "Rear Delts", muscles: "Rear delts and upper back.", howTo: "Sit facing the pad of the pec deck machine and grip the handles. Pull your arms out and back in a wide arc, then return with control." },
+    { name: "Cable Rear Delt Fly", category: "Rear Delts", muscles: "Rear delts.", howTo: "Set two cables at shoulder height and grab each handle with the opposite hand. Pull your arms apart and out to the sides, then return with control." },
+    { name: "Cable Front Raise", category: "Front Delts", muscles: "Front delts.", howTo: "Stand facing away from a low cable and hold the handle in front of your thigh. Raise your arm straight ahead to shoulder height, then lower with control." },
+    { name: "Plate Front Raise", category: "Front Delts", muscles: "Front delts.", howTo: "Hold a weight plate with both hands at your thighs. Raise it straight in front of you to shoulder height, then lower with control." },
+    { name: "Lean-Away Lateral Raise", category: "Side Delts", muscles: "Side delts, with more tension at the bottom.", howTo: "Hold a support with one hand and lean away from it, holding a dumbbell in the other hand. Raise the dumbbell out to the side to shoulder height, then lower." },
+    { name: "Pike Push-ups", category: "Front Delts", muscles: "Front and side delts, plus triceps.", howTo: "Start in a downward-dog position with your hips high. Bend your elbows to lower your head toward the floor, then push back up." },
+    { name: "Alternating Dumbbell Curl", category: "Bis", muscles: "Biceps and forearms.", howTo: "Stand holding a dumbbell in each hand. Curl one dumbbell up while the other arm stays down, then lower it and switch sides." },
+    { name: "Cross-Body Hammer Curl", category: "Bis", muscles: "Biceps, brachialis and forearms.", howTo: "Hold a dumbbell in each hand with your palms facing in. Curl one dumbbell diagonally across your body toward the opposite shoulder, then lower and alternate." },
+    { name: "Rope Hammer Curl", category: "Bis", muscles: "Biceps, brachialis and forearms.", howTo: "Attach a rope to a low cable and grip it with your palms facing each other. Curl the rope up toward your shoulders, then lower with control." },
+    { name: "Machine Preacher Curl", category: "Bis", muscles: "Biceps, especially the lower portion.", howTo: "Sit with your upper arms resting on the pad and grip the handles. Curl the handles up toward your shoulders, then lower with control." },
+    { name: "Reverse Curl", category: "Bis", muscles: "Forearms and brachialis, plus biceps.", howTo: "Hold a bar with an overhand grip at your thighs. Curl the bar up toward your chest, keeping your wrists straight, then lower with control." },
+    { name: "Drag Curl", category: "Bis", muscles: "Biceps, especially the long head.", howTo: "Hold a barbell at your thighs and curl it up while dragging it close along your body, letting your elbows move back. Lower with control." },
+    { name: "Bayesian Cable Curl", category: "Bis", muscles: "Biceps, with a deep stretch.", howTo: "Stand facing away from a low cable with the handle in one hand and your arm extended behind you. Curl the handle forward and up toward your shoulder, then lower." },
+    { name: "High Cable Curl", category: "Bis", muscles: "Biceps, with a peak contraction.", howTo: "Stand between two high cables and grab the handles with your arms out to the sides. Curl the handles toward your head, then extend with control." },
+    { name: "Wide-Grip Barbell Curl", category: "Bis", muscles: "Biceps, especially the short head.", howTo: "Hold a barbell with your hands wider than your shoulders. Curl the bar up toward your chest without swinging, then lower with control." },
+    { name: "Rope Triceps Pushdown", category: "Tris", muscles: "Triceps, especially the lateral head.", howTo: "Attach a rope to a high cable and grip it with your elbows at your sides. Push the rope down and spread the ends apart at the bottom, then return with control." },
+    { name: "Reverse-Grip Triceps Pushdown", category: "Tris", muscles: "Triceps, especially the medial head.", howTo: "Grip a straight bar on a high cable with an underhand grip. Push the bar down until your arms are straight, then return with control." },
+    { name: "Single-Arm Cable Pushdown", category: "Tris", muscles: "Triceps, one side at a time.", howTo: "Hold a single handle on a high cable with your elbow at your side. Push the handle down until your arm is straight, then return with control." },
+    { name: "Overhead Cable Triceps Extension", category: "Tris", muscles: "Triceps, especially the long head.", howTo: "Face away from a high cable with a rope overhead and your elbows bent. Extend your arms forward and up until they are straight, then return with control." },
+    { name: "Single-Arm Overhead Dumbbell Extension", category: "Tris", muscles: "Triceps, especially the long head.", howTo: "Hold a dumbbell overhead in one hand. Lower it behind your head by bending the elbow, then extend back up." },
+    { name: "Machine Dips", category: "Tris", muscles: "Triceps, chest and front delts.", howTo: "Sit in the dip machine and grip the handles. Press down until your arms are straight, then return with control." },
+    { name: "Tate Press", category: "Tris", muscles: "Triceps, especially the medial head.", howTo: "Lie on a bench holding dumbbells over your chest with your elbows flared out. Lower the dumbbells toward your chest by bending the elbows, then press back up." },
+    { name: "Smith Machine Close-Grip Press", category: "Tris", muscles: "Triceps, chest and front delts.", howTo: "Lie on a bench under the Smith machine bar with a close grip. Lower the bar to your lower chest, then press it back up." },
+    { name: "Weighted Dips", category: "Tris", muscles: "Triceps, lower chest and front delts, with added load.", howTo: "Attach a weight to a dip belt and grip parallel bars. Lower your body until your upper arms are parallel to the floor, then press back up." },
     { name: "Smith Machine Squat", category: "Quads", muscles: "Quadriceps and glutes, with a guided path.", howTo: "Stand under the Smith machine bar with your feet slightly forward. Squat down until your thighs are parallel to the floor, then stand back up." },
     { name: "Box Squat", category: "Quads", muscles: "Quadriceps, glutes and hamstrings.", howTo: "Stand in front of a box with a bar on your upper back. Sit back and down onto the box with control, pause briefly, then drive up." },
     { name: "Pause Squat", category: "Quads", muscles: "Quadriceps, glutes and core.", howTo: "Squat down with the bar on your upper back and hold the bottom position for 2-3 seconds. Drive up out of the hole without bouncing." },
@@ -2690,14 +2850,14 @@
     { name: "Single-Leg Press", category: "Quads", muscles: "Quadriceps and glutes, one leg at a time.", howTo: "Sit in the leg press and place one foot on the platform. Lower the sled until your knee is bent about 90 degrees, then press back up." },
     { name: "Pendulum Squat", category: "Quads", muscles: "Quadriceps, with a deep guided range of motion.", howTo: "Stand on the pendulum squat platform with your shoulders under the pads. Squat down as deep as is comfortable, then drive back up." },
     { name: "Wall Sit", category: "Quads", muscles: "Quadriceps, with isometric endurance.", howTo: "Lean your back against a wall and slide down until your thighs are parallel to the floor. Hold the position for time." },
-    { name: "Dumbbell Romanian Deadlift", category: "Hamstrings", muscles: "Hamstrings and glutes, plus lower back.", howTo: "Hold a dumbbell in each hand in front of your thighs. Hinge at the hips, lowering the weights down your legs, then stand back up." },
-    { name: "Standing Leg Curl", category: "Hamstrings", muscles: "Hamstrings, one leg at a time.", howTo: "Stand facing the machine with the pad behind one ankle. Curl your heel toward your glutes, then lower with control." },
-    { name: "Single-Leg Seated Leg Curl", category: "Hamstrings", muscles: "Hamstrings, one leg at a time.", howTo: "Sit in the leg curl machine with one leg under the pad. Curl the pad down and back, then return with control." },
-    { name: "Stability Ball Leg Curl", category: "Hamstrings", muscles: "Hamstrings, glutes and core.", howTo: "Lie on your back with your heels on a stability ball and your hips lifted. Curl the ball toward your glutes, then extend your legs again." },
-    { name: "Slider Leg Curl", category: "Hamstrings", muscles: "Hamstrings and glutes.", howTo: "Lie on your back with your heels on sliders and your hips lifted. Slide your heels toward your glutes, then slide them back out." },
-    { name: "45-Degree Hip Extension", category: "Hamstrings", muscles: "Hamstrings, glutes and lower back.", howTo: "Position yourself on a 45-degree bench with your hips on the pad. Lower your torso with a flat back, then raise it until your body is in line." },
-    { name: "Deficit Romanian Deadlift", category: "Hamstrings", muscles: "Hamstrings and glutes, with a deeper stretch.", howTo: "Stand on a low platform holding a bar. Hinge at the hips, lowering the bar below the level of your feet, then stand back up." },
-    { name: "Dumbbell Stiff-Leg Deadlift", category: "Hamstrings", muscles: "Hamstrings and glutes.", howTo: "Hold a dumbbell in each hand with nearly straight knees. Hinge forward at the hips until you feel a hamstring stretch, then stand back up." },
+    { name: "Dumbbell Romanian Deadlift", category: "Hams", muscles: "Hamstrings and glutes, plus lower back.", howTo: "Hold a dumbbell in each hand in front of your thighs. Hinge at the hips, lowering the weights down your legs, then stand back up." },
+    { name: "Standing Leg Curl", category: "Hams", muscles: "Hamstrings, one leg at a time.", howTo: "Stand facing the machine with the pad behind one ankle. Curl your heel toward your glutes, then lower with control." },
+    { name: "Single-Leg Seated Leg Curl", category: "Hams", muscles: "Hamstrings, one leg at a time.", howTo: "Sit in the leg curl machine with one leg under the pad. Curl the pad down and back, then return with control." },
+    { name: "Stability Ball Leg Curl", category: "Hams", muscles: "Hamstrings, glutes and core.", howTo: "Lie on your back with your heels on a stability ball and your hips lifted. Curl the ball toward your glutes, then extend your legs again." },
+    { name: "Slider Leg Curl", category: "Hams", muscles: "Hamstrings and glutes.", howTo: "Lie on your back with your heels on sliders and your hips lifted. Slide your heels toward your glutes, then slide them back out." },
+    { name: "45-Degree Hip Extension", category: "Hams", muscles: "Hamstrings, glutes and lower back.", howTo: "Position yourself on a 45-degree bench with your hips on the pad. Lower your torso with a flat back, then raise it until your body is in line." },
+    { name: "Deficit Romanian Deadlift", category: "Hams", muscles: "Hamstrings and glutes, with a deeper stretch.", howTo: "Stand on a low platform holding a bar. Hinge at the hips, lowering the bar below the level of your feet, then stand back up." },
+    { name: "Dumbbell Stiff-Leg Deadlift", category: "Hams", muscles: "Hamstrings and glutes.", howTo: "Hold a dumbbell in each hand with nearly straight knees. Hinge forward at the hips until you feel a hamstring stretch, then stand back up." },
     { name: "Hip Thrust Machine", category: "Glutes", muscles: "Glutes and hamstrings.", howTo: "Sit in the hip thrust machine with the pad over your hips. Drive your hips up by squeezing the glutes, then lower with control." },
     { name: "Smith Machine Hip Thrust", category: "Glutes", muscles: "Glutes and hamstrings.", howTo: "Sit with your upper back against a bench and the Smith machine bar over your hips. Drive your hips up, squeeze the glutes, then lower." },
     { name: "Hip Abduction Machine", category: "Glutes", muscles: "Glutes, especially the outer hip.", howTo: "Sit in the machine with the pads against the outside of your knees. Push your legs apart, then return with control." },
@@ -2784,7 +2944,8 @@
     { id: 'rearDelts', name: 'Rear Delts', view: 'back' },
     { id: 'sideDelts', name: 'Side Delts', view: 'front' },
     { id: 'traps', name: 'Traps', view: 'back' },
-    { id: 'triceps', name: 'Tris', view: 'back' }
+    { id: 'triceps', name: 'Tris', view: 'back' },
+    { id: 'upperBack', name: 'Upper Back', view: 'back' }
   ];
 
   const MUSCLE_STORAGE_KEY = 'momentum-muscle-weeks';
@@ -2861,6 +3022,7 @@
   };
 
   const BACK_SVG_REGIONS = {
+    upperBack: ['M 188,52 L 198,54 L 205,60 L 206,70 L 202,80 L 188,85 L 174,80 L 170,70 L 171,60 L 178,54 Z'],
     traps: ['m 161.47664,49.184665 6.50591,-3.252954 6.76614,-3.64331 3.25295,-3.51319 2.99272,-4.944488 1.17106,-8.197445 0.6506,-5.595081 2.34212,1.4313 0.65059,4.684253 0.26024,7.286617 -0.39036,6.505908 -0.13011,6.896264 -4.55414,1.691534 -4.81437,1.691537 -3.90354,1.691537 -4.03367,0.390353 -3.12284,-1.301181 z','m 215.86603,48.534073 -2.34213,2.21201 -3.90354,1.691536 -4.94449,-1.040945 -5.85532,-1.951773 -5.07461,-1.951773 H 192.705 l -0.39036,-10.019098 -0.52047,-9.108271 0.26024,-4.684254 0.39035,-4.293899 2.99272,0.260236 0.39035,4.033663 -0.13012,5.464963 1.4313,5.204727 2.60237,4.944488 2.8626,2.602365 2.99272,2.08189 3.12283,1.301181 2.8626,1.431301 2.73248,1.4313 z'],
     neck: ['m 198.36803,26.038104 c 0,0 -1.28811,3.588289 -1.28811,3.956319 0,0.36803 -0.27602,3.128253 -0.27602,3.128253 0,0 0.55205,2.208179 0.92007,2.4842 0.36803,0.276024 2.30019,3.864313 2.30019,3.864313 l -0.27602,-8.188661 -0.55205,-5.612454 z','m 177.66635,38.919144 v -7.912639 l 0.27603,-5.336431 c 0,0 0.82806,-0.36803 0.92007,0 0.092,0.36803 0.92008,3.956319 0.92008,3.956319 0,0 0.27602,2.668217 0.27602,3.036247 0,0.368028 0.46004,1.840148 0.46004,1.840148 z'],
     lats: ['m 219.50934,73.516762 -0.26024,3.903543 -0.52047,6.050494 -0.0651,3.773427 c 0,0 -0.13012,2.602365 -0.13012,2.862601 0,0.260236 -0.19518,1.756595 -0.32529,2.016831 -0.13012,0.260237 -3.51319,9.238392 -3.51319,9.238392 l -6.39014,10.70301 -7.17658,-4.23235 -4.9684,-5.15241 -2.57621,-7.176584 -1.47212,-1.47212 -1.37115,3.772163 -5.04636,0.230162 -1.26511,-3.634293 -3.35827,3.864311 -1.65613,5.888481 -9.20075,10.48884 -5.22392,-7.68413 -2.40719,-3.96861 -2.73248,-6.636021 -1.56142,-5.530022 0.19518,-5.660141 -0.26024,-6.245672 -0.26023,-5.530022 -1.95178,-4.684252 8.06733,-7.026381 4.16378,-3.773426 0.65059,-0.13012 1.69154,1.951773 2.99272,5.595081 1.95177,6.375788 1.04094,-3.122834 0.26024,-5.204728 0.91083,-5.59508 -1.4313,-3.252954 -3.38307,-2.862598 3.3132,-1.420852 6.53253,-2.300185 2.66821,-1.058087 7.59062,0.414033 0.73605,0.276024 3.40428,1.196097 3.6803,1.288102 3.49628,1.288106 -1.56413,0.736057 -2.11617,2.392194 -1.65613,3.312268 0.55205,3.95632 1.38011,6.348513 0.55204,2.760223 2.39219,-5.612453 2.3922,-4.968401 2.5762,-2.484202 3.86432,2.944238 4.04832,3.496284 3.31227,2.392193 1.74814,1.932154 -0.73606,2.116172 z'],
@@ -3049,6 +3211,7 @@
         <span class="muscle-name">${escapeHtml(m.name)}</span>
         <div class="muscle-controls">
           <button type="button" class="muscle-minus" aria-label="Decrease">–</button>
+          <button type="button" class="muscle-minus muscle-plus" aria-label="Add trained">+</button>
           <span class="muscle-count">${count}<span class="muscle-goal-suffix">/${goal}</span></span>
         </div>
       `;
@@ -3064,7 +3227,8 @@
         saveMuscleWeeks();
         renderMusclePage();
       });
-      attachDoubleTap(card, () => {
+      card.querySelector('.muscle-plus').addEventListener('click', (e) => {
+        e.stopPropagation();
         const c = getCurrentWeekCounts();
         c[m.id] = (c[m.id] || 0) + 1;
         saveMuscleWeeks();
@@ -3110,6 +3274,9 @@
   const UNIT_KEY = 'momentum-weight-unit';
   let weightUnit = 'kg';
   try { weightUnit = localStorage.getItem(UNIT_KEY) === 'lb' ? 'lb' : 'kg'; } catch (e) {}
+  const HEIGHT_UNIT_KEY = 'momentum-height-unit';
+  let heightUnit = 'cm';
+  try { heightUnit = localStorage.getItem(HEIGHT_UNIT_KEY) === 'in' ? 'in' : 'cm'; } catch (e) {}
   function toDispNum(kg) {
     const n = parseFloat(kg);
     if (isNaN(n)) return 0;
@@ -3145,6 +3312,16 @@
       const lib = findExactExercise(ex.name);
       ex.category = lib ? lib.category : OTHER_CATEGORY;
     }
+  });
+
+  // Groups were renamed to match the Muscles page (Shoulders became Front, Side and Rear Delts)
+  const GROUP_RENAMES = { 'Biceps': 'Bis', 'Triceps': 'Tris', 'Hamstrings': 'Hams', 'Shoulders': 'Side Delts' };
+  exercises.forEach(ex => { if (GROUP_RENAMES[ex.category]) ex.category = GROUP_RENAMES[ex.category]; });
+
+  // Library exercises always follow the group in the exercise list (Back was split into Lats / Upper Back)
+  exercises.forEach(ex => {
+    const lib = findExactExercise(ex.name);
+    if (lib && ex.category !== lib.category) ex.category = lib.category;
   });
 
   let homeGroup = null; // null = muscle-group overview, otherwise the open group
@@ -3234,7 +3411,7 @@
   const categoryField = document.getElementById('categoryField');
   const fieldCategory = document.getElementById('fieldCategory');
   fieldCategory.innerHTML = '<option value="">Not selected (goes under Other)</option>' +
-    getAllCategories().map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    getAllCategories().map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c === 'Back' ? 'Back (lats + upper back)' : c)}</option>`).join('');
   const pickerOverlay = document.getElementById('pickerOverlay');
   const pickerSheet = document.getElementById('pickerSheet');
   const pickerTitle = document.getElementById('pickerTitle');
@@ -3686,7 +3863,7 @@
     } else {
       progressEmptyState.style.display = 'none';
       progressChartWrap.style.display = 'block';
-      progressSub.textContent = `${history.length} ${history.length === 1 ? 'set' : 'sets'} · weight at each rep count`;
+      progressSub.textContent = `${history.length} ${history.length === 1 ? 'set' : 'sets'} · tap a point for details`;
       drawProgressChart(history);
     }
     renderHistoryList(ex);
@@ -3786,54 +3963,72 @@
   progressOverlay.addEventListener('click', closeProgress);
 
   function drawProgressChart(history) {
-    // One line: your best weight at each rep count. Weight runs up the side from the lightest
-    // to the heaviest weight you have entered, reps run along the bottom (1-15, or further if
-    // you have entered more than 15 reps).
+    // One line through every set in date order. Weight runs up the side, dates run along the
+    // bottom, and every point shows its reps. Tap a point for the details.
     const pts = history
-      .map(h => ({ w: toDispNum(h.weight), r: parseInt(h.reps, 10), log: h.type === 'log' }))
-      .filter(p => p.w > 0 && p.r >= 1);
+      .map(h => ({ w: toDispNum(h.weight), r: parseInt(h.reps, 10), log: h.type === 'log', date: h.date, t: new Date(h.date).getTime() || 0 }))
+      .filter(p => p.w > 0 && p.r >= 1)
+      .sort((a, b) => a.t - b.t);
     if (!pts.length) {
       progressChartWrap.innerHTML = '<div class="empty-state" style="padding:30px 0;">No sets to show yet.</div>';
       return;
     }
-    const minW = Math.min(...pts.map(p => p.w)), maxW = Math.max(...pts.map(p => p.w));
-    const maxX = Math.max(15, ...pts.map(p => p.r));
-    const W = 380, H = 220, padL = 46, padR = 16, padT = 14, padB = 32;
+    const n = pts.length;
+    const lo = Math.min(...pts.map(p => p.w)), hi = Math.max(...pts.map(p => p.w));
+    const span = hi - lo;
+    const minW = span === 0 ? lo - 5 : lo - span * 0.12, maxW = span === 0 ? hi + 5 : hi + span * 0.12;
+    const W = 380, H = 250, padL = 40, padR = 22, padT = 16, padB = 44;
     const plotW = W - padL - padR, plotH = H - padT - padB;
-    const xFor = r => padL + ((r - 1) / (maxX - 1)) * plotW;
-    const flat = maxW === minW;
-    const yFor = w => flat ? padT + plotH / 2 : padT + plotH - ((w - minW) / (maxW - minW)) * plotH;
-    const fmt = n => String(parseFloat(n.toFixed(1)));
+    const xFor = i => n === 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+    const yFor = w => padT + plotH - ((w - minW) / (maxW - minW)) * plotH;
+    const fmt = v => String(parseFloat(v.toFixed(1)));
     const dim = 'var(--text-dim)';
 
-    // horizontal grid with weight labels: lightest, heaviest and two steps between
-    const ticks = flat ? [minW] : [0, 1, 2, 3].map(i => minW + ((maxW - minW) * i) / 3);
-    const grid = ticks.map(t => `<line x1="${padL}" y1="${yFor(t).toFixed(1)}" x2="${W - padR}" y2="${yFor(t).toFixed(1)}" stroke="var(--border)" stroke-width="1"/>
-      <text x="${padL - 7}" y="${(yFor(t) + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="${dim}">${fmt(t)}</text>`).join('');
-
-    const step = maxX > 20 ? Math.ceil(maxX / 15) : 1;
-    let xl = '';
-    for (let r = 1; r <= maxX; r += step) {
-      xl += `<text x="${xFor(r).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="${dim}">${r}</text>`;
+    let grid = '';
+    for (let i = 0; i <= 4; i++) {
+      const w = minW + ((maxW - minW) * i) / 4;
+      grid += `<line x1="${padL}" y1="${yFor(w).toFixed(1)}" x2="${W - padR}" y2="${yFor(w).toFixed(1)}" stroke="var(--border)" stroke-width="1"/>
+      <text x="${padL - 8}" y="${(yFor(w) + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="${dim}">${fmt(w)}</text>`;
     }
 
-    // the line follows the best weight at each rep count
-    const best = {};
-    pts.forEach(p => { if (!best[p.r] || p.w > best[p.r]) best[p.r] = p.w; });
-    const line = Object.keys(best).map(Number).sort((a, b) => a - b).map(r => [xFor(r), yFor(best[r])]);
-    const path = line.length > 1
-      ? `<path d="${line.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>` : '';
-    const dots = pts.map(p => p.log
-      ? `<circle cx="${xFor(p.r).toFixed(1)}" cy="${yFor(p.w).toFixed(1)}" r="3.6" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-width="2"/>`
-      : `<circle cx="${xFor(p.r).toFixed(1)}" cy="${yFor(p.w).toFixed(1)}" r="3.6" fill="var(--accent)"/>`).join('');
+    // dates along the bottom: at most five labels, always first and last
+    const want = Math.min(n, 5);
+    const idx = [];
+    for (let k = 0; k < want; k++) { const i = want === 1 ? 0 : Math.round((k * (n - 1)) / (want - 1)); if (!idx.includes(i)) idx.push(i); }
+    const xl = idx.map(i => `<text x="${xFor(i).toFixed(1)}" y="${H - 24}" text-anchor="middle" font-size="9.5" fill="${dim}">${formatShortDate(pts[i].date)}</text>`).join('');
+
+    const path = n > 1
+      ? `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + xFor(i).toFixed(1) + ',' + yFor(p.w).toFixed(1)).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>` : '';
+    const dots = pts.map((p, i) => {
+      const cx = xFor(i).toFixed(1), cy = yFor(p.w).toFixed(1);
+      const fill = p.log ? 'var(--bg-elevated)' : 'var(--accent)';
+      const tc = p.log ? 'var(--text)' : '#0e0f12';
+      return `<g class="pc-pt" data-i="${i}" style="cursor:pointer;">
+        <circle cx="${cx}" cy="${cy}" r="14" fill="transparent"/>
+        <circle class="pc-dot" cx="${cx}" cy="${cy}" r="9.5" fill="${fill}" stroke="var(--accent)" stroke-width="2"/>
+        <text x="${cx}" y="${(parseFloat(cy) + 3.4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${tc}" style="pointer-events:none;">${p.r}</text>
+      </g>`;
+    }).join('');
 
     progressChartWrap.innerHTML = `
-      <div class="chart-legend">Weight (${weightUnit}) by reps &nbsp;·&nbsp; filled = PR, hollow = log</div>
+      <div class="chart-legend">Weight (${weightUnit}) over time &nbsp;·&nbsp; number = reps &nbsp;·&nbsp; filled = PR, hollow = log</div>
       <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">
         ${grid}${path}${dots}${xl}
-        <text x="${(padL + plotW / 2).toFixed(1)}" y="${H - 1}" text-anchor="middle" font-size="9.5" fill="${dim}" letter-spacing="1">REPS</text>
+        <text x="${(padL + plotW / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="9.5" fill="${dim}" letter-spacing="1">DATE</text>
       </svg>
+      <div class="pc-info" id="pcInfo">Tap a point for details</div>
     `;
+    const info = progressChartWrap.querySelector('#pcInfo');
+    progressChartWrap.querySelectorAll('.pc-pt').forEach(g => {
+      g.addEventListener('click', () => {
+        const p = pts[parseInt(g.dataset.i, 10)];
+        progressChartWrap.querySelectorAll('.pc-dot').forEach(c => c.setAttribute('r', '9.5'));
+        g.querySelector('.pc-dot').setAttribute('r', '12');
+        const d = new Date(p.date);
+        const ds = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+        info.innerHTML = `<strong>${fmt(p.w)} ${weightUnit} × ${p.r}</strong><span>${p.log ? 'Log' : 'PR'} · ${ds}</span>`;
+      });
+    });
   }
 
   function formatShortDate(iso) {
@@ -4129,6 +4324,7 @@
     runUnit = u;
     try { localStorage.setItem(RUN_UNIT_KEY, u); } catch (e) {}
     document.querySelectorAll('#runsUnitSeg button').forEach(b => b.classList.toggle('active', b.dataset.unit === u));
+    applyMenuUnits();
     runDistSel.value = '';
     fillRunSelects();
     renderRuns();
@@ -4284,7 +4480,9 @@
   // --- Weight unit switch (menu) ---
   document.querySelectorAll('[data-unit-choice]').forEach(btn => {
     btn.addEventListener('click', () => {
+      const dtKeep = ['dtKg', 'dtAmt'].map(id => { const v = parseFloat(toKgStr(dtEl(id).value)); return v > 0 ? v : null; });
       weightUnit = btn.dataset.unitChoice === 'lb' ? 'lb' : 'kg';
+      ['dtKg', 'dtAmt'].forEach((id, i) => { if (dtKeep[i]) dtEl(id).value = wDisp(dtKeep[i]); });
       try { localStorage.setItem(UNIT_KEY, weightUnit); } catch (e) {}
       applyUnitLabels();
       render();
@@ -4293,7 +4491,23 @@
       closeThemeMenu();
     });
   });
+  function applyMenuUnits() {
+    document.querySelectorAll('[data-dist-choice]').forEach(b => b.classList.toggle('active', b.dataset.distChoice === runUnit));
+    document.querySelectorAll('[data-height-choice]').forEach(b => b.classList.toggle('active', b.dataset.heightChoice === heightUnit));
+  }
+  document.querySelectorAll('[data-dist-choice]').forEach(btn => {
+    btn.addEventListener('click', () => { setRunUnit(btn.dataset.distChoice === 'mi' ? 'mi' : 'km'); closeThemeMenu(); });
+  });
+  document.querySelectorAll('[data-height-choice]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cm = dtGetCm();
+      heightUnit = btn.dataset.heightChoice === 'in' ? 'in' : 'cm';
+      try { localStorage.setItem(HEIGHT_UNIT_KEY, heightUnit); } catch (e) {}
+      dtSetCm(cm); dtShowHeight(); applyMenuUnits(); closeThemeMenu();
+    });
+  });
   applyUnitLabels();
+  applyMenuUnits();
 
   // --- Backup: export and import everything the app has saved ---
   function backupKeys() {
@@ -5064,7 +5278,7 @@
   // Programs has its own sub-views (list / detail / edit). The back arrow should
   // step up one level within Programs before exiting to the main page.
   backFromPrograms.addEventListener('click', () => {
-    const inSubView = programDetailView.style.display !== 'none' || programEditView.style.display !== 'none' || programGoalView.style.display !== 'none';
+    const inSubView = programDetailView.style.display !== 'none' || programEditView.style.display !== 'none' || programGoalView.style.display !== 'none' || programDietView.style.display !== 'none';
     if (inSubView) {
       showProgramsList();
     } else {
@@ -5092,7 +5306,7 @@
     }
     if (sheet.classList.contains('show')) { closeSheet(); return true; }
     if (programsPage.classList.contains('show')) {
-      const inSubView = programDetailView.style.display !== 'none' || programEditView.style.display !== 'none' || programGoalView.style.display !== 'none';
+      const inSubView = programDetailView.style.display !== 'none' || programEditView.style.display !== 'none' || programGoalView.style.display !== 'none' || programDietView.style.display !== 'none';
       if (inSubView) showProgramsList(); else switchPage('main');
       return true;
     }
@@ -5625,6 +5839,7 @@
     programDetailView.style.display = 'none';
     programEditView.style.display = 'none';
     programGoalView.style.display = 'none';
+    programDietView.style.display = 'none';
     renderProgramLists();
   }
 
@@ -5700,6 +5915,7 @@
     programDetailView.style.display = 'block';
     programEditView.style.display = 'none';
     programGoalView.style.display = 'none';
+    programDietView.style.display = 'none';
     programDetailTitle.textContent = program.name;
     programDetailSub.textContent = program.description || `${program.days.length} day${program.days.length === 1 ? '' : 's'}`;
     programDayList.innerHTML = program.days.map(day => `
@@ -5724,8 +5940,11 @@
   // Goal program generator
   // =================================================================================
   const programGoalView = document.getElementById('programGoalView');
+  const programDietView = document.getElementById('programDietView');
   const GP_PREF = {
     'Abs': ['Hanging Leg Raise', 'Cable Crunch', 'Ab Wheel Rollout', 'Russian Twist', 'Plank'],
+    'Lats': ['Lat Pulldown', 'Pull-Ups', 'Straight-Arm Pulldown', 'Reverse-Grip Lat Pulldown', 'Chin-Ups'],
+    'Upper Back': ['Seated Cable Row', 'Chest-Supported Row', 'Landmine Row', 'T-Bar Row', 'Reverse Fly'],
     'Back': ['Barbell Row', 'Lat Pulldown', 'Seated Cable Row', 'Dumbbell Row', 'Chest-Supported Row', 'Pull-Ups', 'Straight-Arm Pulldown'],
     'Biceps': ['Barbell Curl', 'Hammer Curl', 'Incline Dumbbell Curl', 'Preacher Curl', 'Cable Curl'],
     'Calves': ['Standing Calf Raise', 'Seated Calf Raise', 'Leg Press Calf Raise', 'Single-Leg Calf Raise'],
@@ -5740,14 +5959,15 @@
     'Triceps': ['Cable Triceps Pushdown', 'Skull Crusher', 'Close-Grip Bench Press', 'Overhead Triceps Extension', 'Dips']
   };
   const GP_SUPPORT = {
-    'Abs': ['Lower Back'], 'Back': ['Biceps', 'Shoulders'], 'Biceps': ['Back', 'Triceps'], 'Calves': ['Quads'],
+    'Abs': ['Lower Back'], 'Back': ['Biceps', 'Shoulders'], 'Lats': ['Biceps', 'Shoulders'], 'Upper Back': ['Biceps', 'Shoulders'], 'Biceps': ['Back', 'Triceps'], 'Calves': ['Quads'],
     'Chest': ['Triceps', 'Shoulders'], 'Full Body': ['Quads', 'Back', 'Chest'], 'Glutes': ['Hamstrings', 'Quads'],
     'Hamstrings': ['Glutes', 'Lower Back'], 'Lower Back': ['Glutes', 'Hamstrings'], 'Quads': ['Hamstrings', 'Glutes'],
     'Shoulders': ['Triceps', 'Traps'], 'Traps': ['Shoulders', 'Back'], 'Triceps': ['Chest', 'Shoulders']
   };
   const GP_LEVELS = { beginner: { name: 'Beginner', monthly: 0.05 }, intermediate: { name: 'Intermediate', monthly: 0.02 }, advanced: { name: 'Advanced', monthly: 0.008 } };
   const GP_SKIP = ['Plank', 'Side Plank', 'Hollow Body Hold', 'Wall Sit', 'Mountain Climbers', 'Burpee', 'Jump Rope', 'Flutter Kicks', 'Bird Dog', 'Superman', 'Clamshell', 'Fire Hydrant', 'Dead Bug', 'Bicycle Crunch', 'Turkish Get-Up'];
-  const GP_MAP = { 'Lower Back': 'Back', 'Full Body': 'Quads' };
+  const GP_ALIAS = { 'Bis': 'Biceps', 'Tris': 'Triceps', 'Hams': 'Hamstrings', 'Front Delts': 'Shoulders', 'Side Delts': 'Shoulders', 'Rear Delts': 'Shoulders' };
+  const GP_MAP = { 'Lower Back': 'Back', 'Lats': 'Back', 'Upper Back': 'Back', 'Full Body': 'Quads' };
   const GP_LOWER = ['Quads', 'Hamstrings', 'Glutes', 'Lower Back', 'Calves', 'Full Body'];
   const GP_TYPE_NAMES = { strength: 'Strength (goal of 1-5 reps)', growth: 'Muscle growth (goal of 6-12 reps)', endurance: 'Endurance (goal of 13+ reps)' };
   const gpTypeFromReps = r => r <= 5 ? 'strength' : (r <= 12 ? 'growth' : 'endurance');
@@ -5829,7 +6049,7 @@
     const libNames = new Set(EXERCISE_LIBRARY.map(e => e.name.toLowerCase()));
     if (exercises.some(e => !libNames.has(e.name.toLowerCase()) && !e.category)) cats.add(OTHER_CATEGORY);
     gpEl('gpGroup').innerHTML = '<option value="">Select muscle group</option>' +
-      [...cats].sort((a, b) => a.localeCompare(b, 'en')).map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      [...cats].sort((a, b) => a.localeCompare(b, 'en')).map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c === 'Back' ? 'Back (lats + upper back)' : c)}</option>`).join('');
   }
   function gpFillExercises() {
     const group = gpEl('gpGroup').value;
@@ -5880,6 +6100,8 @@
     programEditView.style.display = 'none';
     programGoalView.style.display = 'block';
     gpMethodTouched = false;
+    gpSetMode('lift');
+    gpEl('lkErr').textContent = '';
     gpFillGroups();
     gpFillExercises();
     ['gpCurW', 'gpCurR', 'gpTgtW'].forEach(id => { gpEl(id).value = ''; });
@@ -6017,7 +6239,7 @@
 
   function gpBuildFailure(o, type) {
     const hit = o.method === 'hit';
-    const win = gpWindow(type, o.category), lo = win[0], hi = win[1], mid = Math.round((lo + hi) / 2);
+    const win = o.tgtReps <= 2 ? gpWindow(type, o.category) : [Math.max(3, o.tgtReps - 2), Math.min(20, o.tgtReps + 2)], lo = win[0], hi = win[1], mid = Math.round((lo + hi) / 2);
     const dropPct = hit ? 0.9 : 0.8;
     const built = gpBuildDays(o, () => `${o.exercise} · 1 × ${lo}-${hi}, to failure`, (nm, g) => { const w = gpWindow(type, g); return `${nm} · 1 × ${w[0]}-${w[1]}, to failure`; });
     const curve = gpCurve(gpE1rm(o.curKg, o.curReps), gpE1rm(o.tgtKg, o.tgtReps), o.level);
@@ -6123,7 +6345,7 @@
       const wk = Math.ceil(Math.log(gpE1rm(tgtKg, tgtR) / gpE1rm(curKg, curR)) / Math.log(1 + gw)) + 1;
       if (wk > 156) return err(`At a realistic pace this goal is about ${(wk / 52).toFixed(1)} years away. Set a closer goal first and aim higher once you get there.`);
     }
-    const category = gpCatOf(exercise);
+    const category = GP_ALIAS[gpCatOf(exercise)] || gpCatOf(exercise);
     const o = { exercise, category, curKg, curReps: curR, tgtKg, tgtReps: tgtR, level, method, days, tech: gpEl('gpTech').value };
     const b = method === '531' ? gpBuild531(o) : (method === 'hd' || method === 'hit') ? gpBuildFailure(o, type) : gpBuildSets(o, type);
     if (b.tooLong) return err('This goal is more than 3 years away on this method. Set a closer goal first and aim higher once you get there.');
@@ -6146,11 +6368,622 @@
     showProgramDetail(prog, true);
   });
 
+  // ====================================================================================
+  // Look goals: plans built for how you want to look (bigger shoulders, jacked, toned ...)
+  // ====================================================================================
+  const LK_NAMES = { chest: 'Chest', lats: 'Lats', upperBack: 'Upper back', sideDelts: 'Side delts', rearDelts: 'Rear delts', frontDelts: 'Front delts (pressing)', traps: 'Traps', biceps: 'Biceps', triceps: 'Triceps', quads: 'Quads', hams: 'Hamstrings', glutes: 'Glutes', calves: 'Calves', abs: 'Abs' };
+  const LK_ORDER = Object.keys(LK_NAMES);
+  const LK_BIG = { chest: 1, lats: 1, upperBack: 1, frontDelts: 1, quads: 1, hams: 1, glutes: 1 };
+  // [exercise, type (c = compound, i = isolation), reps low, reps high, kit (h = works at home, g = gym only)]
+  const LK_POOL = {
+    chest: [['Incline Dumbbell Press', 'c', 6, 10, 'h'], ['Incline Bench Press', 'c', 6, 10, 'g'], ['Dumbbell Bench Press', 'c', 6, 10, 'h'], ['Bench Press', 'c', 5, 8, 'g'], ['Dips', 'c', 6, 12, 'h'], ['Cable Crossover', 'i', 10, 15, 'g'], ['Dumbbell Fly', 'i', 10, 15, 'h'], ['Low-to-High Cable Crossover', 'i', 10, 15, 'g'], ['Machine Fly', 'i', 10, 15, 'g'], ['Push-ups', 'c', 10, 20, 'h']],
+    lats: [['Lat Pulldown', 'c', 8, 12, 'g'], ['Pull-Ups', 'c', 6, 10, 'h'], ['Neutral-Grip Pull-Ups', 'c', 6, 10, 'h'], ['Chin-Ups', 'c', 6, 10, 'h'], ['Dumbbell Row', 'c', 8, 12, 'h'], ['Close-Grip Lat Pulldown', 'c', 8, 12, 'g'], ['Single-Arm Cable Row', 'c', 8, 12, 'g'], ['Straight-Arm Pulldown', 'i', 10, 15, 'g'], ['Dumbbell Pullover', 'i', 10, 15, 'h']],
+    upperBack: [['Chest-Supported Row', 'c', 8, 12, 'h'], ['Seated Cable Row', 'c', 8, 12, 'g'], ['Barbell Row', 'c', 6, 10, 'g'], ['Inverted Row', 'c', 8, 12, 'h'], ['Landmine Row', 'c', 8, 12, 'g'], ['T-Bar Row', 'c', 8, 12, 'g'], ['Machine Row', 'c', 8, 12, 'g'], ['Dumbbell Row', 'c', 8, 12, 'h']],
+    sideDelts: [['Cable Lateral Raise', 'i', 12, 20, 'g'], ['Lateral Raise', 'i', 12, 20, 'h'], ['Machine Lateral Raise', 'i', 10, 15, 'g'], ['Lean-Away Lateral Raise', 'i', 12, 20, 'h']],
+    frontDelts: [['Dumbbell Shoulder Press', 'c', 6, 10, 'h'], ['Overhead Press', 'c', 5, 8, 'g'], ['Seated Machine Shoulder Press', 'c', 8, 12, 'g'], ['Arnold Press', 'c', 8, 12, 'h'], ['Seated Barbell Shoulder Press', 'c', 6, 10, 'g'], ['Smith Machine Shoulder Press', 'c', 6, 10, 'g']],
+    rearDelts: [['Reverse Pec Deck', 'i', 12, 20, 'g'], ['Cable Rear Delt Fly', 'i', 12, 20, 'g'], ['Reverse Fly', 'i', 12, 20, 'h'], ['Face Pull', 'i', 12, 20, 'g']],
+    traps: [['Barbell Shrug', 'i', 8, 12, 'g'], ['Dumbbell Shrug', 'i', 8, 15, 'h'], ['Rack Pull', 'c', 5, 8, 'g']],
+    biceps: [['Incline Dumbbell Curl', 'i', 8, 12, 'h'], ['Barbell Curl', 'i', 8, 12, 'g'], ['Hammer Curl', 'i', 8, 12, 'h'], ['Preacher Curl', 'i', 8, 12, 'g'], ['Cable Curl', 'i', 10, 15, 'g'], ['Spider Curl', 'i', 8, 12, 'h'], ['EZ-Bar Curl', 'i', 8, 12, 'g'], ['Dumbbell Bicep Curl', 'i', 8, 12, 'h']],
+    triceps: [['Overhead Triceps Extension', 'i', 8, 12, 'h'], ['Cable Triceps Pushdown', 'i', 10, 15, 'g'], ['Skull Crusher', 'i', 8, 12, 'g'], ['Dumbbell Skull Crusher', 'i', 8, 12, 'h'], ['Triceps Kickback', 'i', 12, 15, 'h'], ['Close-Grip Bench Press', 'c', 6, 10, 'g'], ['Diamond Push-ups', 'c', 10, 20, 'h']],
+    quads: [['Hack Squat', 'c', 6, 10, 'g'], ['Squat', 'c', 5, 8, 'g'], ['Leg Press', 'c', 8, 12, 'g'], ['Bulgarian Split Squat', 'c', 8, 12, 'h'], ['Front Squat', 'c', 6, 10, 'g'], ['Goblet Squat', 'c', 10, 15, 'h'], ['Lunges', 'c', 8, 12, 'h'], ['Step-Ups', 'c', 8, 12, 'h'], ['Leg Extension', 'i', 10, 15, 'g'], ['Sissy Squat', 'i', 10, 15, 'h']],
+    hams: [['Romanian Deadlift', 'c', 6, 10, 'h'], ['Stiff-Leg Deadlift', 'c', 6, 10, 'h'], ['Good Morning', 'c', 8, 12, 'g'], ['Seated Leg Curl', 'i', 8, 12, 'g'], ['Lying Leg Curl', 'i', 8, 12, 'g'], ['Nordic Hamstring Curl', 'i', 5, 10, 'h']],
+    glutes: [['Hip Thrust', 'c', 6, 12, 'h'], ['Bulgarian Split Squat', 'c', 8, 12, 'h'], ['Kettlebell Swing', 'c', 10, 20, 'h'], ['Glute Bridge', 'i', 10, 15, 'h'], ['Single-Leg Hip Thrust', 'i', 10, 15, 'h'], ['Cable Kickback', 'i', 12, 20, 'g']],
+    calves: [['Standing Calf Raise', 'i', 8, 15, 'g'], ['Seated Calf Raise', 'i', 10, 20, 'g'], ['Single-Leg Calf Raise', 'i', 8, 15, 'h'], ['Leg Press Calf Raise', 'i', 10, 20, 'g']],
+    abs: [['Hanging Leg Raise', 'i', 8, 15, 'h'], ['Cable Crunch', 'i', 10, 15, 'g'], ['Ab Wheel Rollout', 'i', 8, 15, 'h'], ['Sit-Ups', 'i', 12, 20, 'h'], ['Russian Twist', 'i', 15, 20, 'h']]
+  };
+  // Weekly hard sets per muscle at the peak of a four-week block: P = priority, S = growing, M = moderate, L = low
+  const LK_PEAK = { beginner: { P: 10, S: 8, M: 6, L: 3 }, intermediate: { P: 16, S: 11, M: 7, L: 4 }, advanced: { P: 20, S: 14, M: 8, L: 5 } };
+  const LK_EXTRA_OK = ['sideDelts', 'rearDelts', 'traps', 'biceps', 'triceps', 'calves', 'abs'];
+  const LK_ALT = { hams: 1 };
+  const LK_FLOOR = { P: 3, S: 2, M: 2, L: 2 };
+  const LK_RANK = { P: 0, S: 1, M: 2, L: 3 };
+  const LK_RATE = { beginner: [0.5, 1.2], intermediate: [0.25, 0.7], advanced: [0.1, 0.35] };   // % of body weight per month, conservative
+  const LK_UP = { chest: 'S', lats: 'M', upperBack: 'M', sideDelts: 'S', rearDelts: 'M', frontDelts: 'M', traps: 'L', biceps: 'M', triceps: 'S', quads: 'M', hams: 'M', glutes: 'L', calves: 'L', abs: 'L' };
+  const LK_GOALS = {
+    arms: { name: 'Bigger arms', bias: 'upper', tiers: { biceps: 'P', triceps: 'P', sideDelts: 'S', chest: 'M', lats: 'M', upperBack: 'M', rearDelts: 'M', frontDelts: 'L', traps: 'L', quads: 'M', hams: 'M', glutes: 'L', calves: 'L', abs: 'L' },
+      info: 'Biceps and triceps get the most volume, three or more exposures a week where your days allow. Triceps work includes overhead extensions and the biceps get a stretched-position curl. Pressing and rowing from the other days keep feeding the arms.' },
+    chest: { name: 'Bigger chest', bias: 'upper', tiers: { chest: 'P', triceps: 'S', sideDelts: 'S', frontDelts: 'M', lats: 'M', upperBack: 'M', rearDelts: 'M', biceps: 'M', traps: 'L', quads: 'M', hams: 'M', glutes: 'L', calves: 'L', abs: 'L' },
+      info: 'Chest is the priority and is trained at least twice a week. Incline pressing (about 30 degrees) comes first to build the upper chest, followed by a fly or crossover that keeps tension in the stretched position.' },
+    shoulders: { name: 'Bigger, rounder shoulders', bias: 'upper', tiers: { sideDelts: 'P', rearDelts: 'P', traps: 'S', upperBack: 'S', lats: 'S', chest: 'S', triceps: 'S', frontDelts: 'M', biceps: 'M', quads: 'M', hams: 'M', glutes: 'L', calves: 'L', abs: 'L' },
+      info: 'Side delts (the width) and rear delts (the depth) are the priority and are hit three or more times a week where possible. Front delts get pressing only, because chest work already trains them. Traps and upper back are built up so the shoulders sit on a thick frame.' },
+    glutes: { name: 'Glutes and legs shape', bias: 'lower', tiers: { glutes: 'P', hams: 'S', quads: 'S', calves: 'M', abs: 'M', chest: 'M', lats: 'M', upperBack: 'M', sideDelts: 'M', rearDelts: 'M', biceps: 'L', triceps: 'L', traps: 'L', frontDelts: 'L' },
+      info: 'Glutes lead the plan with heavy hip thrusts and split squats, backed by hamstrings and quads. Upper body is kept at a moderate level for balance and posture.' },
+    jacked: { name: 'Jacked upper body (steroid look)', bias: 'upper', tiers: { sideDelts: 'P', chest: 'P', lats: 'P', traps: 'S', upperBack: 'S', rearDelts: 'S', biceps: 'S', triceps: 'S', frontDelts: 'M', quads: 'M', hams: 'M', glutes: 'L', calves: 'L', abs: 'L' },
+      info: 'The look people call enhanced is mostly wide delts, thick traps, a big chest, wide lats and big arms on a lean waist. This plan puts the volume there. Naturally it takes years to get all the way, but this is the fastest honest route. Legs stay at a moderate level.' },
+    overall: { name: 'More muscle overall', bias: 'balanced', tiers: { chest: 'S', lats: 'S', upperBack: 'S', sideDelts: 'S', quads: 'S', hams: 'S', glutes: 'S', biceps: 'S', triceps: 'S', rearDelts: 'M', traps: 'M', calves: 'M', abs: 'M', frontDelts: 'L' },
+      info: 'Every big muscle group gets solid, equal volume at least twice a week. The simplest way to look bigger all over.' },
+    toned: { name: 'Toned and lean', bias: 'balanced', style: 'toned', tiers: { glutes: 'S', quads: 'S', hams: 'S', chest: 'S', lats: 'S', upperBack: 'S', sideDelts: 'S', rearDelts: 'M', biceps: 'M', triceps: 'M', calves: 'M', abs: 'M', traps: 'L', frontDelts: 'L' },
+      info: 'Toned means visible muscle on a low enough body fat. The plan builds moderate muscle all over with moderate reps, and the food guidance leans toward a small calorie deficit. You cannot choose where fat comes off, so the whole-body approach is the one that works.' },
+    vtaper: { name: 'V-taper (wide shoulders, narrow waist)', bias: 'upper', tiers: { sideDelts: 'P', lats: 'P', rearDelts: 'S', upperBack: 'S', chest: 'S', traps: 'S', biceps: 'M', triceps: 'M', frontDelts: 'L', quads: 'M', hams: 'M', glutes: 'L', calves: 'L', abs: 'L' },
+      info: 'Wide side delts and wide lats make the waist look smaller. Pulldowns, pull-ups and lateral raises lead the plan, while abs stay light so the waist does not thicken.' },
+    back: { name: 'Wider back', bias: 'upper', tiers: { lats: 'P', upperBack: 'P', rearDelts: 'S', biceps: 'S', traps: 'S', chest: 'M', sideDelts: 'M', triceps: 'M', frontDelts: 'L', quads: 'M', hams: 'M', glutes: 'L', calves: 'L', abs: 'L' },
+      info: 'Lats give width and the upper back gives thickness. Both get vertical and horizontal pulling several times a week, with rear delts and biceps supporting.' }
+  };
+  const LK_UPPER = ['chest', 'lats', 'upperBack', 'frontDelts', 'sideDelts', 'rearDelts', 'traps', 'biceps', 'triceps'];
+  const LK_LOWER = ['quads', 'hams', 'glutes', 'calves', 'abs'];
+  const LK_PUSH = ['chest', 'frontDelts', 'sideDelts', 'triceps'];
+  const LK_PULL = ['lats', 'upperBack', 'rearDelts', 'traps', 'biceps'];
+  const LK_ALL = LK_UPPER.concat(LK_LOWER);
+  function lkSplit(days, bias) {
+    const F = n => ({ name: n, m: LK_ALL });
+    const U = n => ({ name: n, m: LK_UPPER }), L = n => ({ name: n, m: LK_LOWER });
+    const P = n => ({ name: n, m: LK_PUSH }), Q = n => ({ name: n, m: LK_PULL });
+    if (days === 1) return [F('Whole body')];
+    if (days === 2) return [F('Whole body A'), F('Whole body B')];
+    if (days === 3) return [F('Whole body A'), F('Whole body B'), F('Whole body C')];
+    if (days === 4) return [U('Upper A'), L('Lower A'), U('Upper B'), L('Lower B')];
+    if (days === 5) {
+      if (bias === 'upper') return [P('Push A'), Q('Pull A'), L('Legs'), P('Push B'), Q('Pull B')];
+      if (bias === 'lower') return [L('Lower A'), U('Upper A'), L('Lower B'), U('Upper B'), L('Lower C')];
+      return [P('Push'), Q('Pull'), L('Legs'), U('Upper'), L('Lower')];
+    }
+    if (bias === 'lower') return [L('Lower A'), P('Push'), L('Lower B'), Q('Pull'), L('Lower C'), U('Upper')];
+    return [P('Push A'), Q('Pull A'), L('Legs A'), P('Push B'), Q('Pull B'), L('Legs B')];
+  }
+  function lkPickExposures(natural, want, n) {
+    const pos = i => i * 7 / n;
+    const dist = (a, b) => { const x = Math.abs(pos(a) - pos(b)); return Math.min(x, 7 - x); };
+    let ex = natural.slice();
+    if (ex.length > want) {
+      ex = want === 1 ? [ex[Math.floor((ex.length - 1) / 2)]] : Array.from({ length: want }, (_, i) => ex[Math.round(i * (ex.length - 1) / (want - 1))]);
+    }
+    while (ex.length < want) {
+      const cand = [...Array(n).keys()].filter(i => !ex.includes(i));
+      if (!cand.length) break;
+      let best = cand[0], bd = -1;
+      cand.forEach(i => {
+        const d = ex.length ? Math.min(...ex.map(j => dist(i, j))) : 9;
+        if (d > bd) { bd = d; best = i; }
+      });
+      ex.push(best);
+    }
+    return [...new Set(ex)].sort((a, b) => a - b);
+  }
+  function lkWantFreq(m, tier, days) {
+    const small = !LK_BIG[m];
+    if (tier === 'P') return Math.min(days, small ? (m === 'sideDelts' && days >= 5 ? 4 : 3) : 2);
+    if (tier === 'S' || tier === 'M') return Math.min(days, 2);
+    return 1;
+  }
+  const lkSetsFor = (sets, big, alt) => {
+    // returns [[type, sets], ...] for one exposure
+    if (alt) return sets <= 4 ? [['i', sets]] : [['i', Math.ceil(sets / 2)], ['i', Math.floor(sets / 2)]];
+    if (big) {
+      if (sets <= 4) return [['c', sets]];
+      const c = Math.min(4, Math.max(3, Math.ceil(sets * 0.55)));
+      return [['c', c], ['i', sets - c]];
+    }
+    if (sets <= 4) return [['i', sets]];
+    return [['i', Math.ceil(sets / 2)], ['i', Math.floor(sets / 2)]];
+  };
+
+  function lkBuild(o) {
+    const goal = LK_GOALS[o.goal];
+    const peakT = LK_PEAK[o.level];
+    const sess = lkSplit(o.days, goal.bias).map(s => ({ name: s.name, muscles: s.m, items: [] }));
+    const n = sess.length;
+    const setCap = Math.floor((o.minutes - 6) / 2.7);
+    const exCap = Math.floor(setCap / 2.4);
+    let trimmed = [];
+    // 1. where each muscle is trained: spaced through the week and balanced between the sessions
+    const load = sess.map(() => 0);
+    const combos = (arr, k) => {
+      if (k <= 0) return [[]];
+      if (arr.length < k) return [];
+      const out = [];
+      arr.forEach((x, i) => combos(arr.slice(i + 1), k - 1).forEach(c => out.push([x].concat(c))));
+      return out;
+    };
+    const posDist = (a, b) => { const x = Math.abs(a - b) * 7 / n; return Math.min(x, 7 - x); };
+    LK_ORDER.slice().sort((a, b) => peakT[goal.tiers[b] || 'M'] - peakT[goal.tiers[a] || 'M']).forEach(m => {
+      const tier = goal.tiers[m] || 'M';
+      const nat = sess.map((s, i) => s.muscles.includes(m) ? i : -1).filter(i => i >= 0);
+      let T = peakT[tier];
+      let k = lkWantFreq(m, tier, o.days);
+      if (!LK_EXTRA_OK.includes(m)) k = Math.min(k, nat.length);
+      k = Math.max(1, Math.min(k, n));
+      while (k > 1 && T / k < 2) k--;
+      T = Math.min(T, 8 * k);
+      let options;
+      if (k <= nat.length) options = combos(nat, k);
+      else {
+        const rest = [...Array(n).keys()].filter(i => !nat.includes(i));
+        options = combos(rest, k - nat.length).map(c => nat.concat(c));
+      }
+      let best = options[0], bc = Infinity;
+      options.forEach(c => {
+        let md = 3.5;
+        for (let x = 0; x < c.length; x++) for (let y = x + 1; y < c.length; y++) md = Math.min(md, posDist(c[x], c[y]));
+        const after = load.slice();
+        c.forEach(si => { after[si] += T / k; });
+        const cost = -4 * md + after.reduce((a, v) => a + v * v, 0) / 12;
+        if (cost < bc) { bc = cost; best = c; }
+      });
+      const base = Math.floor(T / k), rem = T - base * k;
+      best.slice().sort((a, b) => a - b).forEach((si, j) => {
+        const sets = base + (j < rem ? 1 : 0);
+        load[si] += sets;
+        sess[si].items.push({ m, tier, sets, alt: !!LK_ALT[m] && j % 2 === 1 });
+      });
+    });
+    // no session may stay empty: give it a share of the highest priority muscle that belongs to it
+    sess.forEach((s, si) => {
+      if (s.items.length) return;
+      const m = s.muscles.slice().sort((a, b) => (LK_RANK[goal.tiers[a] || 'M'] - LK_RANK[goal.tiers[b] || 'M']) || (LK_ORDER.indexOf(a) - LK_ORDER.indexOf(b)))[0];
+      const tier = goal.tiers[m] || 'M';
+      let donor = null;
+      sess.forEach(o2 => o2.items.forEach(it => { if (it.m === m && (!donor || it.sets > donor.sets)) donor = it; }));
+      if (donor && donor.sets >= 4) { const mv = Math.floor(donor.sets / 2); donor.sets -= mv; s.items.push({ m, tier, sets: mv }); }
+      else s.items.push({ m, tier, sets: 3 });
+    });
+    // 2. fit every session into the time you have: drop the least important work first
+    const exCount = it => lkSetsFor(it.sets, !!LK_BIG[it.m], it.alt).length;
+    sess.forEach(s => {
+      const total = () => s.items.reduce((a, b) => a + b.sets, 0);
+      const exs = () => s.items.reduce((a, b) => a + exCount(b), 0);
+      const over = () => (total() > setCap || exs() > exCap) && s.items.length > 0;
+      const mark = m => { if (!trimmed.includes(m)) trimmed.push(m); };
+      const shave = tier => {
+        let g = 200;
+        while (over() && g--) {
+          const it = s.items.filter(x => x.tier === tier && x.sets > LK_FLOOR[tier]).sort((a, b) => b.sets - a.sets)[0];
+          if (!it) break;
+          it.sets--; mark(it.m);
+        }
+      };
+      const remove = tier => {
+        let g = 50;
+        while (over() && g--) {
+          const it = s.items.filter(x => x.tier === tier).sort((a, b) => a.sets - b.sets)[0];
+          if (!it) break;
+          s.items.splice(s.items.indexOf(it), 1); mark(it.m);
+        }
+      };
+      remove('L'); shave('M'); shave('S'); shave('P'); remove('M'); remove('S'); remove('P');
+    });
+    // 3. exercises
+    const ratio = { P: (peakT.P - 3) / peakT.P, S: (peakT.S - 2) / peakT.S, M: (peakT.M - 1) / peakT.M, L: 1 };
+    const counter = {};
+    const achieved = {}, exposures = {};
+    const days = sess.map((s, si) => {
+      const used = new Set();
+      const list = [];
+      s.items.forEach(it => {
+        achieved[it.m] = (achieved[it.m] || 0) + it.sets;
+        exposures[it.m] = (exposures[it.m] || 0) + 1;
+        lkSetsFor(it.sets, !!LK_BIG[it.m], it.alt).forEach(([type, sets], slot) => {
+          let pool = LK_POOL[it.m].filter(p => (o.kit === 'gym' || p[4] === 'h') && !(o.level === 'beginner' && p[0] === 'Nordic Hamstring Curl'));
+          let cand = pool.filter(p => p[1] === type && !used.has(p[0]));
+          if (!cand.length) cand = pool.filter(p => !used.has(p[0]));
+          if (!cand.length) return;
+          const key = it.m + type;
+          const pick = cand[(counter[key] || 0) % cand.length];
+          counter[key] = (counter[key] || 0) + 1;
+          used.add(pick[0]);
+          let lo = pick[2], hi = pick[3];
+          if (goal.style === 'toned') { if (pick[1] === 'c') { lo = Math.max(lo, 8); hi = Math.max(hi, 12); } else { lo = Math.max(lo, 12); hi = Math.max(hi, 20); } }
+          const s0 = Math.max(2, Math.min(sets, Math.round(sets * ratio[it.tier])));
+          list.push({ name: pick[0], type: pick[1], tier: it.tier, m: it.m, sets, s0, lo, hi });
+        });
+      });
+      list.sort((a, b) => ((a.type === 'c' ? 0 : 1) - (b.type === 'c' ? 0 : 1)) || (LK_RANK[a.tier] - LK_RANK[b.tier]) || (LK_ORDER.indexOf(a.m) - LK_ORDER.indexOf(b.m)));
+      const totalSets = list.reduce((a, b) => a + b.sets, 0);
+      const mins = Math.max(30, Math.round((totalSets * 2.7 + 6) / 5) * 5);
+      return {
+        name: `Day ${si + 1} · ${s.name} · about ${mins} min`,
+        exercises: list.map(e => `${e.name} · ${e.s0} × ${e.lo}-${e.hi}${e.sets > e.s0 ? ` (up to ${e.sets} sets)` : ''}`),
+        raw: list
+      };
+    });
+    return { days, achieved, exposures, trimmed, goal, sess, setCap };
+  }
+
+  function lkPlan(o) {
+    const b = lkBuild(o);
+    const goal = b.goal;
+    const tierList = t => LK_ORDER.filter(m => (goal.tiers[m] || 'M') === t && b.achieved[m]);
+    let focus = tierList('P');
+    if (!focus.length) focus = tierList('S');
+    const peakFocus = focus.length ? Math.round(focus.reduce((a, m) => a + b.achieved[m], 0) / focus.length) : 10;
+    // weeks table: blocks of four loading weeks and one deload week
+    const W = o.weeks;
+    const weeks = [];
+    const rir = ['3 / 2', '2 / 1', '2 / 1', '1 / 0', '4 / 4'];
+    for (let w = 1; w <= W; w++) {
+      const blk = Math.floor((w - 1) / 5), j = (w - 1) % 5;
+      const peak = peakFocus + Math.min(blk, 2);
+      const sets = j === 4 ? Math.round(peak / 2) : Math.max(4, peak - (3 - j));
+      let note = '';
+      if (j === 0 && blk === 0) note = 'Start: find your working weights this week';
+      else if (j === 0) note = `Block ${blk + 1}: add one set to each focus muscle, then retest your weights`;
+      else if (j === 3) note = 'Peak week of this block';
+      else if (j === 4) note = w === W ? 'Deload, then take measurements and photos' : 'Deload: half the sets, lighter weights. Take measurements and photos';
+      weeks.push({ n: w, note, cells: [String(sets), rir[j]] });
+    }
+    // texts
+    const nameList = ms => ms.map(m => `${LK_NAMES[m].toLowerCase()} ${b.achieved[m]} sets`).join(', ');
+    const overview = [];
+    overview.push(goal.info);
+    overview.push(`Split: ${o.days} ${o.days === 1 ? 'day' : 'days'} per week (${b.sess.map(s => s.name).join(', ')}). Sessions are fitted to about ${o.minutes} minutes.`);
+    if (tierList('P').length) overview.push(`Priority muscles (hard sets per week at the peak of a block): ${nameList(tierList('P'))}.`);
+    if (tierList('S').length) overview.push(`Growing muscles: ${nameList(tierList('S'))}.`);
+    const maint = tierList('M').concat(tierList('L'));
+    if (maint.length) overview.push(`Kept at a moderate level: ${nameList(maint)}.`);
+    if (o.days <= 2) overview.push('With only 1-2 training days the weekly volume is limited, so progress will be slower than with 3-4 days. If you can add a day, do.');
+    if (b.trimmed.length) overview.push(`Your session length limited the volume for: ${b.trimmed.map(m => LK_NAMES[m].toLowerCase()).join(', ')}. Longer sessions or an extra day would let you reach the full volume.`);
+    if (goal.bias === 'upper') overview.push('Legs are still trained for balance and for a strong base. They are not the focus.');
+    const rules = [
+      'Warm up with 1-2 light ramp-up sets before the first exercise for each muscle. Later isolation exercises need no warm-up.',
+      'Effort: stop compound sets 1-3 reps before failure and isolation sets 0-2 reps before failure (the last set can go to failure). The "Reps left" column shows the target each week. A meta-analysis found more muscle growth when sets were taken close to failure (0-5 reps short).',
+      'Progression: stay at a weight until you hit the top of the rep range on every set, then add the smallest jump (2.5 kg or 5 lb on compounds, 1-2 kg on isolation).',
+      'Technique: full range of motion, about 2 seconds up and 2-3 seconds down. On stretch exercises (incline curls, overhead triceps extensions, flies, Romanian deadlifts, lateral raises) take a one second pause in the stretched position.',
+      'Rest 2-3 minutes after compound lifts and 1-2 minutes after isolation exercises.',
+      'Sets: the number after "up to" is the peak for that exercise. Start at the lower number and add about one set per muscle each week until you reach the peak in week 4. Week 5 of each block is a deload with half the sets.',
+      'If your lifts drop for two sessions in a row, or joints hurt, stay at the current number of sets and do not add more until you recover.',
+      'Log every session with the Log button. The progress graph on each exercise shows you that the weights are going up.'
+    ];
+    // nutrition
+    const bw = o.bodyKg;
+    const mass = o.goal !== 'toned';
+    const pLo = mass ? 1.6 : 1.8, pHi = mass ? 2.2 : 2.4;
+    const r5 = v => Math.round(v / 5) * 5;
+    const nutrition = [];
+    nutrition.push(bw ? `Protein: ${pLo}-${pHi} g per kg body weight, which is about ${r5(bw * pLo)}-${r5(bw * pHi)} g per day for you. Spread it over 3-5 meals.` : `Protein: ${pLo}-${pHi} g per kg body weight per day, spread over 3-5 meals. Enter your body weight to see the daily amount.`);
+    if (mass) {
+      if (o.build === 'lean') nutrition.push(`Calories: a small surplus of about ${o.level === 'advanced' ? '5' : '5-10'}% above maintenance. Gain about 0.25-0.5% of body weight per week at most.`);
+      else if (o.build === 'average') nutrition.push('Calories: maintenance to about 5% above. Beginners can often build muscle and lose some fat at the same time at maintenance.');
+      else nutrition.push('Calories: eat around maintenance or up to 10% below for the first block. Lifting hard with high protein lets you build muscle while the fat comes off, then move to a small surplus once you are leaner.');
+    } else {
+      if (o.build === 'lean') nutrition.push('Calories: around maintenance with high protein. You are already lean, so aim to keep your weight and add muscle slowly.');
+      else if (o.build === 'average') nutrition.push('Calories: about 10-15% below maintenance, which is roughly 0.25-0.5% of body weight lost per week.');
+      else nutrition.push('Calories: about 15-20% below maintenance, which is roughly 0.5-1% of body weight lost per week. Do not go faster than that, or you start losing muscle.');
+      nutrition.push('Daily steps: 8,000-10,000. Add 1-3 easy cardio sessions of 20-30 minutes a week if fat loss stalls.');
+      nutrition.push('You cannot choose where fat comes off. Studies that trained one body part found fat loss spread over the whole body, so the plan trains and feeds the whole body.');
+    }
+    nutrition.push('Sleep 7-9 hours. Muscle is built during recovery, and short sleep makes hunger harder to control. This is general guidance, not medical advice. Talk to a doctor if you have a health condition.');
+    // expectations
+    const expect = [];
+    const rate = LK_RATE[o.level], months = o.weeks / 4.345;
+    if (mass) {
+      if (bw) expect.push(`Realistic muscle gain at your level is about ${rate[0]}-${rate[1]}% of body weight per month. Over ${o.weeks} weeks that is roughly ${(bw * rate[0] / 100 * months).toFixed(1)}-${(bw * rate[1] / 100 * months).toFixed(1)} kg of muscle (about half of that for women). Scale weight also moves with water and fat.`);
+      else expect.push(`Realistic muscle gain at your level is about ${rate[0]}-${rate[1]}% of body weight per month (about half of that for women). Enter your body weight to see it in kilos.`);
+      expect.push('Most people can see a difference in photos after 8-12 weeks. Strength goes up faster than size, especially in the first months.');
+      if (o.goal === 'jacked') expect.push('The full steroid-like look is not something a natural lifter reaches in months. Expect clear changes in shoulders, traps and chest in the first year, with the biggest jump in the first 6 months. After that the progress slows down for every natural lifter. This plan is built for natural training.');
+    } else {
+      expect.push('Visible change usually comes from the combination: muscle built over months and fat lost over weeks. Photos at 4-6 weeks often show more than the scale.');
+    }
+    // tracking
+    const track = [
+      'Take front, side and back photos once a week: same light, same time of day, same pose.',
+      'Measure once a month (during the deload week): shoulders at the widest point, chest, upper arm flexed, waist at the navel, thigh. Write the numbers down.',
+      'Log your body weight on the Muscles page 2-3 times a week and look at the trend, not single days.'
+    ];
+    if (o.goal === 'vtaper' || o.goal === 'jacked' || o.goal === 'shoulders') track.push('A common benchmark: shoulder circumference divided by waist circumference. Around 1.4 reads as athletic and 1.5-1.6 as a strong V-taper. It is a rough guide, not a target to chase at any cost.');
+    // evidence
+    const why = [
+      'Volume: reviews of training studies find growth rising with weekly hard sets up to about 10 or more per muscle, which is why priority muscles sit at 10-20 sets.',
+      'Frequency: a meta-analysis found training each muscle twice a week gave more growth than once a week when volume was equal. Priority muscles are therefore trained at least twice, and small muscles like side delts three times or more where your days allow.',
+      'Stretched position: in a 12-week study of 21 beginners, triceps trained with an overhead extension grew more than with pushdowns (long head about 28% vs 20%). Plans lean on stretch exercises such as overhead extensions, incline curls and flies.',
+      'Upper chest: EMG work suggests an incline of about 30 degrees activates the upper chest more than flat or steep angles, so incline pressing leads the chest work.',
+      'Rep ranges: heavy and light sets grow muscle similarly when taken close to failure, so the plan mixes 6-10 on compounds with 10-20 on isolation work.',
+      'Protein: meta-analyses show benefits from protein up to about 1.6 g/kg per day, with higher intakes useful for some people and in a deficit.',
+      'Rates: the monthly gain estimates come from published models (Aragon, McDonald) and are lowered here, because those models are generous.'
+    ];
+    return {
+      days: b.days.map(d => ({ name: d.name, exercises: d.exercises })),
+      plan: {
+        kind: 'look', methodName: goal.name, goal: o.goal, level: o.level, daysPerWeek: o.days,
+        cols: ['Weekly sets (focus muscles)', 'Reps left (compound / isolation)'],
+        weeks,
+        sections: [{ title: 'What this plan does', items: overview }, { title: 'How to train', items: rules }, { title: 'Food and body fat', items: nutrition }, { title: 'What to expect', items: expect }, { title: 'Track your progress', items: track }, { title: 'Why it is built this way', items: why }]
+      },
+      raw: b
+    };
+  }
+  if (window.__MOMENTUM_TEST) window.__lkPlan = lkPlan;
+
+  function renderLookPlan(wrap, p) {
+    let html = '';
+    (p.sections || []).forEach(sec => {
+      html += `<p class="runs-label" style="margin-top:18px;">${escapeHtml(sec.title)}</p><ul class="plan-how">${sec.items.map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ul>`;
+    });
+    html += `<p class="runs-label">Week by week</p><div class="plan-table" style="--cols:${p.cols.length}">`;
+    html += `<div class="plan-row head"><span>Week</span>${p.cols.map(c => `<span>${escapeHtml(c)}</span>`).join('')}</div>`;
+    p.weeks.forEach(w => {
+      html += `<div class="plan-row"><span class="wk">${w.n}</span>${w.cells.map(c => `<span>${escapeHtml(c)}</span>`).join('')}${w.note ? `<span class="plan-tag">${escapeHtml(w.note)}</span>` : ''}</div>`;
+    });
+    wrap.innerHTML = html + '</div>';
+  }
+
+  // ---- Look goal form ------------------------------------------------------------
+  const gpModeLift = document.getElementById('gpModeLift'), gpModeLook = document.getElementById('gpModeLook');
+  function gpSetMode(mode) {
+    gpEl('gpLiftForm').style.display = mode === 'lift' ? 'block' : 'none';
+    gpEl('gpLookForm').style.display = mode === 'look' ? 'block' : 'none';
+    gpModeLift.classList.toggle('active', mode === 'lift');
+    gpModeLook.classList.toggle('active', mode === 'look');
+    if (mode === 'look') lkPrefill();
+  }
+  gpModeLift.addEventListener('click', () => gpSetMode('lift'));
+  gpModeLook.addEventListener('click', () => gpSetMode('look'));
+  gpEl('lkGoal').innerHTML = Object.keys(LK_GOALS).sort((a, b) => LK_GOALS[a].name.localeCompare(LK_GOALS[b].name, 'en')).map(k => `<option value="${k}">${escapeHtml(LK_GOALS[k].name)}</option>`).join('');
+  function lkGoalInfo() { gpEl('lkGoalInfo').textContent = LK_GOALS[gpEl('lkGoal').value].info; }
+  gpEl('lkGoal').addEventListener('change', lkGoalInfo);
+  function lkPrefill() {
+    lkGoalInfo();
+    const last = bodyStats.filter(s => s.weight).slice(-1)[0];
+    if (last && !gpEl('lkBW').value) gpEl('lkBW').value = wDisp(last.weight);
+    applyUnitLabels();
+  }
+  gpEl('lkGenerate').addEventListener('click', () => {
+    const err = m => { gpEl('lkErr').textContent = m; };
+    const bwRaw = parseFloat(String(gpEl('lkBW').value).replace(',', '.'));
+    const bodyKg = bwRaw > 0 ? parseFloat(toKgStr(bwRaw)) : 0;
+    if (bodyKg && (bodyKg < 30 || bodyKg > 250)) return err('Check the body weight. It looks out of range.');
+    const o = {
+      goal: gpEl('lkGoal').value, level: gpEl('lkLevel').value, build: gpEl('lkBuild').value,
+      days: parseInt(gpEl('lkDays').value, 10), minutes: parseInt(gpEl('lkMinutes').value, 10),
+      kit: gpEl('lkKit').value, weeks: parseInt(gpEl('lkWeeks').value, 10), bodyKg
+    };
+    err('');
+    const r = lkPlan(o);
+    const g = LK_GOALS[o.goal];
+    const prog = {
+      id: 'g' + Date.now(),
+      name: `Look: ${g.name}`,
+      description: `${o.days} ${o.days === 1 ? 'day' : 'days'} per week · ${o.weeks} weeks · ${o.minutes} min sessions`,
+      days: r.days,
+      plan: r.plan
+    };
+    customPrograms.unshift(prog);
+    saveCustomProgramsToStorage();
+    showProgramDetail(prog, true);
+  });
+
+    // ---- Diet: calories and protein from your numbers and your goal ----------------------
+  const DIET_KEY = 'momentum-diet-profile';
+  const dtEl = id => document.getElementById(id);
+  const DT_GOALS = {
+    gain: { name: 'Gain muscle', amt: true },
+    fat: { name: 'Lose fat', amt: true },
+    maintain: { name: 'Maintain weight', amt: false },
+    recomp: { name: 'Recompose (toned look)', amt: false },
+    abs: { name: 'See my abs', amt: false }
+  };
+  const DT_ACT = { high: 1.725, light: 1.375, moderate: 1.55, very: 1.9 };
+  const DT_MUSCLE_PCT = { beginner: 1.25, intermediate: 0.75, advanced: 0.35 };   // % of body weight per month, natural lifter
+  const DT_KCAL_KG = 7700;
+  const dtNum = id => parseFloat(String(dtEl(id).value).replace(',', '.'));
+  function dtGetCm() {
+    if (heightUnit !== 'in') return dtNum('dtCm');
+    const ft = dtNum('dtFt'), inch = dtNum('dtInch');
+    if (isNaN(ft) && isNaN(inch)) return NaN;
+    return ((ft || 0) * 12 + (inch || 0)) * 2.54;
+  }
+  function dtSetCm(cm) {
+    if (!(cm > 0)) { ['dtCm', 'dtFt', 'dtInch'].forEach(id => { dtEl(id).value = ''; }); return; }
+    const tot = cm / 2.54;
+    dtEl('dtCm').value = Math.round(cm);
+    dtEl('dtFt').value = Math.floor(tot / 12);
+    dtEl('dtInch').value = Math.round((tot - Math.floor(tot / 12) * 12) * 2) / 2;
+  }
+  function dtShowHeight() {
+    dtEl('dtCmWrap').style.display = heightUnit === 'in' ? 'none' : 'block';
+    dtEl('dtInWrap').style.display = heightUnit === 'in' ? 'flex' : 'none';
+  }
+  const dtRound = (x, n) => Math.round(x / n) * n;
+  function dietCalc(o) {
+    const m = o.sex === 'm';
+    if (!(o.age >= 18 && o.age <= 80)) return { err: 'The calculator is made for adults aged 18 to 80.' };
+    if (!(o.cm >= 120 && o.cm <= 230)) return { err: 'Check the height. It looks out of range.' };
+    if (!(o.kg >= 35 && o.kg <= 250)) return { err: 'Check the body weight. It looks out of range.' };
+    if (o.bf != null && !(o.bf >= 4 && o.bf <= 60)) return { err: 'Check the body fat percentage. It looks out of range.' };
+    const kg = o.kg, hasBf = o.bf != null;
+    const bfv = hasBf ? o.bf : (m ? 18 : 28);
+    const lbm = kg * (1 - bfv / 100);
+    const bmr = hasBf ? 370 + 21.6 * lbm : 10 * kg + 6.25 * o.cm - 5 * o.age + (m ? 5 : -161);
+    const tdee = bmr * DT_ACT[o.act];
+    let type = o.goal, fatLoss = 0, targetBf = null;
+    if (o.goal === 'abs') {
+      if (!hasBf) return { err: 'Enter your body fat percentage for this goal. It is needed to work out how much fat there is to lose.' };
+      targetBf = m ? 12 : 20;
+      if (o.bf <= targetBf + 0.5) type = 'there';
+      else fatLoss = kg - lbm / (1 - targetBf / 100);
+    }
+    if (o.goal === 'fat') {
+      if (!(o.amt > 0)) return { err: 'Enter how much you want to lose.' };
+      if (o.amt >= kg * 0.4) return { err: 'That is too much to plan in one go. Choose a smaller number.' };
+      const nb = (kg - o.amt - lbm) / (kg - o.amt) * 100;
+      if (nb < (m ? 8 : 16)) return { err: 'That would take your body fat below a healthy level. Choose a smaller number.' };
+      fatLoss = o.amt; targetBf = nb;
+    }
+    if (o.goal === 'gain' && !(o.amt > 0)) return { err: 'Enter how much muscle you want to gain.' };
+    if (o.goal === 'gain' && o.amt > 25) return { err: 'That is too much to plan in one go. Choose a smaller number, then make a new plan.' };
+    const r = { m, kg, bf: hasBf ? o.bf : null, bfv, lbm, bmr, tdee, type, hasBf, targetBf, goal: o.goal };
+    let kcal = tdee, weekly = 0, weeks = 0;
+    if (type === 'abs' || type === 'fat') {
+      const lean = m ? bfv < 15 : bfv < 24, soft = m ? bfv >= 25 : bfv >= 35;
+      const pct = lean ? 0.005 : soft ? 0.01 : 0.0075;
+      let deficit = Math.min(pct * kg * DT_KCAL_KG / 7, tdee * (lean ? 0.2 : 0.25));
+      const floor = m ? 1500 : 1200;
+      if (tdee - deficit < floor) deficit = Math.max(0, tdee - floor);
+      kcal = tdee - deficit;
+      weekly = deficit * 7 / DT_KCAL_KG;
+      weeks = weekly > 0.02 ? Math.ceil(fatLoss / weekly) : 0;
+      r.fatLoss = fatLoss; r.deficit = deficit; r.type = 'cut';
+    } else if (type === 'gain') {
+      const lvl = DT_MUSCLE_PCT[o.level] || 0.75;
+      const mRate = lvl / 100 * kg / (30.4 / 7) * (m ? 1 : 0.75);   // kg muscle per week
+      let surplus = Math.max(150, Math.min(500, (mRate / 0.6) * 5500 / 7));
+      kcal = tdee + surplus;
+      const g = surplus * 7 / 5500;
+      weeks = Math.ceil(o.amt / mRate);
+      r.mRate = mRate; r.gRate = g; r.surplus = surplus; r.amt = o.amt;
+    } else if (type === 'recomp') {
+      kcal = tdee * 0.95;
+    }
+    kcal = dtRound(kcal, 10);
+    // protein: per kg lean mass when body fat is known, otherwise per kg body weight
+    const cut = r.type === 'cut';
+    let p = hasBf ? (cut ? 2.8 : type === 'gain' ? 2.1 : 2.4) * lbm : (cut ? 2.2 : type === 'gain' ? 1.9 : 2.0) * kg;
+    p = Math.max(1.6 * kg, Math.min(2.6 * kg, p));
+    const fat = Math.max(kcal * 0.25 / 9, kg * (m ? 0.6 : 0.8));
+    const carbs = Math.max(0, (kcal - p * 4 - fat * 9) / 4);
+    Object.assign(r, { kcal, protein: dtRound(p, 5), pLo: dtRound(p * 0.9, 5), pHi: dtRound(p * 1.1, 5), fat: dtRound(fat, 1), carbs: dtRound(carbs, 5), weeks, weekly });
+    r.fiber = Math.round(kcal / 1000 * 14);
+    r.water = Math.round(kg * 35 / 100) / 10;
+    r.diff = kcal - tdee;
+    // projection
+    r.rows = [];
+    if (r.type === 'cut' || type === 'gain') {
+      const T = Math.min(weeks, 52);
+      const wks = [];
+      for (let w = 4; w < T; w += 4) wks.push(w);
+      if (T > 0) wks.push(T);
+      wks.forEach(w => {
+        let W, L;
+        if (r.type === 'cut') { W = kg - Math.min(w * weekly, fatLoss); L = lbm; }
+        else { W = kg + w * r.gRate; L = lbm + w * r.mRate; }
+        r.rows.push({ w, kg: W, bf: (W - L) / W * 100 });
+      });
+    }
+    return r;
+  }
+  function dietRender(r) {
+    const fw = x => `${wDisp(Math.round(x * 10) / 10)} ${weightUnit}`;
+    const sec = (title, items) => `<p class="runs-label" style="margin-top:18px;">${escapeHtml(title)}</p><ul class="plan-how">${items.map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ul>`;
+    let h = `<p class="runs-label" style="margin-top:22px;">Your daily targets</p>
+      <div class="dt-grid">
+        <div class="dt-cell"><span>Calories</span><b>${r.kcal}</b><i>kcal per day</i></div>
+        <div class="dt-cell"><span>Protein</span><b>${r.protein}</b><i>g · ${r.pLo}-${r.pHi} g is fine</i></div>
+        <div class="dt-cell"><span>Carbs</span><b>${r.carbs}</b><i>g per day</i></div>
+        <div class="dt-cell"><span>Fat</span><b>${r.fat}</b><i>g per day</i></div>
+      </div>`;
+    const num = [`Resting burn (BMR): about ${dtRound(r.bmr, 10)} kcal. ${r.hasBf ? 'Worked out from your lean mass.' : 'Worked out from weight, height and age. Add body fat for a sharper estimate.'}`,
+      `Maintenance with your activity: about ${dtRound(r.tdee, 10)} kcal.`];
+    if (r.diff < -10) num.push(`Target is ${Math.abs(Math.round(r.diff / 10) * 10)} kcal under maintenance.`);
+    else if (r.diff > 10) num.push(`Target is ${Math.round(r.diff / 10) * 10} kcal over maintenance.`);
+    else num.push('Target is at maintenance.');
+    num.push(`Protein is about ${(r.protein / r.kg).toFixed(1)} g per kg of body weight. Fat covers hormones and absorption. Carbs fill the rest and fuel your training.`);
+    num.push(`Aim for about ${r.fiber} g of fibre and ${r.water} litres of fluid per day.`);
+    h += sec('The numbers', num);
+    const plan = [];
+    if (r.type === 'cut') {
+      const nm = r.goal === 'abs' ? `from ${r.bf}% to about ${r.targetBf}% body fat` : `${fw(r.fatLoss)} of fat`;
+      plan.push(`Goal: ${nm}. Expected loss: about ${fw(r.weekly)} per week, so roughly ${r.weeks} weeks.`);
+      plan.push(`End weight: about ${fw(r.kg - r.fatLoss)} if you keep your muscle. Keep lifting hard and keep the protein up so the loss is fat, not muscle.`);
+      plan.push('Going faster than this costs muscle and makes the diet harder to hold. Slower is fine.');
+      if (r.goal === 'abs') plan.push('Where fat comes off first is mostly genetic, and abs show at different body fat for different people. Treat the number as a guide and judge by the mirror.');
+      plan.push('Every 8 to 12 weeks, eat at maintenance for 1 to 2 weeks. It helps hunger, energy and training quality.');
+    } else if (r.type === 'gain') {
+      plan.push(`Goal: ${fw(r.amt)} of muscle. A realistic pace for you is about ${fw(r.mRate * 4.35)} of muscle per month, so roughly ${r.weeks} weeks.`);
+      plan.push(`Scale weight will rise about ${fw(r.gRate)} per week. Some of that is fat, which is normal and can be cut off afterwards.`);
+      if (r.weeks > 52) plan.push('This is longer than a year. Build for 6 to 12 months, then recalculate with your new weight and body fat.');
+      plan.push('If the scale rises faster than about 0.5% of body weight per week, lower calories by 100 kcal. Extra speed becomes fat, not muscle.');
+    } else if (r.type === 'there') {
+      plan.push(`You are already at or below about ${r.targetBf}% body fat, where abs normally show. Targets are set at maintenance so you can hold it, or build muscle with the Gain muscle goal.`);
+    } else if (r.type === 'recomp') {
+      plan.push('Calories sit slightly under maintenance. With hard training and high protein you can add muscle and lose fat at the same time. It works best for beginners and anyone returning to training.');
+      plan.push('Progress is slow. Measure waist, take photos and watch your lifts rather than the scale.');
+    } else {
+      plan.push('Eat around maintenance and keep protein high. Your weight should stay within about 1 kg over time.');
+    }
+    h += sec('Your plan', plan);
+    if (r.rows.length) {
+      h += `<p class="runs-label">Expected progress</p><div class="plan-table" style="--cols:2"><div class="plan-row head"><span>Week</span><span>Weight</span><span>Body fat</span></div>`;
+      r.rows.forEach(x => { h += `<div class="plan-row"><span class="wk">${x.w}</span><span>${fw(x.kg)}</span><span>${x.bf.toFixed(1)}%</span></div>`; });
+      h += '</div>';
+      h = h.replace('style="--cols:2"', 'style="--cols:2"');
+    }
+    h += sec('Using the numbers', [
+      'These are estimates. Real maintenance can be 10% higher or lower. Eat the target for 2 to 3 weeks, weigh yourself each morning, and compare the weekly average.',
+      'Not moving as expected? Change calories by 100 to 150 kcal and wait another 2 weeks. Change one thing at a time.',
+      'Spread the protein over 3 to 5 meals, with 25 to 40 g in each.',
+      'Sleep 7 to 9 hours. Poor sleep makes you hungrier and costs muscle on a diet.',
+      'This is general guidance for healthy adults, not medical advice. If you have a medical condition, are pregnant or have a history of disordered eating, talk to a doctor or dietitian first.'
+    ]);
+    dtEl('dietResult').innerHTML = h;
+  }
+  function dtShowAmt() {
+    const g = DT_GOALS[dtEl('dtGoal').value];
+    dtEl('dtAmtWrap').style.display = g.amt ? 'block' : 'none';
+    dtEl('dtLevelWrap').style.display = dtEl('dtGoal').value === 'gain' ? 'block' : 'none';
+    dtEl('dtAmtLabel').textContent = dtEl('dtGoal').value === 'gain' ? 'Muscle to gain' : 'Fat to lose';
+  }
+  dtEl('dtGoal').innerHTML = Object.keys(DT_GOALS).sort((a, b) => DT_GOALS[a].name.localeCompare(DT_GOALS[b].name, 'en')).map(k => `<option value="${k}">${escapeHtml(DT_GOALS[k].name)}</option>`).join('');
+  dtEl('dtGoal').addEventListener('change', dtShowAmt);
+  function showDiet() {
+    programsListView.style.display = 'none';
+    programDetailView.style.display = 'none';
+    programEditView.style.display = 'none';
+    programGoalView.style.display = 'none';
+    programDietView.style.display = 'block';
+    let prof = {};
+    try { prof = JSON.parse(localStorage.getItem(DIET_KEY) || '{}') || {}; } catch (e) {}
+    ['dtSex', 'dtAct', 'dtGoal', 'dtLevel'].forEach(id => { if (prof[id]) dtEl(id).value = prof[id]; });
+    dtEl('dtAge').value = prof.dtAge || '';
+    dtSetCm(prof.dtCm);
+    dtShowHeight();
+    const last = bodyStats.filter(s => s.weight).slice(-1)[0];
+    const lastBf = bodyStats.filter(s => s.bodyFat).slice(-1)[0];
+    dtEl('dtKg').value = last ? wDisp(last.weight) : (prof.kg ? wDisp(prof.kg) : '');
+    dtEl('dtBf').value = lastBf ? lastBf.bodyFat : (prof.bf || '');
+    dtEl('dtAmt').value = prof.amt ? wDisp(prof.amt) : '';
+    dtEl('dtErr').textContent = '';
+    dtEl('dietResult').innerHTML = '';
+    dtShowAmt();
+    applyUnitLabels();
+    window.scrollTo(0, 0);
+  }
+  dtEl('dietBtn').addEventListener('click', showDiet);
+  dtEl('dietBack').addEventListener('click', showProgramsList);
+  dtEl('dtCalc').addEventListener('click', () => {
+    const num = id => parseFloat(String(dtEl(id).value).replace(',', '.'));
+    const kgRaw = num('dtKg'), amtRaw = num('dtAmt'), bfRaw = num('dtBf');
+    const o = {
+      sex: dtEl('dtSex').value, age: num('dtAge'), cm: dtGetCm(),
+      kg: kgRaw > 0 ? parseFloat(toKgStr(kgRaw)) : 0,
+      bf: bfRaw > 0 ? bfRaw : null,
+      act: dtEl('dtAct').value, goal: dtEl('dtGoal').value, level: dtEl('dtLevel').value,
+      amt: amtRaw > 0 ? parseFloat(toKgStr(amtRaw)) : 0
+    };
+    const r = dietCalc(o);
+    if (r.err) { dtEl('dtErr').textContent = r.err; dtEl('dietResult').innerHTML = ''; return; }
+    dtEl('dtErr').textContent = '';
+    try {
+      localStorage.setItem(DIET_KEY, JSON.stringify({ dtSex: o.sex, dtAct: o.act, dtGoal: o.goal, dtLevel: o.level, dtAge: o.age, dtCm: o.cm, kg: o.kg, bf: o.bf, amt: o.amt }));
+    } catch (e) {}
+    dietRender(r);
+    dtEl('dietResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  if (window.__MOMENTUM_TEST) window.__dietCalc = dietCalc;
+
   const gpTok = s => String(s).replace(/@(-?[\d.]+)@/g, (m, v) => `${wDisp(parseFloat(v))} ${weightUnit}`);
   function renderProgramPlan(program) {
     const wrap = document.getElementById('programPlanWrap');
     if (!program.plan) { wrap.innerHTML = ''; return; }
     const p = program.plan;
+    if (p.kind === 'look') { renderLookPlan(wrap, p); return; }
     if (!p.cols) {   // plans made by the first version of the generator
       const cols = p.sessions.length;
       let note = `Starting point ${wDisp(p.currentKg)} ${weightUnit} × ${p.currentReps}. Loads are worked out from your estimated one-rep max and rise week by week. Every fourth week is a lighter deload week.`;
@@ -6240,6 +7073,7 @@
     programsListView.style.display = 'none';
     programDetailView.style.display = 'none';
     programGoalView.style.display = 'none';
+    programDietView.style.display = 'none';
     programEditView.style.display = 'block';
     programNameInput.value = '';
     programEditError.textContent = '';
