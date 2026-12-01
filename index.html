@@ -175,6 +175,26 @@
     user-select: none;
   }
 
+  .card.goal-met { background: rgba(52, 199, 89, 0.14); border-color: rgba(52, 199, 89, 0.6); }
+  .card.goal-close { background: rgba(245, 197, 24, 0.14); border-color: rgba(245, 197, 24, 0.6); }
+  .card-goal { font-size: 11.5px; font-weight: 700; margin-top: 4px; color: var(--text-dim); }
+  .card.goal-met .card-goal { color: #34c759; }
+  .card.goal-close .card-goal { color: #d9a800; }
+  .feel-row { display: flex; gap: 6px; margin-top: 8px; }
+  .feel-row button { flex: 1; font-family: inherit; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 10px 6px; border-radius: 5px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-dim); cursor: pointer; }
+  .feel-row button.active[data-feel="poor"] { color: #fff; background: #d9534f; border-color: #d9534f; }
+  .feel-row button.active[data-feel="ok"] { color: #0e0f12; background: #e0b400; border-color: #e0b400; }
+  .feel-row button.active[data-feel="strong"] { color: #0e0f12; background: #34c759; border-color: #34c759; }
+  .hist-feel { font-size: 10px; font-weight: 700; letter-spacing: 0.07em; margin-left: 8px; text-transform: uppercase; }
+  .hist-feel.poor { color: #d9534f; } .hist-feel.ok { color: #d9a800; } .hist-feel.strong { color: #34c759; }
+  .history-note { font-size: 12.5px; color: var(--text); margin-top: 5px; line-height: 1.45; white-space: pre-wrap; }
+  .history-edit-note { background: none; border: 1px solid var(--border); color: var(--text-dim); font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; border-radius: 5px; padding: 6px 10px; cursor: pointer; margin-top: 6px; }
+  .history-note-edit { margin-top: 8px; }
+  .history-note-edit textarea { width: 100%; min-height: 64px; box-sizing: border-box; }
+  .history-note-actions { display: flex; gap: 8px; margin-top: 8px; }
+  .history-note-actions button { flex: 1; }
+  .pc-info { flex-wrap: wrap; }
+  .pc-note { width: 100%; font-style: normal; color: var(--text); line-height: 1.45; white-space: pre-wrap; }
   .card:active {
     transform: scale(0.985);
     border-color: #3a3e47;
@@ -2558,6 +2578,12 @@
       </div>
     </div>
 
+    <div class="field">
+      <label>Goal reps <span class="opt">(optional)</span></label>
+      <input type="number" id="fieldGoalReps" placeholder="e.g. 12" inputmode="numeric" min="1">
+      <div class="field-hint">Stays until you change it. The exercise turns yellow when you are close and green when you reach it.</div>
+    </div>
+
     <div class="field" id="oneRmField">
       <p class="one-rm-text" id="oneRmText"></p>
       <button type="button" class="warmup-toggle-btn" id="warmupToggleBtn">Warm-up calculator</button>
@@ -2568,6 +2594,17 @@
       <button type="button" class="log-mode-btn active" id="modePrBtn">PR</button>
       <button type="button" class="log-mode-btn" id="modeLogBtn">Log Set</button>
       <button type="button" class="progress-btn" id="progressBtn" style="display:none;">Progress</button>
+    </div>
+
+    <div class="field">
+      <label>Note for this set <span class="opt">(optional)</span></label>
+      <textarea id="fieldSetNote" placeholder="What affected it? Sleep, food, mood, gear, warm-up..."></textarea>
+      <div class="feel-row" id="feelRow">
+        <button type="button" data-feel="poor">Poor</button>
+        <button type="button" data-feel="ok">OK</button>
+        <button type="button" data-feel="strong">Strong</button>
+      </div>
+      <div class="field-hint">Tag how it went and what was different. Open Progress later to see what led to PRs and bad days.</div>
     </div>
 
     <div class="field">
@@ -2681,25 +2718,25 @@
     { name: "Dumbbell Bicep Curl", category: "Bis", muscles: "Biceps and some forearm.", howTo: "Stand holding a dumbbell in each hand, arms at your sides. Bend the elbows and lift the dumbbells toward the shoulders without swinging the torso, lower with control." },
     { name: "Bulgarian Split Squat", category: "Quads", muscles: "Quadriceps, glutes and hamstrings, plus balance/core.", howTo: "Stand in front of a bench, place one foot behind you on the bench. Bend the front knee and lower the hips straight down, push back up through the heel of the front foot." },
     { name: "Cable Crossover", category: "Chest", muscles: "Chest (especially inner chest) and front delts.", howTo: "Stand between two cable towers with a handle in each hand, arms out to the sides. Bring the hands together in front of the body in an arcing motion, control the weight back to the start." },
-    { name: "Chin-Ups", category: "Lats", muscles: "Lats and upper back, plus biceps, with an underhand grip.", howTo: "Hang from a bar with an underhand grip (palms facing you), shoulder-width or narrower. Pull the body up until the chin is above the bar, lower with control." },
+    { name: "Chin-Ups", category: "Upper Back", muscles: "Lats and upper back, plus biceps, with an underhand grip.", howTo: "Hang from a bar with an underhand grip (palms facing you), shoulder-width or narrower. Pull the body up until the chin is above the bar, lower with control." },
     { name: "Dips", category: "Tris", muscles: "Triceps, lower chest and front delts.", howTo: "Grip two parallel bars with straight arms. Lower the body by bending the elbows until the upper arms are nearly parallel to the floor, push back up." },
     { name: "Face Pull", category: "Rear Delts", muscles: "Rear delts, upper back and rotator cuff.", howTo: "Use a rope on a cable machine at face or chest height. Pull the rope toward the face with the elbows high, so the hands end up on either side of the head." },
     { name: "Skull Crusher", category: "Tris", muscles: "Triceps.", howTo: "Lie or stand holding a bar or dumbbell overhead with straight arms. Bend only at the elbows and lower the weight behind the head, then press back to the starting position." },
     { name: "Front Squat", category: "Quads", muscles: "Mainly quadriceps, plus glutes and core.", howTo: "Hold a bar in front of the shoulders with the elbows high. Bend the knees and hips into a controlled squat, push back up with the weight still in front of the shoulders." },
     { name: "Good Morning", category: "Hams", muscles: "Hamstrings, glutes and lower back.", howTo: "Stand with a bar on the upper back. With slightly bent knees, hinge the torso forward from the hips until nearly parallel to the floor, stand back up by extending the hips." },
-    { name: "Dumbbell Row", category: "Back", muscles: "Back (lats, upper back) and biceps.", howTo: "Support one hand and one knee on a bench, hold a dumbbell in the other hand with a straight arm. Pull the dumbbell up toward the hip, lower with control." },
+    { name: "Dumbbell Row", category: "Upper Back", muscles: "Back (lats, upper back) and biceps.", howTo: "Support one hand and one knee on a bench, hold a dumbbell in the other hand with a straight arm. Pull the dumbbell up toward the hip, lower with control." },
     { name: "Hip Thrust", category: "Glutes", muscles: "Mainly glutes, plus hamstrings.", howTo: "Lean your upper back against a bench with a bar over your hips, feet on the floor. Press the hips up until the body forms a straight line from knees to shoulders, lower with control." },
     { name: "Kettlebell Swing", category: "Glutes", muscles: "Glutes, hamstrings and lower back, with some core and shoulder involvement.", howTo: "Stand with the kettlebell in front of you, hips bent. Swing the kettlebell between your legs and use a powerful hip drive to swing it up to chest height, let it swing back." },
     { name: "Squat", category: "Quads", muscles: "Quadriceps, glutes, hamstrings and core.", howTo: "Stand with the bar on the upper back, feet shoulder-width apart. Bend the knees and hips and lower the hips as if sitting on a chair, push back up." },
-    { name: "Pull-Ups", category: "Lats", muscles: "Lats and biceps, with an overhand grip.", howTo: "Hang from a bar with an overhand grip (palms away from you), slightly wider than shoulder-width. Pull the body up until the chin is above the bar, lower with control." },
+    { name: "Pull-Ups", category: "Upper Back", muscles: "Lats and biceps, with an overhand grip.", howTo: "Hang from a bar with an overhand grip (palms away from you), slightly wider than shoulder-width. Pull the body up until the chin is above the bar, lower with control." },
     { name: "Lateral Raise", category: "Side Delts", muscles: "Side delts (lateral deltoid).", howTo: "Stand holding a dumbbell in each hand at your sides. Raise the arms out to the sides until roughly at shoulder height, lower with control." },
-    { name: "Deadlift", category: "Back", muscles: "The whole posterior chain: glutes, hamstrings, lower back, plus grip and upper back.", howTo: "Stand with the bar over your mid-foot. Hinge down with a straight back and grip the bar, lift it by extending the hips and knees simultaneously until standing upright." },
+    { name: "Deadlift", category: "Lower Back", muscles: "The whole posterior chain: glutes, hamstrings, lower back, plus grip and upper back.", howTo: "Stand with the bar over your mid-foot. Hinge down with a straight back and grip the bar, lift it by extending the hips and knees simultaneously until standing upright." },
     { name: "Stiff-Leg Deadlift", category: "Hams", muscles: "Hamstrings and glutes, plus lower back.", howTo: "Hold a bar in front of the thighs with nearly straight knees. Lower the bar along the legs by hinging at the hips until you feel a stretch in the hamstrings, stand back up." },
-    { name: "Lat Pulldown", category: "Lats", muscles: "Lats and biceps.", howTo: "Sit at a pulldown machine and grip the bar wider than shoulder-width. Pull the bar down toward the upper chest, let it return with control." },
+    { name: "Lat Pulldown", category: "Upper Back", muscles: "Lats and biceps.", howTo: "Sit at a pulldown machine and grip the bar wider than shoulder-width. Pull the bar down toward the upper chest, let it return with control." },
     { name: "Overhead Press", category: "Front Delts", muscles: "Shoulders (especially front), triceps and upper chest.", howTo: "Stand with the bar at shoulder height, grip slightly wider than shoulder-width. Press the bar straight overhead until the arms are straight, lower with control." },
     { name: "Plank", category: "Abs", muscles: "Core (abs and lower back), plus shoulders.", howTo: "Support yourself on forearms and toes with the body in a straight line from head to heels. Hold tension in the abs and glutes without letting the hips sag or rise." },
     { name: "Seated Cable Row", category: "Upper Back", muscles: "Back (mid-back) and biceps.", howTo: "Sit with feet in the footrests and grip the handle with straight arms. Pull the handle toward the stomach while squeezing the shoulder blades together, let it return with control." },
-    { name: "Barbell Row", category: "Back", muscles: "Back (mid and upper back), biceps and rear delts.", howTo: "Hinge the torso forward with a straight back, hold the bar with straight arms. Pull the bar up toward the stomach while squeezing the shoulder blades together, lower with control." },
+    { name: "Barbell Row", category: "Upper Back", muscles: "Back (mid and upper back), biceps and rear delts.", howTo: "Hinge the torso forward with a straight back, hold the bar with straight arms. Pull the bar up toward the stomach while squeezing the shoulder blades together, lower with control." },
     { name: "Russian Twist", category: "Abs", muscles: "Obliques and core.", howTo: "Sit with the torso leaned slightly back and feet lifted or on the floor. Twist the torso from side to side, optionally holding a weight." },
     { name: "Seated Leg Curl", category: "Hams", muscles: "Hamstrings.", howTo: "Sit in the machine with the pad over the ankles. Bend the knees and pull the pad down toward the seat, let it return with control." },
     { name: "Leg Extension", category: "Quads", muscles: "Quadriceps.", howTo: "Sit in the machine with the pad over the ankles. Extend the knees until the legs are nearly straight, lower with control." },
@@ -2710,7 +2747,7 @@
     { name: "Step-Ups", category: "Quads", muscles: "Quadriceps, glutes and hamstrings.", howTo: "Stand in front of a box or bench. Place one foot on the box and push up through the heel until standing upright on the box, step down with control." },
     { name: "Standing Calf Raise", category: "Calves", muscles: "Calves.", howTo: "Stand upright, optionally with weight on the shoulders. Raise the heels as high as possible by extending the ankle, lower with control." },
     { name: "Seated Calf Raise", category: "Calves", muscles: "Calves, with more focus on the inner calf muscle (soleus).", howTo: "Sit with weight over the knees and the balls of the feet on an edge. Raise the heels as high as possible, lower with control." },
-    { name: "Straight-Arm Pulldown", category: "Lats", muscles: "Lats, with minimal biceps involvement.", howTo: "Stand in front of a cable machine with the bar overhead and straight arms. Pull the bar down toward the thighs with straight arms, let it return with control." },
+    { name: "Straight-Arm Pulldown", category: "Upper Back", muscles: "Lats, with minimal biceps involvement.", howTo: "Stand in front of a cable machine with the bar overhead and straight arms. Pull the bar down toward the thighs with straight arms, let it return with control." },
     { name: "Superman", category: "Lower Back", muscles: "Lower back, glutes and rear delts.", howTo: "Lie on your stomach with arms extended forward. Lift arms, chest and legs off the floor simultaneously, hold briefly and lower with control." },
     { name: "Seated Machine Shoulder Press", category: "Front Delts", muscles: "Shoulders and triceps.", howTo: "Sit in the machine with the handles at shoulder height. Press the handles straight up until the arms are nearly straight, lower with control." },
     { name: "Triceps Kickback", category: "Tris", muscles: "Triceps.", howTo: "Hinge the torso forward holding a dumbbell, upper arm at your side parallel to the floor. Extend the elbow backward until the arm is straight, bend back with control." },
@@ -2722,7 +2759,7 @@
     { name: "Back Extension", category: "Lower Back", muscles: "Lower back and glutes.", howTo: "Lie with your hips on the pad of a back extension bench, ankles secured. Lower the torso forward with control, straighten back up until the body is level." },
     { name: "Machine Fly", category: "Chest", muscles: "Chest (especially inner chest) and front delts.", howTo: "Sit in the machine with elbows on the pads at chest height. Bring the arms together in front of the chest in an arcing motion, let them return with control." },
     { name: "Ab Wheel Rollout", category: "Abs", muscles: "Core, especially rectus abdominis, plus shoulders.", howTo: "Kneel and hold an ab wheel in front of you. Roll the wheel forward while keeping the body tight, pull back to start using the abs." },
-    { name: "Dumbbell Pullover", category: "Lats", muscles: "Lats, with some chest and triceps.", howTo: "Lie across a bench with your upper back supported and hold one dumbbell with both hands over your chest. Lower it in an arc behind your head with slightly bent arms until you feel a stretch in the lats, then pull it back over your chest." },
+    { name: "Dumbbell Pullover", category: "Upper Back", muscles: "Lats, with some chest and triceps.", howTo: "Lie across a bench with your upper back supported and hold one dumbbell with both hands over your chest. Lower it in an arc behind your head with slightly bent arms until you feel a stretch in the lats, then pull it back over your chest." },
     { name: "Dumbbell Skull Crusher", category: "Tris", muscles: "Triceps.", howTo: "Sit or stand holding a dumbbell with both hands overhead. Lower the dumbbell behind the head by bending the elbows, press back up to straight arms." },
     { name: "Low-to-High Cable Crossover", category: "Chest", muscles: "Upper chest and front delts.", howTo: "Stand between two cable towers with the handles low. Bring the hands upward and together in front of the torso, control the weight back to start." },
     { name: "Decline Bench Press", category: "Chest", muscles: "Lower chest, front delts and triceps.", howTo: "Lie on a bench angled downward with the bar over your lower chest. Lower the bar with control to the lower chest, then press it back up until the arms are straight." },
@@ -2739,7 +2776,7 @@
     { name: "EZ-Bar Curl", category: "Bis", muscles: "Biceps and forearm, with less wrist strain than a straight bar.", howTo: "Stand holding an EZ-bar with an underhand grip on the angled part of the bar. Curl the bar up toward the chest, lower with control." },
     { name: "Spider Curl", category: "Bis", muscles: "Biceps, with strict isolation and peak contraction.", howTo: "Lie face-down on an incline bench with arms hanging straight down, holding a bar or dumbbells. Curl the weight up toward the shoulders, lower with control." },
     { name: "Zottman Curl", category: "Bis", muscles: "Biceps on the way up, forearm on the way down.", howTo: "Stand holding a dumbbell in each hand with palms facing up. Curl the dumbbells up, then rotate the palms to face down before lowering with control." },
-    { name: "T-Bar Row", category: "Back", muscles: "Mid-back and lats, plus biceps.", howTo: "Straddle a T-bar row machine or landmine bar with a handle attached, torso bent forward. Pull the handle up toward the chest while squeezing the shoulder blades together, lower with control." },
+    { name: "T-Bar Row", category: "Upper Back", muscles: "Mid-back and lats, plus biceps.", howTo: "Straddle a T-bar row machine or landmine bar with a handle attached, torso bent forward. Pull the handle up toward the chest while squeezing the shoulder blades together, lower with control." },
     { name: "Close-Grip Bench Press", category: "Tris", muscles: "Triceps, chest and front delts.", howTo: "Lie on a flat bench and grip the bar with hands shoulder-width apart or closer. Lower the bar to the lower chest keeping the elbows close to the body, press back up." },
     { name: "Overhead Triceps Extension", category: "Tris", muscles: "Triceps, especially the long head.", howTo: "Stand or sit holding a dumbbell with both hands overhead. Bend the elbows to lower the weight behind the head, extend back up to straight arms." },
     { name: "Diamond Push-ups", category: "Tris", muscles: "Triceps, chest and front delts.", howTo: "Get into a push-up position with your hands close together forming a diamond shape with the thumbs and index fingers. Lower the chest toward the hands, push back up." },
@@ -2804,15 +2841,15 @@
     { name: "Floor Press", category: "Chest", muscles: "Chest and triceps, with a shortened range of motion.", howTo: "Lie on the floor holding a bar or dumbbells over your chest. Lower the weight until your upper arms touch the floor, pause briefly, then press back up." },
     { name: "Decline Push-ups", category: "Chest", muscles: "Upper chest, front delts and triceps.", howTo: "Place your feet on a bench and your hands on the floor, shoulder-width apart. Lower your chest toward the floor with a straight body, then push back up." },
     { name: "Landmine Press", category: "Chest", muscles: "Upper chest, front delts and triceps.", howTo: "Hold the end of a landmine bar at chest height with one or both hands. Press the bar up and forward until your arm is straight, then lower with control." },
-    { name: "Wide-Grip Pull-Ups", category: "Lats", muscles: "Lats and upper back, with biceps assisting.", howTo: "Hang from a bar with an overhand grip wider than your shoulders. Pull your chest toward the bar, then lower yourself with control." },
-    { name: "Neutral-Grip Pull-Ups", category: "Lats", muscles: "Lats and mid-back, plus biceps.", howTo: "Hang from parallel handles with your palms facing each other. Pull yourself up until your chin clears the handles, then lower with control." },
-    { name: "Close-Grip Lat Pulldown", category: "Lats", muscles: "Lats and biceps, with a longer range of motion.", howTo: "Sit at the pulldown machine and grip the V-handle. Pull the handle down to your upper chest, then let it rise with control." },
-    { name: "Reverse-Grip Lat Pulldown", category: "Lats", muscles: "Lower lats and biceps.", howTo: "Grip the pulldown bar with your palms facing you, about shoulder-width apart. Pull the bar down toward your upper chest, then return with control." },
-    { name: "Single-Arm Cable Row", category: "Back", muscles: "Lats and mid-back, one side at a time.", howTo: "Sit or stand facing a low cable with a single handle. Pull the handle toward your hip while keeping your torso still, then extend your arm with control." },
+    { name: "Wide-Grip Pull-Ups", category: "Upper Back", muscles: "Lats and upper back, with biceps assisting.", howTo: "Hang from a bar with an overhand grip wider than your shoulders. Pull your chest toward the bar, then lower yourself with control." },
+    { name: "Neutral-Grip Pull-Ups", category: "Upper Back", muscles: "Lats and mid-back, plus biceps.", howTo: "Hang from parallel handles with your palms facing each other. Pull yourself up until your chin clears the handles, then lower with control." },
+    { name: "Close-Grip Lat Pulldown", category: "Upper Back", muscles: "Lats and biceps, with a longer range of motion.", howTo: "Sit at the pulldown machine and grip the V-handle. Pull the handle down to your upper chest, then let it rise with control." },
+    { name: "Reverse-Grip Lat Pulldown", category: "Upper Back", muscles: "Lower lats and biceps.", howTo: "Grip the pulldown bar with your palms facing you, about shoulder-width apart. Pull the bar down toward your upper chest, then return with control." },
+    { name: "Single-Arm Cable Row", category: "Upper Back", muscles: "Lats and mid-back, one side at a time.", howTo: "Sit or stand facing a low cable with a single handle. Pull the handle toward your hip while keeping your torso still, then extend your arm with control." },
     { name: "Chest-Supported Row", category: "Upper Back", muscles: "Mid-back and rear delts, without lower back strain.", howTo: "Lie chest-down on an incline bench holding a dumbbell in each hand. Row the weights up toward your ribs, squeezing your shoulder blades together, then lower." },
-    { name: "Machine Row", category: "Back", muscles: "Lats and mid-back.", howTo: "Sit with your chest against the pad and grip the handles. Pull your elbows back, squeezing your shoulder blades together, then return with control." },
-    { name: "Pendlay Row", category: "Back", muscles: "Mid-back, lats and rear delts, from a dead stop.", howTo: "Bend forward with your torso parallel to the floor and the bar on the ground. Explosively row the bar to your lower chest, then lower it back to the floor." },
-    { name: "Inverted Row", category: "Back", muscles: "Mid-back, lats and biceps.", howTo: "Lie under a bar set at waist height and grab it with an overhand grip. Keep your body straight and pull your chest to the bar, then lower with control." },
+    { name: "Machine Row", category: "Upper Back", muscles: "Lats and mid-back.", howTo: "Sit with your chest against the pad and grip the handles. Pull your elbows back, squeezing your shoulder blades together, then return with control." },
+    { name: "Pendlay Row", category: "Upper Back", muscles: "Mid-back, lats and rear delts, from a dead stop.", howTo: "Bend forward with your torso parallel to the floor and the bar on the ground. Explosively row the bar to your lower chest, then lower it back to the floor." },
+    { name: "Inverted Row", category: "Upper Back", muscles: "Mid-back, lats and biceps.", howTo: "Lie under a bar set at waist height and grab it with an overhand grip. Keep your body straight and pull your chest to the bar, then lower with control." },
     { name: "Seated Barbell Shoulder Press", category: "Front Delts", muscles: "Front and side delts, plus triceps.", howTo: "Sit on a bench with back support and hold a bar at shoulder height. Press the bar overhead until your arms are straight, then lower it to chin height." },
     { name: "Smith Machine Shoulder Press", category: "Front Delts", muscles: "Front and side delts, plus triceps.", howTo: "Sit under the Smith machine bar and unrack it at shoulder height. Press it overhead until your arms are straight, then lower with control." },
     { name: "Machine Lateral Raise", category: "Side Delts", muscles: "Side delts.", howTo: "Sit in the machine with your arms against the pads. Raise your arms out to the sides to shoulder height, then lower with control." },
@@ -2937,7 +2974,6 @@
     { id: 'frontDelts', name: 'Front Delts', view: 'front' },
     { id: 'glutes', name: 'Glutes', view: 'back' },
     { id: 'hamstrings', name: 'Hams', view: 'back' },
-    { id: 'lats', name: 'Lats', view: 'back' },
     { id: 'lowerBack', name: 'Lower Back', view: 'back' },
     { id: 'neck', name: 'Neck', view: 'front' },
     { id: 'quads', name: 'Quads', view: 'front' },
@@ -2969,6 +3005,18 @@
   }
 
   let muscleWeeks = loadMuscleWeeks();
+  // Lats and Upper Back became one muscle (Upper Back). Keep the higher count so nothing is counted twice.
+  (function migrateLats() {
+    let changed = false;
+    Object.keys(muscleWeeks).forEach(k => {
+      const wk = muscleWeeks[k];
+      if (wk && typeof wk === 'object' && 'lats' in wk) {
+        wk.upperBack = Math.max(wk.upperBack || 0, wk.lats || 0);
+        delete wk.lats; changed = true;
+      }
+    });
+    if (changed) { try { localStorage.setItem(MUSCLE_STORAGE_KEY, JSON.stringify(muscleWeeks)); } catch (e) {} }
+  })();
   let currentBodyView = 'front';
 
   function getWeekInfo(d = new Date()) {
@@ -3012,7 +3060,7 @@
     chest: ['m 67.596384,71.564989 -3.318012,-1.821654 -2.537304,3.838485 -2.92766,4.163782 -4.489077,3.968602 -4.944488,2.407187 -2.602365,0.455414 h -2.732482 l -3.38307,-0.780709 -3.578249,-1.691536 -2.081893,-1.886715 -0.845767,-1.756595 -0.71565,-2.407185 -0.06506,-2.277067 -0.455415,-2.732482 0.13012,-2.602362 c 0,0 -0.195178,-3.122837 -0.13012,-3.383074 0.06506,-0.260236 0.13012,-3.838485 0.13012,-3.838485 l 0.455411,-2.667423 1.56142,-2.212009 2.667421,-1.236123 4.163782,-1.236123 3.057777,-0.390353 2.016831,-0.130119 3.057776,-0.715648 5.855319,3.513191 1.020847,1.864698 3.036245,4.117335 2.760223,3.335269 2.806227,3.197259 c 0,0 2.208178,2.576205 2.231181,2.668214 0.02299,0.09201 -0.14409,0.236226 -0.14409,0.236226 z','m 26.934459,55.82069 c 0.260236,0.390356 2.081892,2.342129 2.081892,2.342129 l 0.845767,6.896261 -0.520472,10.084157 -0.650592,4.098724 c 0,0 -3.318013,3.44813 -3.578249,3.44813 -0.260236,0 -3.643308,1.561417 -3.643308,1.561417 L 16.199711,84.706922 13.272052,84.121391 10.929925,83.53586 6.9613216,80.608201 2.6023632,75.66371 0.58553172,72.21558 l -1.17106344,-1.886714 -0.13011817,-0.585531 -3.77342671,1.886712 7.1564988,-8.52274 1.4312998,-1.95177 3.3180131,-5.009549 5.2697859,-3.448132 6.115553,0.845767 c 0,0 4.358959,0.650592 4.619195,0.650592 0.260236,0 2.081891,0.455414 2.342127,0.650589 0.260236,0.195178 1.171063,0.975886 1.171063,0.975886 z'],
     traps: ['m 5.3364312,48.90195 3.266264,-1.656133 2.6222118,-1.426115 2.990241,-1.426114 1.97816,-1.104091 2.024164,-1.334108 0.874071,-0.690055 0.782063,-0.828066 0.552044,-0.966079 0.414034,-0.966078 0.184015,3.496283 0.230018,1.840148 0.322026,2.392194 0.184015,2.070166 -0.09201,1.610132 -0.230019,1.656133 L 16.515334,50.926116 13.525093,50.37407 8.464684,49.776022 6.7625465,49.407992 6.026487,49.26998 Z','m 57.935111,48.859371 -2.08189,0.683119 -2.862599,0.292764 -3.448132,0.455415 -2.699951,0.553002 -1.659009,0.357826 -1.789123,0.260236 -1.203592,0.03253 -0.09759,-1.886714 v -1.561418 l 0.09759,-4.651724 0.130117,-2.309598 0.162647,-2.472245 0.585534,1.268653 0.618058,1.008414 1.106006,0.84577 1.236123,0.943356 1.626476,0.845767 1.463831,0.910828 2.277067,1.008414 1.984301,1.073476 1.919243,1.008417 1.821653,0.878298 z'],
     neck: ['m 42.190815,51.494263 -0.09759,-1.951773 0.130117,-4.91196 0.292767,-5.920378 -0.09759,-7.351675 c 0,0 -0.585531,1.431301 -0.845767,1.561417 -0.260237,0.13012 -2.992718,2.602363 -2.992718,2.602363 l -0.325298,2.016831 -1.451766,4.50831 -1.426114,5.198419 -0.460037,2.484202 -0.828066,2.162175 -0.598048,1.150091 -0.414034,1.058087 1.702136,-0.920075 0.506042,-1.012082 0.920073,-0.73606 1.10409,-0.230018 1.150094,0.230018 1.196096,0.184015 1.426115,0.046 z','m 29.406704,53.608681 -1.4313,-0.325295 -0.325295,-1.040944 -0.71565,-0.650592 -0.845768,-0.260237 H 25.4381 l -1.236122,0.195178 -1.626477,0.260236 -1.138534,-0.195177 0.260236,-1.756596 0.08132,-1.480092 -0.178912,-2.130684 -0.325296,-2.081893 -0.216117,-2.026181 -0.207017,-3.576791 c 0,0 -0.172514,-6.820051 -0.05751,-6.751045 0.115009,0.06901 1.541125,1.725139 1.541125,1.725139 l 2.346189,2.024165 v 1.794145 l 0.98908,3.565287 1.518123,4.416356 1.196096,4.094332 z'],
-    lats: ['M 5.9854353,97.848858 4.0336631,88.480349 3.3830723,80.543142 3.7734266,77.680541 1.1710634,74.29747 0.6505908,81.714204 c 0,0 0.6505908,6.375792 0.6505908,6.896264 0,0.520472 1.5614179,6.766145 1.6915361,7.286617 0.1301181,0.520472 2.3421268,5.725195 2.3421268,5.725195 z','m 57.121871,99.800628 1.821657,-8.457678 0.650589,-7.80709 -0.130117,-5.725199 2.602362,-4.033663 0.390356,5.074608 -0.260236,7.676972 -0.910828,5.855317 -2.342126,6.245672 -0.650592,1.821653 z'],
+    upperBack: ['M 5.9854353,97.848858 4.0336631,88.480349 3.3830723,80.543142 3.7734266,77.680541 1.1710634,74.29747 0.6505908,81.714204 c 0,0 0.6505908,6.375792 0.6505908,6.896264 0,0.520472 1.5614179,6.766145 1.6915361,7.286617 0.1301181,0.520472 2.3421268,5.725195 2.3421268,5.725195 z','m 57.121871,99.800628 1.821657,-8.457678 0.650589,-7.80709 -0.130117,-5.725199 2.602362,-4.033663 0.390356,5.074608 -0.260236,7.676972 -0.910828,5.855317 -2.342126,6.245672 -0.650592,1.821653 z'],
     sideDelts: ['m 75.26208,81.978623 -1.012081,-2.71422 -0.644052,-1.61013 -0.723513,-1.193588 0.292766,-2.439715 -0.406619,-6.16435 -0.487942,-2.179478 -1.106006,-3.643308 -1.040945,-2.5861 -1.415034,-2.537304 -1.724065,-2.130685 -1.317447,-1.26865 -1.545154,-1.024681 -0.341558,-1.236123 2.033095,-1.040945 1.663928,0.578758 2.852229,1.702138 2.024166,2.070166 1.656133,2.392194 1.518123,3.128253 1.058085,3.128253 0.414033,2.346188 0.09201,2.898235 0.046,3.128253 -0.184015,2.806227 -0.460036,2.806226 -0.28747,1.201954 -0.553003,2.179479 z','m -10.376923,77.745602 -0.06506,-6.375791 0.4879428,-3.805955 0.5855316,-3.155368 1.1060044,-3.187893 1.203593,-2.309598 1.691536,-2.862598 1.7240657,-1.691537 1.7891247,-1.431301 2.11442012,-1.106003 -3.41560182,-1.301181 -2.9601882,1.333709 -3.0577766,2.667423 -1.6264767,2.179479 -1.333711,2.537304 -1.040946,3.122837 -0.553002,3.025246 -0.390354,2.862601 0.260236,4.554135 0.276501,3.903544 1.382505,4.63546 0.504208,0.227708 z'],
     biceps: ['m -10.810874,110.63894 -1.840148,-0.46004 c 0,0 -1.564126,-6.85455 -1.564126,-7.03857 0,-0.18401 -0.690056,-4.278343 -0.644053,-4.508361 0.046,-0.230018 0.506041,-5.290428 0.506041,-5.290428 l 1.61013,-7.820631 0.966079,-3.864314 1.518122,-4.002323 2.5302047,-3.312265 2.9442378,-2.34619 2.3461895,-1.656136 c 0,0 1.47211894,-0.782061 1.6101301,-0.598048 0.13801114,0.184015 1.28810407,2.760223 1.28810407,2.760223 l 0.18401488,3.128253 -0.32202604,5.750465 -0.8280669,5.56645 -1.84014871,6.67054 -2.0241634,6.026486 -2.3921935,5.014409 -2.1621747,3.45028 z','m 76.086593,109.85226 -2.179478,0.65059 -2.830068,-3.77343 -2.699954,-4.55414 -2.537304,-6.375784 -1.268651,-3.805957 c 0,0 -1.073475,-5.334844 -1.073475,-5.464961 0,-0.130119 -0.748181,-4.098724 -0.748181,-4.098724 l -0.227706,-1.26865 0.03253,-2.342129 c 0,0 -0.130119,-1.561417 -0.09759,-1.821654 0.03253,-0.260236 0.357825,-3.675837 0.357825,-3.675837 l -0.06506,-1.268653 1.496359,-2.277068 3.578251,1.886714 2.212007,1.919243 2.309598,2.179479 0.68312,0.878297 0.650592,1.040945 1.366239,4.261371 1.919243,8.360093 0.780711,7.123967 -0.390355,4.521608 -0.455414,3.51319 -0.65059,1.9843 z'],
     triceps: ['m -13.597348,76.899833 1.366241,4.521607 0.520473,0.130117 -1.138534,4.326429 -0.71565,3.545721 -0.813239,3.936074 -0.292766,3.740896 -0.162647,1.593948 -0.02573,4.997755 -0.782063,3.54228 -2.024164,-7.360591 0.36803,-1.334106 0.09201,-2.622214 0.414034,-5.704459 0.322026,-2.990241 0.460037,-2.300187 0.598048,-2.254182 0.874071,-2.438198 0.552044,-1.702136 z','m -4.6517242,107.05472 c 0,0 0.3252954,-2.37466 0.3578249,-2.66743 0.032529,-0.29276 0.065059,-2.14694 0.065059,-2.34212 0,-0.19518 0.065059,-2.634895 0.065059,-2.634895 l 1.3011817,-3.903546 1.2361225,-3.903543 1.17106345,-4.944491 0.58553171,-3.318013 0.45541356,-0.130119 0.3903545,3.968604 0.19517718,3.383074 -0.71564985,3.578249 -1.62647695,4.944491 -1.3011816,3.122839 -1.1060043,2.40718 z','m 67.628915,107.38001 -0.390356,-3.48066 c 0,0 -1.040945,-4.424016 -1.008414,-4.586664 0.03253,-0.162647 -0.553003,-3.773426 -0.553003,-3.773426 l -1.138534,-3.610779 -1.040945,-5.334844 -0.975887,-5.562553 -0.195177,4.066194 -0.130117,1.854184 -0.487945,2.927657 0.84577,3.578251 0.715648,2.992718 1.724067,4.521602 1.236123,3.25296 z','m 76.757201,76.159153 -0.184015,1.173096 -1.288103,4.577368 -0.115009,0.48304 1.794145,7.866636 0.782063,7.153577 -0.391035,4.99012 1.236122,5.92038 1.431301,-7.48179 0.520472,-3.708372 -0.243654,-3.308628 -0.552046,-5.22142 -0.598048,-2.967241 -0.644051,-2.829229 -1.173094,-3.910314 -0.437036,-1.472121 z'],
@@ -3022,10 +3070,9 @@
   };
 
   const BACK_SVG_REGIONS = {
-    upperBack: ['M 188,52 L 198,54 L 205,60 L 206,70 L 202,80 L 188,85 L 174,80 L 170,70 L 171,60 L 178,54 Z'],
     traps: ['m 161.47664,49.184665 6.50591,-3.252954 6.76614,-3.64331 3.25295,-3.51319 2.99272,-4.944488 1.17106,-8.197445 0.6506,-5.595081 2.34212,1.4313 0.65059,4.684253 0.26024,7.286617 -0.39036,6.505908 -0.13011,6.896264 -4.55414,1.691534 -4.81437,1.691537 -3.90354,1.691537 -4.03367,0.390353 -3.12284,-1.301181 z','m 215.86603,48.534073 -2.34213,2.21201 -3.90354,1.691536 -4.94449,-1.040945 -5.85532,-1.951773 -5.07461,-1.951773 H 192.705 l -0.39036,-10.019098 -0.52047,-9.108271 0.26024,-4.684254 0.39035,-4.293899 2.99272,0.260236 0.39035,4.033663 -0.13012,5.464963 1.4313,5.204727 2.60237,4.944488 2.8626,2.602365 2.99272,2.08189 3.12283,1.301181 2.8626,1.431301 2.73248,1.4313 z'],
     neck: ['m 198.36803,26.038104 c 0,0 -1.28811,3.588289 -1.28811,3.956319 0,0.36803 -0.27602,3.128253 -0.27602,3.128253 0,0 0.55205,2.208179 0.92007,2.4842 0.36803,0.276024 2.30019,3.864313 2.30019,3.864313 l -0.27602,-8.188661 -0.55205,-5.612454 z','m 177.66635,38.919144 v -7.912639 l 0.27603,-5.336431 c 0,0 0.82806,-0.36803 0.92007,0 0.092,0.36803 0.92008,3.956319 0.92008,3.956319 0,0 0.27602,2.668217 0.27602,3.036247 0,0.368028 0.46004,1.840148 0.46004,1.840148 z'],
-    lats: ['m 219.50934,73.516762 -0.26024,3.903543 -0.52047,6.050494 -0.0651,3.773427 c 0,0 -0.13012,2.602365 -0.13012,2.862601 0,0.260236 -0.19518,1.756595 -0.32529,2.016831 -0.13012,0.260237 -3.51319,9.238392 -3.51319,9.238392 l -6.39014,10.70301 -7.17658,-4.23235 -4.9684,-5.15241 -2.57621,-7.176584 -1.47212,-1.47212 -1.37115,3.772163 -5.04636,0.230162 -1.26511,-3.634293 -3.35827,3.864311 -1.65613,5.888481 -9.20075,10.48884 -5.22392,-7.68413 -2.40719,-3.96861 -2.73248,-6.636021 -1.56142,-5.530022 0.19518,-5.660141 -0.26024,-6.245672 -0.26023,-5.530022 -1.95178,-4.684252 8.06733,-7.026381 4.16378,-3.773426 0.65059,-0.13012 1.69154,1.951773 2.99272,5.595081 1.95177,6.375788 1.04094,-3.122834 0.26024,-5.204728 0.91083,-5.59508 -1.4313,-3.252954 -3.38307,-2.862598 3.3132,-1.420852 6.53253,-2.300185 2.66821,-1.058087 7.59062,0.414033 0.73605,0.276024 3.40428,1.196097 3.6803,1.288102 3.49628,1.288106 -1.56413,0.736057 -2.11617,2.392194 -1.65613,3.312268 0.55205,3.95632 1.38011,6.348513 0.55204,2.760223 2.39219,-5.612453 2.3922,-4.968401 2.5762,-2.484202 3.86432,2.944238 4.04832,3.496284 3.31227,2.392193 1.74814,1.932154 -0.73606,2.116172 z'],
+    upperBack: ['m 219.50934,73.516762 -0.26024,3.903543 -0.52047,6.050494 -0.0651,3.773427 c 0,0 -0.13012,2.602365 -0.13012,2.862601 0,0.260236 -0.19518,1.756595 -0.32529,2.016831 -0.13012,0.260237 -3.51319,9.238392 -3.51319,9.238392 l -6.39014,10.70301 -7.17658,-4.23235 -4.9684,-5.15241 -2.57621,-7.176584 -1.47212,-1.47212 -1.37115,3.772163 -5.04636,0.230162 -1.26511,-3.634293 -3.35827,3.864311 -1.65613,5.888481 -9.20075,10.48884 -5.22392,-7.68413 -2.40719,-3.96861 -2.73248,-6.636021 -1.56142,-5.530022 0.19518,-5.660141 -0.26024,-6.245672 -0.26023,-5.530022 -1.95178,-4.684252 8.06733,-7.026381 4.16378,-3.773426 0.65059,-0.13012 1.69154,1.951773 2.99272,5.595081 1.95177,6.375788 1.04094,-3.122834 0.26024,-5.204728 0.91083,-5.59508 -1.4313,-3.252954 -3.38307,-2.862598 3.3132,-1.420852 6.53253,-2.300185 2.66821,-1.058087 7.59062,0.414033 0.73605,0.276024 3.40428,1.196097 3.6803,1.288102 3.49628,1.288106 -1.56413,0.736057 -2.11617,2.392194 -1.65613,3.312268 0.55205,3.95632 1.38011,6.348513 0.55204,2.760223 2.39219,-5.612453 2.3922,-4.968401 2.5762,-2.484202 3.86432,2.944238 4.04832,3.496284 3.31227,2.392193 1.74814,1.932154 -0.73606,2.116172 z'],
     sideDelts: ['m 156.64266,52.030203 -3.03625,-1.472117 -3.86431,2.300184 -2.62221,3.128253 -2.11617,4.140335 -1.05809,3.358272 -0.59805,3.496283 v 5.290426 l 0.23002,3.680298 0.73606,3.174257 1.01208,-1.564127 0.64406,-1.150093 1.47211,-1.702139 -0.2891,-2.137139 c 0,0 0.26849,-1.948039 0.55531,-3.882016 0.40643,-2.740413 1.1245,-5.558556 1.1245,-5.558556 l 1.75277,-3.700706 1.63381,-3.588289 2.83183,-2.393548 z','m 233.10668,79.046783 0.84577,-4.098723 0.3253,-6.636026 -0.19518,-4.163782 -1.36624,-4.814371 -1.4313,-2.667421 -2.21201,-3.122837 -2.08189,-1.691537 -2.34212,-1.23612 -0.78072,-0.520475 -1.36623,1.496359 c 0,0 2.5373,1.886714 2.66742,2.14695 0.13012,0.260237 2.60236,4.228841 2.60236,4.228841 l 1.82165,5.7252 0.58554,6.115552 -0.0651,4.619194 c 0,0 2.21201,2.732482 2.21201,3.057779 0,0.325295 0.7807,1.561417 0.7807,1.561417 z'],
     rearDelts: ['m 230.04891,74.29747 0.13012,-4.033663 -0.52048,-6.375791 -1.75659,-5.269786 -2.79754,-4.87943 -2.34213,-2.407187 -2.5373,1.691537 -2.14695,1.236123 c 0,0 -1.23613,1.626478 -1.56142,1.691537 -0.3253,0.06506 -2.21201,1.106003 -2.47225,0.975886 -0.26023,-0.130119 -2.60236,-1.236122 -2.60236,-1.236122 l -0.78071,1.106003 1.82166,3.838485 c 0,0 6.37579,5.009549 6.57096,5.269785 0.19518,0.260237 7.1565,5.334847 7.1565,5.334847 z','m 147.61905,74.557706 -0.39035,-2.081889 1.17106,-7.286617 0.45542,-2.016832 2.73248,-5.725199 0.71565,-1.496359 4.2939,-3.773427 c 0,0 1.49636,1.496359 1.88671,1.691534 0.39036,0.195178 1.62648,1.886715 1.62648,1.886715 l 2.66742,0.845767 c 0,0 2.60236,-0.715648 2.73248,-0.455411 0.13012,0.260236 1.49636,2.862598 1.49636,2.862598 l -5.98544,5.139666 -4.68425,3.773427 -3.25295,2.732481 -2.47225,1.496359 z'],
     triceps: ['m 152.45632,71.30576 -4.60037,3.220263 -3.12826,4.232341 -2.4842,4.140335 -1.56412,7.4526 -0.18402,5.980483 1.47212,7.636618 1.93216,-3.12825 c 0,0 -0.27603,-1.748145 0.092,-3.036247 0.36802,-1.288106 0.82806,-4.232341 0.82806,-4.232341 l 2.20818,-3.680299 2.57621,-3.772305 0.92007,6.624534 1.56413,3.220263 -0.55205,4.876395 -0.46003,3.58829 1.65613,-1.74814 0.092,3.86431 3.49628,-8.004647 1.47212,-5.244425 0.46004,-2.944239 0.092,-6.900555 -0.46003,-6.900558 0.18401,-2.852232 -2.30018,-4.692378 z','m 235.05846,104.87524 c -0.19518,-0.71565 -1.10601,-4.48908 -1.10601,-4.48908 l -0.71565,-4.489075 -0.52047,-2.212009 -1.23612,-2.21201 -1.69154,-2.602362 -1.75659,-2.602362 -0.52048,2.927657 -0.91082,3.187896 -0.91083,2.407184 -0.39035,1.56142 0.13011,3.057776 0.58554,2.862595 0.45541,2.66743 v 0.26023 l -1.17106,-1.4313 -0.97589,-1.04094 0.13012,2.60236 -0.0651,1.88671 -2.40719,-5.3999 -1.82165,-5.269786 -0.84577,-4.098721 -0.45541,-2.407184 v -4.944491 l 0.0651,-3.122838 0.39035,-3.773426 0.3253,-4.684252 0.84576,-1.626479 1.23613,-2.407184 0.45541,-0.975887 4.61919,3.383071 2.79754,2.277068 1.30119,1.301184 2.212,3.252951 0.26024,0.780711 0.0651,-1.626478 0.97589,1.691537 1.23612,4.163779 1.17106,5.464964 0.39036,5.660141 v 2.992718 l -0.84577,-1.626478 -0.19518,4.03366 -0.39035,3.25296 z'],
@@ -3059,6 +3106,11 @@
   }
 
   let muscleGoals = loadMuscleGoals();
+  if ('lats' in muscleGoals) {
+    if (!(muscleGoals.upperBack >= 1)) muscleGoals.upperBack = muscleGoals.lats;
+    delete muscleGoals.lats;
+    try { localStorage.setItem(MUSCLE_GOALS_KEY, JSON.stringify(muscleGoals)); } catch (e) {}
+  }
 
   function getMuscleGoal(muscleId) {
     const n = muscleGoals[muscleId];
@@ -3315,7 +3367,7 @@
   });
 
   // Groups were renamed to match the Muscles page (Shoulders became Front, Side and Rear Delts)
-  const GROUP_RENAMES = { 'Biceps': 'Bis', 'Triceps': 'Tris', 'Hamstrings': 'Hams', 'Shoulders': 'Side Delts' };
+  const GROUP_RENAMES = { 'Back': 'Upper Back', 'Lats': 'Upper Back', 'Biceps': 'Bis', 'Triceps': 'Tris', 'Hamstrings': 'Hams', 'Shoulders': 'Side Delts' };
   exercises.forEach(ex => { if (GROUP_RENAMES[ex.category]) ex.category = GROUP_RENAMES[ex.category]; });
 
   // Library exercises always follow the group in the exercise list (Back was split into Lats / Upper Back)
@@ -3382,6 +3434,21 @@
 
   const fieldName = document.getElementById('fieldName');
   const fieldReps = document.getElementById('fieldReps');
+  const fieldGoalReps = document.getElementById('fieldGoalReps');
+  const fieldSetNote = document.getElementById('fieldSetNote');
+  const FEEL_LABEL = { poor: 'Poor', ok: 'OK', strong: 'Strong' };
+  let setFeel = '';
+  function bindFeelRow(row, getVal, setVal) {
+    row.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      setVal(getVal() === b.dataset.feel ? '' : b.dataset.feel);
+      row.querySelectorAll('button').forEach(x => x.classList.toggle('active', x.dataset.feel === getVal()));
+    }));
+  }
+  bindFeelRow(document.getElementById('feelRow'), () => setFeel, v => { setFeel = v; });
+  function resetSetNote() {
+    fieldSetNote.value = ''; setFeel = '';
+    document.querySelectorAll('#feelRow button').forEach(x => x.classList.remove('active'));
+  }
   const fieldWeight = document.getElementById('fieldWeight');
   const fieldComment = document.getElementById('fieldComment');
   const imageField = document.getElementById('imageField');
@@ -3570,6 +3637,20 @@
       });
   }
 
+  // Goal reps: green when reached, yellow when close. Reps count from the current PR
+  // and from sets logged at that weight or heavier.
+  function goalStatus(ex) {
+    const goal = parseInt(ex.goalReps, 10);
+    if (!(goal > 0)) return null;
+    const w = parseFloat(ex.weight);
+    let best = parseInt(ex.reps, 10) || 0;
+    (ex.history || []).forEach(h => {
+      if (h.type === 'log' && parseFloat(h.weight) >= w) best = Math.max(best, parseInt(h.reps, 10) || 0);
+    });
+    if (best >= goal) return 'met';
+    return goal - best <= Math.max(1, Math.round(goal * 0.2)) ? 'close' : null;
+  }
+
   function lastLogHtml(ex) {
     const logs = (ex.history || []).filter(h => h.type === 'log');
     if (!logs.length) return '';
@@ -3600,7 +3681,8 @@
       .sort((a, b) => a.name.localeCompare(b.name, 'en'));
     inGroup.forEach(ex => {
       const card = document.createElement('div');
-      card.className = 'card';
+      const gs = goalStatus(ex);
+      card.className = 'card' + (gs ? ' goal-' + gs : '');
       card.innerHTML = `
         <div class="card-thumb">${ex.image ? `<img src="${ex.image}">` : '—'}</div>
         <div class="card-body">
@@ -3609,6 +3691,7 @@
             <span><b>${wDisp(ex.weight)}</b> ${weightUnit}</span>
             <span><b>${ex.reps}</b> reps</span>
           </div>
+          ${ex.goalReps ? `<div class="card-goal">Goal: ${ex.goalReps} reps${gs === 'met' ? ' · reached' : gs === 'close' ? ' · close' : ''}</div>` : ''}
           ${ex.comment ? `<div class="card-comment">${escapeHtml(ex.comment)}</div>` : ''}
           <div class="card-date">Last PR: ${formatDate(ex.lastEdited)}</div>${lastLogHtml(ex)}
         </div>
@@ -3651,6 +3734,8 @@
   function resetForm() {
     fieldName.value = '';
     fieldReps.value = '';
+    fieldGoalReps.value = '';
+    resetSetNote();
     fieldWeight.value = '';
     fieldComment.value = '';
     currentImage = null;
@@ -3730,6 +3815,7 @@
     resetForm();
     fieldName.value = ex.name;
     fieldReps.value = ex.reps;
+    fieldGoalReps.value = ex.goalReps || '';
     fieldWeight.value = wDisp(ex.weight);
     fieldComment.value = ex.comment || '';
     currentImage = ex.image || null;
@@ -3923,9 +4009,39 @@
     historyList.innerHTML = '<p class="history-head">Logged sets</p>' + rows.map(r =>
       `<div class="history-row"><div class="history-info">
         <div class="history-main">${escapeHtml(wDisp(r.h.weight))} ${weightUnit} × ${escapeHtml(String(r.h.reps))}${r.h.type ? `<span class="hist-tag ${r.h.type === 'log' ? 'log' : ''}">${r.h.type === 'log' ? 'LOG' : 'PR'}</span>` : ''}</div>
-        <div class="history-date">${formatDate(r.h.date)}</div></div>
+        <div class="history-date">${formatDate(r.h.date)}${r.h.feel ? `<span class="hist-feel ${r.h.feel}">${FEEL_LABEL[r.h.feel]}</span>` : ''}</div>
+        ${r.h.note ? `<div class="history-note">${escapeHtml(r.h.note)}</div>` : ''}
+        <div class="history-note-slot" data-i="${r.i}"><button type="button" class="history-edit-note" data-i="${r.i}">${r.h.note || r.h.feel ? 'Edit note' : 'Add note'}</button></div></div>
         ${canDelete ? `<button type="button" class="history-del" data-i="${r.i}">Delete</button>` : ''}
       </div>`).join('');
+    historyList.querySelectorAll('.history-edit-note').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.i, 10);
+        const entry = hist[idx];
+        if (!entry) return;
+        let feel = entry.feel || '';
+        const slot = btn.parentElement;
+        slot.innerHTML = `<div class="history-note-edit">
+          <textarea placeholder="What affected it? Sleep, food, mood, gear, warm-up...">${escapeHtml(entry.note || '')}</textarea>
+          <div class="feel-row">
+            <button type="button" data-feel="poor">Poor</button><button type="button" data-feel="ok">OK</button><button type="button" data-feel="strong">Strong</button>
+          </div>
+          <div class="history-note-actions"><button type="button" class="explain-btn">Cancel</button><button type="button" class="save-btn" style="margin:0;">Save note</button></div>
+        </div>`;
+        const row = slot.querySelector('.feel-row');
+        row.querySelectorAll('button').forEach(x => x.classList.toggle('active', x.dataset.feel === feel));
+        bindFeelRow(row, () => feel, v => { feel = v; });
+        const [cancelBtn, saveNoteBtn] = slot.querySelectorAll('.history-note-actions button');
+        cancelBtn.addEventListener('click', () => renderHistoryList(ex));
+        saveNoteBtn.addEventListener('click', () => {
+          const txt = slot.querySelector('textarea').value.trim();
+          if (txt) entry.note = txt; else delete entry.note;
+          if (feel) entry.feel = feel; else delete entry.feel;
+          saveExercisesToStorage();
+          openProgress();
+        });
+      });
+    });
     historyList.querySelectorAll('.history-del').forEach(btn => {
       btn.addEventListener('click', () => {
         const idx = parseInt(btn.dataset.i, 10);
@@ -3966,7 +4082,7 @@
     // One line through every set in date order. Weight runs up the side, dates run along the
     // bottom, and every point shows its reps. Tap a point for the details.
     const pts = history
-      .map(h => ({ w: toDispNum(h.weight), r: parseInt(h.reps, 10), log: h.type === 'log', date: h.date, t: new Date(h.date).getTime() || 0 }))
+      .map(h => ({ w: toDispNum(h.weight), r: parseInt(h.reps, 10), log: h.type === 'log', date: h.date, note: h.note || '', feel: h.feel || '', t: new Date(h.date).getTime() || 0 }))
       .filter(p => p.w > 0 && p.r >= 1)
       .sort((a, b) => a.t - b.t);
     if (!pts.length) {
@@ -4005,13 +4121,13 @@
       const tc = p.log ? 'var(--text)' : '#0e0f12';
       return `<g class="pc-pt" data-i="${i}" style="cursor:pointer;">
         <circle cx="${cx}" cy="${cy}" r="14" fill="transparent"/>
-        <circle class="pc-dot" cx="${cx}" cy="${cy}" r="9.5" fill="${fill}" stroke="var(--accent)" stroke-width="2"/>
+        <circle class="pc-dot" cx="${cx}" cy="${cy}" r="9.5" fill="${fill}" stroke="${p.feel === 'poor' ? '#d9534f' : p.feel === 'strong' ? '#34c759' : p.feel === 'ok' ? '#e0b400' : 'var(--accent)'}" stroke-width="2"/>
         <text x="${cx}" y="${(parseFloat(cy) + 3.4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${tc}" style="pointer-events:none;">${p.r}</text>
       </g>`;
     }).join('');
 
     progressChartWrap.innerHTML = `
-      <div class="chart-legend">Weight (${weightUnit}) over time &nbsp;·&nbsp; number = reps &nbsp;·&nbsp; filled = PR, hollow = log</div>
+      <div class="chart-legend">Weight (${weightUnit}) over time &nbsp;·&nbsp; number = reps &nbsp;·&nbsp; filled = PR, hollow = log &nbsp;·&nbsp; ring: green strong, yellow OK, red poor</div>
       <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">
         ${grid}${path}${dots}${xl}
         <text x="${(padL + plotW / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="9.5" fill="${dim}" letter-spacing="1">DATE</text>
@@ -4026,7 +4142,7 @@
         g.querySelector('.pc-dot').setAttribute('r', '12');
         const d = new Date(p.date);
         const ds = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-        info.innerHTML = `<strong>${fmt(p.w)} ${weightUnit} × ${p.r}</strong><span>${p.log ? 'Log' : 'PR'} · ${ds}</span>`;
+        info.innerHTML = `<strong>${fmt(p.w)} ${weightUnit} × ${p.r}</strong><span>${p.log ? 'Log' : 'PR'} · ${ds}${p.feel ? ' · ' + FEEL_LABEL[p.feel] : ''}</span>${p.note ? `<em class="pc-note">${escapeHtml(p.note)}</em>` : ''}`;
       });
     });
   }
@@ -4046,8 +4162,17 @@
       errorText.textContent = 'Exercise, reps and weight must be filled in.';
       return;
     }
+    const goalRaw = fieldGoalReps.value.trim();
+    const goalReps = goalRaw ? parseInt(goalRaw, 10) : 0;
+    if (goalRaw && !(goalReps >= 1 && goalReps <= 999)) {
+      errorText.textContent = 'Goal reps must be a number from 1 to 999.';
+      return;
+    }
     errorText.textContent = '';
     const nowIso = new Date().toISOString();
+    const setMeta = {};
+    if (fieldSetNote.value.trim()) setMeta.note = fieldSetNote.value.trim();
+    if (setFeel) setMeta.feel = setFeel;
     const libMatch = findExactExercise(name);
     const category = libMatch ? libMatch.category : (fieldCategory.value || OTHER_CATEGORY);
 
@@ -4061,14 +4186,16 @@
         image: currentImage,
         lastEdited: nowIso,
         category,
-        history: [{ date: nowIso, weight, reps, type: 'pr' }]
+        history: [{ date: nowIso, weight, reps, type: 'pr', ...setMeta }],
+        ...(goalReps ? { goalReps } : {})
       });
     } else {
       const ex = exercises.find(e => e.id === editingId);
       if (ex) {
         ex.category = category;
+        if (goalReps) ex.goalReps = goalReps; else delete ex.goalReps;
         if (!ex.history) ex.history = [{ date: ex.lastEdited, weight: ex.weight, reps: ex.reps, type: 'pr' }];
-        ex.history.push({ date: nowIso, weight, reps, type: logMode === 'log' ? 'log' : 'pr' });
+        ex.history.push({ date: nowIso, weight, reps, type: logMode === 'log' ? 'log' : 'pr', ...setMeta });
 
         if (logMode === 'pr') {
           ex.name = name;
@@ -5944,7 +6071,7 @@
   const GP_PREF = {
     'Abs': ['Hanging Leg Raise', 'Cable Crunch', 'Ab Wheel Rollout', 'Russian Twist', 'Plank'],
     'Lats': ['Lat Pulldown', 'Pull-Ups', 'Straight-Arm Pulldown', 'Reverse-Grip Lat Pulldown', 'Chin-Ups'],
-    'Upper Back': ['Seated Cable Row', 'Chest-Supported Row', 'Landmine Row', 'T-Bar Row', 'Reverse Fly'],
+    'Upper Back': ['Lat Pulldown', 'Pull-Ups', 'Seated Cable Row', 'Chest-Supported Row', 'Barbell Row', 'Dumbbell Row', 'T-Bar Row', 'Straight-Arm Pulldown'],
     'Back': ['Barbell Row', 'Lat Pulldown', 'Seated Cable Row', 'Dumbbell Row', 'Chest-Supported Row', 'Pull-Ups', 'Straight-Arm Pulldown'],
     'Biceps': ['Barbell Curl', 'Hammer Curl', 'Incline Dumbbell Curl', 'Preacher Curl', 'Cable Curl'],
     'Calves': ['Standing Calf Raise', 'Seated Calf Raise', 'Leg Press Calf Raise', 'Single-Leg Calf Raise'],
