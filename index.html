@@ -1357,6 +1357,46 @@
   :root[data-theme="light"] .menu-seg button.active { color: #ffffff; }
   #themeMenu { min-width: 210px; }
 
+  /* --- Calendar page --- */
+  #calPage { position: absolute; inset: 0; background: var(--bg); z-index: 15; display: none; flex-direction: column; min-height: 100vh; padding: 72px 20px 120px; }
+  #calPage.show { display: flex; }
+  .cp-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 14px 16px; margin-bottom: 12px; }
+  .cp-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-dim); margin: 0 0 8px; }
+  .cp-head { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
+  .cp-title { flex: 1; text-align: center; font-size: 15px; font-weight: 700; }
+  .cp-nav { background: none; border: none; color: var(--text); font-size: 22px; line-height: 1; width: 36px; height: 36px; cursor: pointer; border-radius: 5px; }
+  .cp-nav:disabled { opacity: 0.25; cursor: default; }
+  .cp-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .cp-dow { text-align: center; font-size: 10.5px; font-weight: 700; color: var(--text-dim); padding: 4px 0; }
+  .cp-day { position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-family: inherit; font-size: 13px; border-radius: 50%; color: var(--text); background: none; border: 1px solid transparent; font-variant-numeric: tabular-nums; cursor: pointer; padding: 0; }
+  .cp-day.future { color: var(--text-dim); opacity: 0.4; pointer-events: none; }
+  .cp-day.today { border-color: var(--text-dim); }
+  .cp-day.trained { background: var(--accent); color: #0e0f12; font-weight: 700; }
+  :root[data-theme="light"] .cp-day.trained { color: #fff; }
+  .cp-day.trained.feel-strong { background: #34c759; color: #0e0f12; }
+  .cp-day.trained.feel-ok { background: #e0b400; color: #0e0f12; }
+  .cp-day.trained.feel-poor { background: #d9534f; color: #fff; }
+  .cp-day.selected { box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px var(--text); }
+  .cp-day.has-note::after { content: ''; position: absolute; bottom: 3px; width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: 0.85; }
+  .cp-day.stretched::before { content: ''; position: absolute; top: 3px; width: 4px; height: 4px; border-radius: 50%; background: #ff8a5b; }
+  .cp-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; font-size: 10.5px; color: var(--text-dim); }
+  .cp-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: baseline; }
+  .cp-note textarea { width: 100%; min-height: 78px; box-sizing: border-box; font-family: inherit; font-size: 14px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; resize: vertical; outline: none; }
+  .cp-note textarea:focus { border-color: var(--accent); }
+  .cp-saved { font-size: 11px; color: var(--text-dim); height: 14px; margin-top: 6px; }
+  .cp-stats { display: flex; gap: 8px; margin-bottom: 12px; }
+  .cp-stat { flex: 1; background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 10px 6px; text-align: center; }
+  .cp-stat b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .cp-stat span { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); }
+  .cp-big { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+  .cp-big b { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .cp-big span { font-size: 13px; font-weight: 700; }
+  .cp-big span.up { color: #34c759; } .cp-big span.down { color: #d9534f; }
+  .cp-explain { font-size: 11.5px; color: var(--text-dim); line-height: 1.5; margin: 8px 0 0; }
+  .cp-info { margin-top: 8px; min-height: 40px; font-size: 12.5px; line-height: 1.45; }
+  .cp-info strong { display: block; font-size: 14px; }
+  .cp-info span { color: var(--text-dim); }
+
   /* --- Training calendar --- */
   .last-trained-label { cursor: pointer; }
   .last-trained-label::after { content: ' \203A'; opacity: 0.7; }
@@ -2015,6 +2055,7 @@
 </div>
 
 <div id="moreMenu" role="menu" aria-label="More pages">
+  <button class="theme-choice" data-more-page="calendar" role="menuitem">Calendar</button>
   <button class="theme-choice" data-more-page="runs" role="menuitem">Runs</button>
   <button class="theme-choice" data-more-page="stretch" role="menuitem">Stretch</button>
 </div>
@@ -2200,6 +2241,57 @@
 
   <div class="runs-section-head"><h3>All Runs</h3></div>
   <div id="runHistory"></div>
+</div>
+
+<div id="calPage">
+  <div class="muscle-page-header">
+    <div class="muscle-page-header-left">
+      <button id="backFromCal" class="back-btn" aria-label="Back">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none">
+          <path d="M19 12H5M5 12L11 6M5 12L11 18" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
+        </svg>
+      </button>
+      <div>
+        <h2>Calendar</h2>
+        <p>Training days and strength</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cp-card">
+    <div class="cp-head">
+      <button type="button" class="cp-nav" id="cpPrev" aria-label="Previous month">&#8249;</button>
+      <div class="cp-title" id="cpTitle"></div>
+      <button type="button" class="cp-nav" id="cpNext" aria-label="Next month">&#8250;</button>
+    </div>
+    <div class="cp-grid" id="cpGrid"></div>
+    <div class="cp-legend"><span><i style="background:var(--accent)"></i>Trained</span><span><i style="background:#34c759"></i>Strong</span><span><i style="background:#e0b400"></i>OK</span><span><i style="background:#d9534f"></i>Poor</span><span><i style="background:#ff8a5b"></i>Stretch</span></div>
+  </div>
+
+  <div class="cp-card cp-note">
+    <p class="cp-label" id="cpNoteTitle">Note</p>
+    <textarea id="cpNote" placeholder="How was the day? Sleep, food, mood, gear. Applies to every exercise that day."></textarea>
+    <div class="feel-row" id="cpFeel">
+      <button type="button" data-feel="poor">Poor</button>
+      <button type="button" data-feel="ok">OK</button>
+      <button type="button" data-feel="strong">Strong</button>
+    </div>
+    <div class="cp-saved" id="cpSaved"></div>
+  </div>
+
+  <div class="cp-stats">
+    <div class="cp-stat"><b id="cpMonthCount">0</b><span>This month</span></div>
+    <div class="cp-stat"><b id="cp30Count">0</b><span>Last 30 days</span></div>
+    <div class="cp-stat"><b id="cpStreak">0</b><span>Week streak</span></div>
+  </div>
+
+  <div class="cp-card">
+    <p class="cp-label">Strength index</p>
+    <div class="cp-big"><b id="cpIdx">-</b><span id="cpIdxDelta"></span></div>
+    <div id="cpChart"></div>
+    <div class="cp-info" id="cpInfo"></div>
+    <p class="cp-explain">Average strength across all your exercises, starting at 100. Each set is turned into an estimated one-rep max, and every exercise counts equally by how much it has changed. It updates every time you log a set.</p>
+  </div>
 </div>
 
 <div id="stretchPage">
@@ -2594,17 +2686,6 @@
       <button type="button" class="log-mode-btn active" id="modePrBtn">PR</button>
       <button type="button" class="log-mode-btn" id="modeLogBtn">Log Set</button>
       <button type="button" class="progress-btn" id="progressBtn" style="display:none;">Progress</button>
-    </div>
-
-    <div class="field">
-      <label>Note for this set <span class="opt">(optional)</span></label>
-      <textarea id="fieldSetNote" placeholder="What affected it? Sleep, food, mood, gear, warm-up..."></textarea>
-      <div class="feel-row" id="feelRow">
-        <button type="button" data-feel="poor">Poor</button>
-        <button type="button" data-feel="ok">OK</button>
-        <button type="button" data-feel="strong">Strong</button>
-      </div>
-      <div class="field-hint">Tag how it went and what was different. Open Progress later to see what led to PRs and bad days.</div>
     </div>
 
     <div class="field">
@@ -3435,19 +3516,12 @@
   const fieldName = document.getElementById('fieldName');
   const fieldReps = document.getElementById('fieldReps');
   const fieldGoalReps = document.getElementById('fieldGoalReps');
-  const fieldSetNote = document.getElementById('fieldSetNote');
   const FEEL_LABEL = { poor: 'Poor', ok: 'OK', strong: 'Strong' };
-  let setFeel = '';
   function bindFeelRow(row, getVal, setVal) {
     row.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
       setVal(getVal() === b.dataset.feel ? '' : b.dataset.feel);
       row.querySelectorAll('button').forEach(x => x.classList.toggle('active', x.dataset.feel === getVal()));
     }));
-  }
-  bindFeelRow(document.getElementById('feelRow'), () => setFeel, v => { setFeel = v; });
-  function resetSetNote() {
-    fieldSetNote.value = ''; setFeel = '';
-    document.querySelectorAll('#feelRow button').forEach(x => x.classList.remove('active'));
   }
   const fieldWeight = document.getElementById('fieldWeight');
   const fieldComment = document.getElementById('fieldComment');
@@ -3735,7 +3809,6 @@
     fieldName.value = '';
     fieldReps.value = '';
     fieldGoalReps.value = '';
-    resetSetNote();
     fieldWeight.value = '';
     fieldComment.value = '';
     currentImage = null;
@@ -3826,8 +3899,8 @@
     warmupPanel.style.display = 'none';
     setLogMode('pr');
 
-    // Comment and image are only set on creation; name can be changed anytime
-    fieldComment.disabled = true;
+    // The comment belongs to the exercise and can be edited anytime; the image is only set on creation
+    fieldComment.disabled = false;
     imageField.style.display = 'none';
 
     sheetTitle.textContent = ex.name;
@@ -4000,6 +4073,9 @@
   });
 
   const historyList = document.getElementById('historyList');
+  // The note and rating for a day (set on the Calendar page) show next to every set from that day
+  const dayFeel = iso => { const n = (typeof dayNotes === 'object') && dayNotes[dayKey(new Date(iso))]; return n && n.feel || ''; };
+  const dayNoteHtml = iso => { const n = dayNotes[dayKey(new Date(iso))]; return n && n.note ? `<div class="history-note" style="color:var(--text-dim);">Day note: ${escapeHtml(n.note)}</div>` : ''; };
   function renderHistoryList(ex) {
     const hist = ex.history || [];
     const rows = hist.map((h, i) => ({ h, i }))
@@ -4009,39 +4085,11 @@
     historyList.innerHTML = '<p class="history-head">Logged sets</p>' + rows.map(r =>
       `<div class="history-row"><div class="history-info">
         <div class="history-main">${escapeHtml(wDisp(r.h.weight))} ${weightUnit} × ${escapeHtml(String(r.h.reps))}${r.h.type ? `<span class="hist-tag ${r.h.type === 'log' ? 'log' : ''}">${r.h.type === 'log' ? 'LOG' : 'PR'}</span>` : ''}</div>
-        <div class="history-date">${formatDate(r.h.date)}${r.h.feel ? `<span class="hist-feel ${r.h.feel}">${FEEL_LABEL[r.h.feel]}</span>` : ''}</div>
+        <div class="history-date">${formatDate(r.h.date)}${(r.h.feel || dayFeel(r.h.date)) ? `<span class="hist-feel ${r.h.feel || dayFeel(r.h.date)}">${FEEL_LABEL[r.h.feel || dayFeel(r.h.date)]}</span>` : ''}</div>
         ${r.h.note ? `<div class="history-note">${escapeHtml(r.h.note)}</div>` : ''}
-        <div class="history-note-slot" data-i="${r.i}"><button type="button" class="history-edit-note" data-i="${r.i}">${r.h.note || r.h.feel ? 'Edit note' : 'Add note'}</button></div></div>
+        ${dayNoteHtml(r.h.date)}</div>
         ${canDelete ? `<button type="button" class="history-del" data-i="${r.i}">Delete</button>` : ''}
       </div>`).join('');
-    historyList.querySelectorAll('.history-edit-note').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = parseInt(btn.dataset.i, 10);
-        const entry = hist[idx];
-        if (!entry) return;
-        let feel = entry.feel || '';
-        const slot = btn.parentElement;
-        slot.innerHTML = `<div class="history-note-edit">
-          <textarea placeholder="What affected it? Sleep, food, mood, gear, warm-up...">${escapeHtml(entry.note || '')}</textarea>
-          <div class="feel-row">
-            <button type="button" data-feel="poor">Poor</button><button type="button" data-feel="ok">OK</button><button type="button" data-feel="strong">Strong</button>
-          </div>
-          <div class="history-note-actions"><button type="button" class="explain-btn">Cancel</button><button type="button" class="save-btn" style="margin:0;">Save note</button></div>
-        </div>`;
-        const row = slot.querySelector('.feel-row');
-        row.querySelectorAll('button').forEach(x => x.classList.toggle('active', x.dataset.feel === feel));
-        bindFeelRow(row, () => feel, v => { feel = v; });
-        const [cancelBtn, saveNoteBtn] = slot.querySelectorAll('.history-note-actions button');
-        cancelBtn.addEventListener('click', () => renderHistoryList(ex));
-        saveNoteBtn.addEventListener('click', () => {
-          const txt = slot.querySelector('textarea').value.trim();
-          if (txt) entry.note = txt; else delete entry.note;
-          if (feel) entry.feel = feel; else delete entry.feel;
-          saveExercisesToStorage();
-          openProgress();
-        });
-      });
-    });
     historyList.querySelectorAll('.history-del').forEach(btn => {
       btn.addEventListener('click', () => {
         const idx = parseInt(btn.dataset.i, 10);
@@ -4082,7 +4130,7 @@
     // One line through every set in date order. Weight runs up the side, dates run along the
     // bottom, and every point shows its reps. Tap a point for the details.
     const pts = history
-      .map(h => ({ w: toDispNum(h.weight), r: parseInt(h.reps, 10), log: h.type === 'log', date: h.date, note: h.note || '', feel: h.feel || '', t: new Date(h.date).getTime() || 0 }))
+      .map(h => ({ w: toDispNum(h.weight), r: parseInt(h.reps, 10), log: h.type === 'log', date: h.date, note: h.note || '', feel: h.feel || dayFeel(h.date), dnote: (dayNotes[dayKey(new Date(h.date))] || {}).note || '', t: new Date(h.date).getTime() || 0 }))
       .filter(p => p.w > 0 && p.r >= 1)
       .sort((a, b) => a.t - b.t);
     if (!pts.length) {
@@ -4142,7 +4190,7 @@
         g.querySelector('.pc-dot').setAttribute('r', '12');
         const d = new Date(p.date);
         const ds = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-        info.innerHTML = `<strong>${fmt(p.w)} ${weightUnit} × ${p.r}</strong><span>${p.log ? 'Log' : 'PR'} · ${ds}${p.feel ? ' · ' + FEEL_LABEL[p.feel] : ''}</span>${p.note ? `<em class="pc-note">${escapeHtml(p.note)}</em>` : ''}`;
+        info.innerHTML = `<strong>${fmt(p.w)} ${weightUnit} × ${p.r}</strong><span>${p.log ? 'Log' : 'PR'} · ${ds}${p.feel ? ' · ' + FEEL_LABEL[p.feel] : ''}</span>${p.note ? `<em class="pc-note">${escapeHtml(p.note)}</em>` : ''}${p.dnote ? `<em class="pc-note" style="color:var(--text-dim);">Day note: ${escapeHtml(p.dnote)}</em>` : ''}`;
       });
     });
   }
@@ -4170,9 +4218,6 @@
     }
     errorText.textContent = '';
     const nowIso = new Date().toISOString();
-    const setMeta = {};
-    if (fieldSetNote.value.trim()) setMeta.note = fieldSetNote.value.trim();
-    if (setFeel) setMeta.feel = setFeel;
     const libMatch = findExactExercise(name);
     const category = libMatch ? libMatch.category : (fieldCategory.value || OTHER_CATEGORY);
 
@@ -4186,16 +4231,18 @@
         image: currentImage,
         lastEdited: nowIso,
         category,
-        history: [{ date: nowIso, weight, reps, type: 'pr', ...setMeta }],
+        history: [{ date: nowIso, weight, reps, type: 'pr' }],
         ...(goalReps ? { goalReps } : {})
       });
     } else {
       const ex = exercises.find(e => e.id === editingId);
       if (ex) {
         ex.category = category;
+        const cm = capitalizeFirst(fieldComment.value.trim());
+        if (cm) ex.comment = cm; else delete ex.comment;
         if (goalReps) ex.goalReps = goalReps; else delete ex.goalReps;
         if (!ex.history) ex.history = [{ date: ex.lastEdited, weight: ex.weight, reps: ex.reps, type: 'pr' }];
-        ex.history.push({ date: nowIso, weight, reps, type: logMode === 'log' ? 'log' : 'pr', ...setMeta });
+        ex.history.push({ date: nowIso, weight, reps, type: logMode === 'log' ? 'log' : 'pr' });
 
         if (logMode === 'pr') {
           ex.name = name;
@@ -4786,7 +4833,162 @@
   });
   document.getElementById('calClose').addEventListener('click', closeCal);
   calOverlay.addEventListener('click', closeCal);
-  document.querySelectorAll('.last-trained-label').forEach(el => el.addEventListener('click', openCal));
+  // --- Calendar page: training days, a note per day, and the strength index ---
+  const calPage = document.getElementById('calPage');
+  const DAY_NOTES_KEY = 'momentum-day-notes';
+  let dayNotes = {};
+  try { dayNotes = JSON.parse(localStorage.getItem(DAY_NOTES_KEY) || '{}') || {}; } catch (e) { dayNotes = {}; }
+  function saveDayNotes() { try { localStorage.setItem(DAY_NOTES_KEY, JSON.stringify(dayNotes)); } catch (e) {} }
+  let cpY = 0, cpM = 0, cpSel = '';
+  let cpFeelVal = '';
+  const cpEl = id => document.getElementById(id);
+  const longDay = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); };
+
+  // Strength index: chain-linked average of every exercise's recent estimated 1RM.
+  function strengthSeries() {
+    const entries = [];
+    exercises.forEach(ex => (ex.history || []).forEach(h => {
+      const w = parseFloat(h.weight), r = parseInt(h.reps, 10);
+      if (w > 0 && r > 0 && h.date) { const d = new Date(h.date); entries.push({ id: ex.id, t: d.getTime(), day: dayKey(d), e: w * (1 + r / 30) }); }
+    }));
+    const days = [...new Set(entries.map(e => e.day))].sort();
+    const WIN = 42 * 86400000;
+    let prev = null, idx = 100;
+    return days.map(day => {
+      const [y, m, d] = day.split('-').map(Number);
+      const end = new Date(y, m - 1, d, 23, 59, 59).getTime();
+      const S = {};
+      entries.forEach(e => { if (e.t <= end && e.t > end - WIN) S[e.id] = Math.max(S[e.id] || 0, e.e); });
+      if (prev) {
+        const ratios = Object.keys(S).filter(id => prev[id]).map(id => S[id] / prev[id]);
+        if (ratios.length) idx *= Math.exp(ratios.reduce((a, b) => a + Math.log(b), 0) / ratios.length);
+      }
+      prev = S;
+      return { day, idx, n: Object.keys(S).length };
+    });
+  }
+  function renderStrength() {
+    const series = strengthSeries();
+    const chart = cpEl('cpChart'), info = cpEl('cpInfo');
+    if (series.length < 2) {
+      cpEl('cpIdx').textContent = series.length ? '100' : '-';
+      cpEl('cpIdxDelta').textContent = '';
+      chart.innerHTML = '<div class="empty-state" style="padding:22px 0;">Log sets on at least two different days to see your strength curve.</div>';
+      info.textContent = '';
+      return;
+    }
+    const last = series[series.length - 1];
+    const pct = last.idx - 100;
+    cpEl('cpIdx').textContent = last.idx.toFixed(1);
+    const dl = cpEl('cpIdxDelta');
+    dl.textContent = (pct >= 0 ? '+' : '') + pct.toFixed(1) + '% since the start';
+    dl.className = pct >= 0 ? 'up' : 'down';
+    const n = series.length;
+    const lo = Math.min(...series.map(p => p.idx)), hi = Math.max(...series.map(p => p.idx));
+    const pad = Math.max((hi - lo) * 0.15, 1);
+    const minV = lo - pad, maxV = hi + pad;
+    const W = 340, H = 190, padL = 36, padR = 14, padT = 12, padB = 30;
+    const pw = W - padL - padR, ph = H - padT - padB;
+    const xFor = i => padL + (i / (n - 1)) * pw;
+    const yFor = v => padT + ph - ((v - minV) / (maxV - minV)) * ph;
+    const dim = 'var(--text-dim)';
+    let grid = '';
+    for (let i = 0; i <= 3; i++) {
+      const v = minV + ((maxV - minV) * i) / 3;
+      grid += `<line x1="${padL}" y1="${yFor(v).toFixed(1)}" x2="${W - padR}" y2="${yFor(v).toFixed(1)}" stroke="var(--border)"/><text x="${padL - 6}" y="${(yFor(v) + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="${dim}">${Math.round(v)}</text>`;
+    }
+    const base = (100 >= minV && 100 <= maxV) ? `<line x1="${padL}" y1="${yFor(100).toFixed(1)}" x2="${W - padR}" y2="${yFor(100).toFixed(1)}" stroke="${dim}" stroke-dasharray="3 4" opacity="0.7"/>` : '';
+    const line = series.map((p, i) => (i ? 'L' : 'M') + xFor(i).toFixed(1) + ',' + yFor(p.idx).toFixed(1)).join(' ');
+    const area = `${line} L${xFor(n - 1).toFixed(1)},${(padT + ph).toFixed(1)} L${padL},${(padT + ph).toFixed(1)} Z`;
+    const want = Math.min(n, 4), lab = [];
+    for (let k = 0; k < want; k++) { const i = want === 1 ? 0 : Math.round(k * (n - 1) / (want - 1)); if (!lab.includes(i)) lab.push(i); }
+    const xl = lab.map(i => { const [y, m, d] = series[i].day.split('-').map(Number); return `<text x="${xFor(i).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="9.5" fill="${dim}">${new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })}</text>`; }).join('');
+    const dots = series.map((p, i) => `<g class="cp-pt" data-i="${i}" style="cursor:pointer;"><circle cx="${xFor(i).toFixed(1)}" cy="${yFor(p.idx).toFixed(1)}" r="12" fill="transparent"/><circle class="cp-dot" cx="${xFor(i).toFixed(1)}" cy="${yFor(p.idx).toFixed(1)}" r="${n > 40 ? 2.2 : 3.6}" fill="var(--accent)"/></g>`).join('');
+    chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">
+      <defs><linearGradient id="cpGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity="0.28"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
+      ${grid}${base}<path d="${area}" fill="url(#cpGrad)"/><path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>${dots}${xl}</svg>`;
+    chart.querySelectorAll('.cp-pt').forEach(g => g.addEventListener('click', () => {
+      const i = parseInt(g.dataset.i, 10), p = series[i];
+      chart.querySelectorAll('.cp-dot').forEach(c => c.setAttribute('r', n > 40 ? 2.2 : 3.6));
+      g.querySelector('.cp-dot').setAttribute('r', 6);
+      const dn = dayNotes[p.day];
+      const dpct = p.idx - 100;
+      info.innerHTML = `<strong>${p.idx.toFixed(1)} (${dpct >= 0 ? '+' : ''}${dpct.toFixed(1)}%)</strong><span>${escapeHtml(longDay(p.day))} · ${p.n} ${p.n === 1 ? 'exercise' : 'exercises'}${dn && dn.feel ? ' · ' + FEEL_LABEL[dn.feel] : ''}</span>${dn && dn.note ? `<div style="margin-top:4px;white-space:pre-wrap;">${escapeHtml(dn.note)}</div>` : ''}`;
+    }));
+    info.innerHTML = '<span>Tap a point for details</span>';
+  }
+  function renderCalPage() {
+    const days = trainedDays(), stDays = stretchedDays();
+    const now = new Date(), todayKey = dayKey(now);
+    cpEl('cpTitle').textContent = new Date(cpY, cpM, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    cpEl('cpNext').disabled = (cpY === now.getFullYear() && cpM === now.getMonth());
+    const offset = (new Date(cpY, cpM, 1).getDay() + 6) % 7, count = new Date(cpY, cpM + 1, 0).getDate();
+    let html = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(l => `<div class="cp-dow">${l}</div>`).join('');
+    for (let i = 0; i < offset; i++) html += '<div></div>';
+    let monthCount = 0;
+    for (let d = 1; d <= count; d++) {
+      const k = dayKey(new Date(cpY, cpM, d)), dn = dayNotes[k];
+      const cls = ['cp-day'];
+      if (days.has(k)) { cls.push('trained'); monthCount++; }
+      if (dn && dn.feel) cls.push('feel-' + dn.feel);
+      if (dn && dn.note) cls.push('has-note');
+      if (stDays.has(k)) cls.push('stretched');
+      if (k === todayKey) cls.push('today');
+      if (k > todayKey) cls.push('future');
+      if (k === cpSel) cls.push('selected');
+      html += `<button type="button" class="${cls.join(' ')}" data-k="${k}">${d}</button>`;
+    }
+    cpEl('cpGrid').innerHTML = html;
+    cpEl('cpGrid').querySelectorAll('.cp-day').forEach(b => b.addEventListener('click', () => { cpSel = b.dataset.k; renderCalPage(); }));
+    cpEl('cpMonthCount').textContent = monthCount;
+    let last30 = 0;
+    for (let i = 0; i < 30; i++) if (days.has(dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - i, 12)))) last30++;
+    cpEl('cp30Count').textContent = last30;
+    const weeks = new Set();
+    days.forEach(k => { const [y, m, d] = k.split('-').map(Number); weeks.add(weekKey(new Date(y, m - 1, d))); });
+    let cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12);
+    cursor.setDate(cursor.getDate() - ((cursor.getDay() + 6) % 7));
+    if (!weeks.has(dayKey(cursor))) cursor.setDate(cursor.getDate() - 7);
+    let streak = 0;
+    while (weeks.has(dayKey(cursor))) { streak++; cursor.setDate(cursor.getDate() - 7); }
+    cpEl('cpStreak').textContent = streak;
+    // note for the selected day
+    const dn = dayNotes[cpSel] || {};
+    cpEl('cpNoteTitle').textContent = (cpSel === todayKey ? 'Today · ' : '') + longDay(cpSel);
+    cpEl('cpNote').value = dn.note || '';
+    cpFeelVal = dn.feel || '';
+    cpEl('cpFeel').querySelectorAll('button').forEach(x => x.classList.toggle('active', x.dataset.feel === cpFeelVal));
+    cpEl('cpSaved').textContent = '';
+  }
+  function cpSaveNote() {
+    const note = cpEl('cpNote').value.trim();
+    if (note || cpFeelVal) dayNotes[cpSel] = { ...(note ? { note } : {}), ...(cpFeelVal ? { feel: cpFeelVal } : {}) };
+    else delete dayNotes[cpSel];
+    saveDayNotes();
+    cpEl('cpSaved').textContent = 'Saved';
+    const el = cpEl('cpGrid').querySelector(`[data-k="${cpSel}"]`);
+    if (el) {
+      el.classList.toggle('has-note', !!note);
+      ['poor', 'ok', 'strong'].forEach(f => el.classList.toggle('feel-' + f, cpFeelVal === f));
+    }
+  }
+  cpEl('cpNote').addEventListener('input', () => {
+    const v = cpEl('cpNote').value, c = capitalizeFirst(v);
+    if (c !== v) { const pos = cpEl('cpNote').selectionStart; cpEl('cpNote').value = c; cpEl('cpNote').setSelectionRange(pos, pos); }
+    cpSaveNote();
+  });
+  bindFeelRow(cpEl('cpFeel'), () => cpFeelVal, v => { cpFeelVal = v; cpSaveNote(); });
+  cpEl('cpPrev').addEventListener('click', () => { cpM--; if (cpM < 0) { cpM = 11; cpY--; } renderCalPage(); });
+  cpEl('cpNext').addEventListener('click', () => { cpM++; if (cpM > 11) { cpM = 0; cpY++; } renderCalPage(); });
+  function initCalPage() {
+    const now = new Date();
+    cpY = now.getFullYear(); cpM = now.getMonth(); cpSel = dayKey(now);
+    renderCalPage();
+    renderStrength();
+  }
+  cpEl('backFromCal').addEventListener('click', () => switchPage('main'));
+  document.querySelectorAll('.last-trained-label').forEach(el => el.addEventListener('click', () => switchPage('calendar')));
+
 
   // --- Race predictor (Riegel formula: T2 = T1 x (D2 / D1) ^ 1.06) ---
   let predictKey = null;
@@ -5349,12 +5551,13 @@
     programsPage.classList.remove('show');
     runsPage.classList.remove('show');
     stretchPage.classList.remove('show');
+    calPage.classList.remove('show');
     closeMoreMenu();
     closeThemeMenu();
     document.querySelectorAll('.nav-page-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.page === (target || 'main'));
     });
-    document.getElementById('moreBtn').classList.toggle('active', target === 'runs' || target === 'stretch');
+    document.getElementById('moreBtn').classList.toggle('active', target === 'runs' || target === 'stretch' || target === 'calendar');
     document.querySelectorAll('[data-more-page]').forEach(b => b.classList.toggle('active', b.dataset.morePage === target));
     window.scrollTo(0, 0);
 
@@ -5370,6 +5573,10 @@
       stretchPage.classList.add('show');
       fab.style.display = 'none';
       initStretchPage();
+    } else if (target === 'calendar') {
+      calPage.classList.add('show');
+      fab.style.display = 'none';
+      initCalPage();
     } else if (target === 'runs') {
       runsPage.classList.add('show');
       fab.style.display = 'none';
@@ -5389,7 +5596,7 @@
     btn.addEventListener('click', () => {
       const target = btn.dataset.page;
       if (target === 'main') {
-        const onHome = !document.querySelector('#musclePage.show, #timerPage.show, #programsPage.show, #runsPage.show, #stretchPage.show');
+        const onHome = !document.querySelector('#musclePage.show, #timerPage.show, #programsPage.show, #runsPage.show, #stretchPage.show, #calPage.show');
         if (onHome && homeGroup !== null) {
           homeGroup = null;
           render();
@@ -5437,7 +5644,7 @@
       if (inSubView) showProgramsList(); else switchPage('main');
       return true;
     }
-    if (musclePage.classList.contains('show') || timerPage.classList.contains('show') || runsPage.classList.contains('show') || stretchPage.classList.contains('show')) {
+    if (musclePage.classList.contains('show') || timerPage.classList.contains('show') || runsPage.classList.contains('show') || stretchPage.classList.contains('show') || calPage.classList.contains('show')) {
       switchPage('main');
       return true;
     }
